@@ -1,5 +1,13 @@
 # 来源、额度与实采结果
 
+## 查询来源与月度变更
+
+`doridata catalog` 输出九个来源在本版登记的标准数据集。上游目录按接口标识独立列出，未适配的接口可用作开发候选。Tushare 提取官方目录、已登记重点接口的字段与权限、积分和独立权限表。AKShare 校验 PyPI 发行包摘要后读取公开导出。QMT 提取迅投文档中可识别的方法。其余六源展示安装包的登记范围。实测权益、历史起点和本地预算由账号或终端决定。[Tushare 数据目录](https://tushare.pro/document/2?doc_id=25) · [AKShare 发行包](https://pypi.org/project/akshare/) · [迅投数据接口](https://dict.thinktrader.net/nativeApi/xtdata.html)
+
+每月 GitHub Actions 对最近随包基线执行契约测试并生成两个审阅文件。也可运行 `python -m doridata.discovery --output upstream.json --diff changes.json`，用 `--previous` 指定最近已复核快照。差异列出来源、接口标识和前后值。抓取失败的来源保留最近成功记录并标为待核实。维护者审核报告、发布带修订时间的快照，再决定需要增补的适配器。账号实测和原始私有响应留在调用方。
+
+精确证券日补采可用 `doridata.providers.tushare.exact.collect_daily_keys`。传入证券日集合及 `DailyFeed(Tushare(account))`，通过 `on_page` 保存原始页回执，按每个证券日的状态检查缺报、额度等待、重复和解析失败。调用方可独立核价并决定入库。
+
 ## 0.2.0 的验证范围
 
 | 入口 | 本版验证 |

@@ -39,7 +39,7 @@ class _FieldBlock(Exception):
 class _DailyInputs:
     """One physical observation per provider and request, shared by all dates, roles and fields."""
 
-    def __init__(self, client, request, plan):
+    def __init__(self, client, request, plan, *, allow_missing_volume=False):
         self.client = client
         self.request = request
         self.plan = plan
@@ -63,7 +63,9 @@ class _DailyInputs:
             unique(plan["references"]),
             price_tolerance=plan["price_tolerance"],
             volume_tolerance=plan["volume_tolerance"],
-            require_volume="volume" in plan["fields"] and "volume" not in plan["field_routes"],
+            require_volume=not allow_missing_volume
+            and "volume" in plan["fields"]
+            and "volume" not in plan["field_routes"],
             unavailable_only=tuple(n for n in plan["unavailable_only"] if n in sources[1:]),
         )
 
@@ -214,9 +216,9 @@ class _DailyInputs:
         )
 
 
-def collect_bars(client, request, plan, run_id):
+def collect_bars(client, request, plan, run_id, *, allow_missing_volume=False):
     q = request.instrument
-    inputs = _DailyInputs(client, request, plan)
+    inputs = _DailyInputs(client, request, plan, allow_missing_volume=allow_missing_volume)
     facts, differences = [], []
     selected, missing = set(), set()
 

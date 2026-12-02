@@ -7,6 +7,7 @@ import json
 import os
 from collections.abc import Mapping
 from functools import partial
+from urllib.parse import urlsplit
 
 from ...model import SourceError
 from ...quota import PROCESS_LIMITER, Budget, RateLimiter
@@ -41,14 +42,26 @@ class ProAPI:
         *,
         limiter: RateLimiter = PROCESS_LIMITER,
         max_wait: float = 0,
+        base_url: str = PRO_URL,
     ):
+        address = urlsplit(base_url)
+        if (
+            address.scheme not in {"https", "http"}
+            or not address.hostname
+            or address.username
+            or address.password
+            or address.query
+            or address.fragment
+        ):
+            raise ValueError("Expected a dedicated Pro API base URL")
+        self.base_url = base_url
         self.account = account
         self.limiter = limiter
         self.max_wait = max_wait
 
     def _request(self, endpoint: str, fields: tuple[str, ...], params: Mapping, capture: Capture):
         if capture.replaying:
-            return Request(PRO_URL), None
+            return Request(self.base_url), None
         account = self.account
         if account is None:
             try:
@@ -79,7 +92,7 @@ class ProAPI:
             "params": {k: v for k, v in params.items() if v is not None},
         }
         return Request(
-            PRO_URL,
+            self.base_url,
             post=json.dumps(payload).encode(),
             secret=account.token,
             before_send=acquire,

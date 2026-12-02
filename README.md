@@ -1,13 +1,31 @@
 # DoriData
 
-DoriData 是面向 A 股和场内 ETF 的 Python 多源行情连接器。个人可以从免费日线和分红开始。有终端或账号的用户可在同一批请求中读取分钟、估值、因子和财报，按字段追溯来源。当前正式版为 0.2.0。[配置、字段与运行回执](docs/configuration.md)
+DoriData 是面向 A 股和场内 ETF 的 Python 多源行情连接器。个人可以从免费日线和分红开始。有终端或账号的用户可在同一批请求中读取分钟、估值、因子和财报，按字段追溯来源。[配置、字段与运行回执](docs/configuration.md)
+
+## 直接读一个来源
+
+安装 `pip install doridata` 即可从腾讯读取免费日线。下面四个例子共用一个入口，每次只请求指定来源。QMT 分钟需要安装 `doridata[qmt]` 并连接本机行情终端。Tushare 读取环境变量 `TUSHARE_TOKEN`，按自己的权益设置 `TUSHARE_POINTS` 或以逗号分隔的 `TUSHARE_ENDPOINTS`。
+
+```python
+from doridata import read
+
+bars = read("cn.etf.daily", source="tencent", symbol="510300.SH", start="2025-06-17", end="2025-06-20")
+minutes = read("cn.stock.minute", source="qmt", symbol="600519.SH",
+               start="2025-06-17T09:31", end="2025-06-17T10:00")
+accounts = read("cn.stock.financials", source="tushare", symbol="600519.SH",
+                report_period="2025-03-31", fields=["eps"], include_raw=True)
+factors = read("cn.stock.adjustment", source="tushare", symbol="600519.SH",
+               start="2025-06-17", end="2025-06-20", fields=["adj_factor"])
+```
+
+`rows` 含标准字段和来源，`attempts` 说明空表、权限、限额或解析问题。默认交付实际返回的交易日，传入 `expected_sessions` 可检查完整窗口。`include_raw=True` 保留同次响应的原始记录和分页正文。分钟例子按上海时间筛选标准行，原始页保留终端返回的整页。用 `doridata describe --source tushare` 查本版实现的字段和单位，用 `doridata catalog --source tushare` 查随包发布的上游目录、权限依据和核对日期。[来源与目录更新](docs/sources.md)
 
 ## 从免费日线开始
 
 需要 Python 3.11 或以上版本。基础包包括 HTTPX、AnyIO、Pydantic、Tenacity 与 Tomli-W。以下安装方式额外启用 BaoStock。
 
 ```bash
-python -m pip install "doridata[baostock]==0.2.0"
+python -m pip install "doridata[baostock]==0.3.0"
 ```
 
 ```python

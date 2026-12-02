@@ -1,0 +1,5017 @@
+{
+ "revision": "2026-12-02T18:12:12+00:00",
+ "schema": "doridata.upstream-catalog.v1",
+ "sources": {
+  "akshare": {
+   "checked_at": "2026-12-02T18:12:12+00:00",
+   "entries": {
+    "APIError": {
+     "module": "exceptions"
+    },
+    "AkshareException": {
+     "module": "exceptions"
+    },
+    "DataParsingError": {
+     "module": "exceptions"
+    },
+    "InvalidParameterError": {
+     "module": "exceptions"
+    },
+    "NetworkError": {
+     "module": "exceptions"
+    },
+    "ProxyContext": {
+     "module": "akshare.utils.context"
+    },
+    "RateLimitError": {
+     "module": "exceptions"
+    },
+    "alternative_air_city_table_zhenqi": {
+     "module": "akshare.alternative.alternative_air_zhenqi"
+    },
+    "alternative_air_quality_hebei": {
+     "module": "akshare.alternative.alternative_air_hebei"
+    },
+    "alternative_air_quality_hist_zhenqi": {
+     "module": "akshare.alternative.alternative_air_zhenqi"
+    },
+    "alternative_air_quality_rank_zhenqi": {
+     "module": "akshare.alternative.alternative_air_zhenqi"
+    },
+    "alternative_air_quality_watch_point_zhenqi": {
+     "module": "akshare.alternative.alternative_air_zhenqi"
+    },
+    "alternative_bank_penalty_nfra": {
+     "module": "akshare.alternative.alternative_bank_nfra"
+    },
+    "alternative_billionaires_hist_bloomberg": {
+     "module": "akshare.alternative.alternative_fortune_bloomberg"
+    },
+    "alternative_car_market_cate_cpca": {
+     "module": "akshare.alternative.alternative_car_cpca"
+    },
+    "alternative_car_market_country_cpca": {
+     "module": "akshare.alternative.alternative_car_cpca"
+    },
+    "alternative_car_market_fuel_cpca": {
+     "module": "akshare.alternative.alternative_car_cpca"
+    },
+    "alternative_car_market_man_rank_cpca": {
+     "module": "akshare.alternative.alternative_car_cpca"
+    },
+    "alternative_car_market_segment_cpca": {
+     "module": "akshare.alternative.alternative_car_cpca"
+    },
+    "alternative_car_market_total_cpca": {
+     "module": "akshare.alternative.alternative_car_cpca"
+    },
+    "alternative_game_hot_rank_taptap": {
+     "module": "akshare.alternative.alternative_taptap"
+    },
+    "alternative_migration_area_baidu": {
+     "module": "akshare.alternative.alternative_migration_baidu"
+    },
+    "alternative_migration_scale_baidu": {
+     "module": "akshare.alternative.alternative_migration_baidu"
+    },
+    "alternative_movie_boxoffice_cinema_daily_yien": {
+     "module": "akshare.alternative.alternative_movie_yien"
+    },
+    "alternative_movie_boxoffice_daily_yien": {
+     "module": "akshare.alternative.alternative_movie_yien"
+    },
+    "alternative_movie_boxoffice_monthly_yien": {
+     "module": "akshare.alternative.alternative_movie_yien"
+    },
+    "alternative_movie_boxoffice_realtime_yien": {
+     "module": "akshare.alternative.alternative_movie_yien"
+    },
+    "alternative_movie_boxoffice_yearly_first_week_yien": {
+     "module": "akshare.alternative.alternative_movie_yien"
+    },
+    "alternative_movie_boxoffice_yearly_yien": {
+     "module": "akshare.alternative.alternative_movie_yien"
+    },
+    "alternative_news_cctv": {
+     "module": "akshare.alternative.alternative_news_cctv"
+    },
+    "alternative_nlp_answer": {
+     "module": "akshare.alternative.alternative_nlp"
+    },
+    "alternative_rank_forbes": {
+     "module": "akshare.alternative.alternative_fortune_forbes_500"
+    },
+    "alternative_rank_fortune": {
+     "module": "akshare.alternative.alternative_fortune_500"
+    },
+    "alternative_rank_hurun": {
+     "module": "akshare.alternative.alternative_fortune_hurun"
+    },
+    "alternative_sunrise_daily_tad": {
+     "module": "akshare.alternative.alternative_sunrise_tad"
+    },
+    "alternative_sunrise_monthly_tad": {
+     "module": "akshare.alternative.alternative_sunrise_tad"
+    },
+    "alternative_weibo_stock_report_js": {
+     "module": "akshare.alternative.alternative_weibo_nlp"
+    },
+    "alternative_weibo_stock_time_js": {
+     "module": "akshare.alternative.alternative_weibo_nlp"
+    },
+    "bond_available_index_cbond": {
+     "module": "akshare.bond.bond_cbond"
+    },
+    "bond_cash_summary_sse": {
+     "module": "akshare.bond.bond_summary"
+    },
+    "bond_cb_adj_logs_jsl": {
+     "module": "akshare.bond.bond_convert"
+    },
+    "bond_cb_comparison_em": {
+     "module": "akshare.bond.bond_zh_cov"
+    },
+    "bond_cb_conversion_cninfo": {
+     "module": "akshare.bond.bond_issue_cninfo"
+    },
+    "bond_cb_daily_sina": {
+     "module": "akshare.bond.bond_zh_cov"
+    },
+    "bond_cb_hist_min_em": {
+     "module": "akshare.bond.bond_zh_cov"
+    },
+    "bond_cb_index_jsl": {
+     "module": "akshare.bond.bond_convert"
+    },
+    "bond_cb_info_em": {
+     "module": "akshare.bond.bond_zh_cov"
+    },
+    "bond_cb_issue_cninfo": {
+     "module": "akshare.bond.bond_issue_cninfo"
+    },
+    "bond_cb_jsl": {
+     "module": "akshare.bond.bond_convert"
+    },
+    "bond_cb_list_em": {
+     "module": "akshare.bond.bond_zh_cov"
+    },
+    "bond_cb_list_ths": {
+     "module": "akshare.bond.bond_cb_ths"
+    },
+    "bond_cb_pre_min_em": {
+     "module": "akshare.bond.bond_zh_cov"
+    },
+    "bond_cb_profile_sina": {
+     "module": "akshare.bond.bond_cb_sina"
+    },
+    "bond_cb_realtime_sina": {
+     "module": "akshare.bond.bond_zh_cov"
+    },
+    "bond_cb_redeem_jsl": {
+     "module": "akshare.bond.bond_convert"
+    },
+    "bond_cb_summary_sina": {
+     "module": "akshare.bond.bond_cb_sina"
+    },
+    "bond_cb_value_analysis_em": {
+     "module": "akshare.bond.bond_zh_cov"
+    },
+    "bond_china_yield": {
+     "module": "akshare.bond.bond_china"
+    },
+    "bond_composite_index_cbond": {
+     "module": "akshare.bond.bond_cbond"
+    },
+    "bond_corporate_issue_cninfo": {
+     "module": "akshare.bond.bond_issue_cninfo"
+    },
+    "bond_deal_summary_sse": {
+     "module": "akshare.bond.bond_summary"
+    },
+    "bond_debt_nafmii": {
+     "module": "akshare.bond.bond_nafmii"
+    },
+    "bond_gb_us_sina": {
+     "module": "akshare.bond.bond_gb_sina"
+    },
+    "bond_gb_zh_sina": {
+     "module": "akshare.bond.bond_gb_sina"
+    },
+    "bond_index_general_cbond": {
+     "module": "akshare.bond.bond_cbond"
+    },
+    "bond_info_cm": {
+     "module": "akshare.bond.bond_info_cm"
+    },
+    "bond_info_cm_query": {
+     "module": "akshare.bond.bond_info_cm"
+    },
+    "bond_info_detail_cm": {
+     "module": "akshare.bond.bond_info_cm"
+    },
+    "bond_local_government_issue_cninfo": {
+     "module": "akshare.bond.bond_issue_cninfo"
+    },
+    "bond_new_composite_index_cbond": {
+     "module": "akshare.bond.bond_cbond"
+    },
+    "bond_repo_hist_em": {
+     "module": "akshare.bond.bond_buy_back_em"
+    },
+    "bond_repo_sh_em": {
+     "module": "akshare.bond.bond_buy_back_em"
+    },
+    "bond_repo_sz_em": {
+     "module": "akshare.bond.bond_buy_back_em"
+    },
+    "bond_spot_deal": {
+     "module": "akshare.bond.bond_china"
+    },
+    "bond_spot_quote": {
+     "module": "akshare.bond.bond_china"
+    },
+    "bond_treasury_index_cbond": {
+     "module": "akshare.bond.bond_cbond"
+    },
+    "bond_treasury_issue_cninfo": {
+     "module": "akshare.bond.bond_issue_cninfo"
+    },
+    "bond_zh_close_yield_cm": {
+     "module": "akshare.bond.bond_china_money"
+    },
+    "bond_zh_close_yield_map_cm": {
+     "module": "akshare.bond.bond_china_money"
+    },
+    "bond_zh_hs_daily_sina": {
+     "module": "akshare.bond.bond_zh_sina"
+    },
+    "bond_zh_hs_realtime_sina": {
+     "module": "akshare.bond.bond_zh_sina"
+    },
+    "bond_zh_us_yield_em": {
+     "module": "akshare.bond.bond_em"
+    },
+    "calendar_trade_date_hist_sina": {
+     "module": "akshare.calendar.calendar_trade_date_hist"
+    },
+    "crypto_bitcoin_cme": {
+     "module": "akshare.crypto.crypto_bitcoin_cme"
+    },
+    "crypto_bitcoin_hold_report": {
+     "module": "akshare.crypto.crypto_hold"
+    },
+    "crypto_realtime_js": {
+     "module": "akshare.crypto.crypto_js_spot"
+    },
+    "energy_carbon_bj": {
+     "module": "akshare.energy.energy_carbon"
+    },
+    "energy_carbon_hb": {
+     "module": "akshare.energy.energy_carbon"
+    },
+    "energy_oil_detail": {
+     "module": "akshare.energy.energy_oil_em"
+    },
+    "energy_oil_hist": {
+     "module": "akshare.energy.energy_oil_em"
+    },
+    "fund_abs_amac": {
+     "module": "akshare.fund.fund_amac"
+    },
+    "fund_account_info_amac": {
+     "module": "akshare.fund.fund_amac"
+    },
+    "fund_announcement_dividend_em": {
+     "module": "akshare.fund.fund_announcement_em"
+    },
+    "fund_announcement_personnel_em": {
+     "module": "akshare.fund.fund_announcement_em"
+    },
+    "fund_announcement_report_em": {
+     "module": "akshare.fund.fund_announcement_em"
+    },
+    "fund_aoin_info_amac": {
+     "module": "akshare.fund.fund_amac"
+    },
+    "fund_aum_em": {
+     "module": "akshare.fund.fund_aum_em"
+    },
+    "fund_aum_hist_em": {
+     "module": "akshare.fund.fund_aum_em"
+    },
+    "fund_aum_trend_em": {
+     "module": "akshare.fund.fund_aum_em"
+    },
+    "fund_balance_position_lg": {
+     "module": "akshare.fund.fund_position_lg"
+    },
+    "fund_cf_em": {
+     "module": "akshare.fund.fund_fhsp_em"
+    },
+    "fund_etf_category_sina": {
+     "module": "akshare.fund.fund_etf_sina"
+    },
+    "fund_etf_category_ths": {
+     "module": "akshare.fund.fund_etf_ths"
+    },
+    "fund_etf_dividend_sina": {
+     "module": "akshare.fund.fund_etf_sina"
+    },
+    "fund_etf_hist_em": {
+     "module": "akshare.fund.fund_etf_em"
+    },
+    "fund_etf_hist_min_em": {
+     "module": "akshare.fund.fund_etf_em"
+    },
+    "fund_etf_hist_sina": {
+     "module": "akshare.fund.fund_etf_sina"
+    },
+    "fund_etf_holdings_tx": {
+     "module": "akshare.fund.fund_etf_pcf"
+    },
+    "fund_etf_pcf": {
+     "module": "akshare.fund.fund_etf_pcf"
+    },
+    "fund_etf_scale_sse": {
+     "module": "akshare.fund.fund_etf_sse"
+    },
+    "fund_etf_scale_szse": {
+     "module": "akshare.fund.fund_etf_szse"
+    },
+    "fund_etf_spot_em": {
+     "module": "akshare.fund.fund_etf_em"
+    },
+    "fund_etf_spot_ths": {
+     "module": "akshare.fund.fund_etf_ths"
+    },
+    "fund_exchange_nav_em": {
+     "module": "akshare.fund.fund_em"
+    },
+    "fund_exchange_nav_hist_em": {
+     "module": "akshare.fund.fund_em"
+    },
+    "fund_exchange_rank_em": {
+     "module": "akshare.fund.fund_rank_em"
+    },
+    "fund_fee_em": {
+     "module": "akshare.fund.fund_fee_em"
+    },
+    "fund_fh_em": {
+     "module": "akshare.fund.fund_fhsp_em"
+    },
+    "fund_fh_rank_em": {
+     "module": "akshare.fund.fund_fhsp_em"
+    },
+    "fund_financial_nav_hist_em": {
+     "module": "akshare.fund.fund_em"
+    },
+    "fund_futures_info_amac": {
+     "module": "akshare.fund.fund_amac"
+    },
+    "fund_gold_etf_holding_js": {
+     "module": "akshare.fund.fund_etf_holding_js"
+    },
+    "fund_graded_nav_hist_em": {
+     "module": "akshare.fund.fund_em"
+    },
+    "fund_hk_fund_hist_em": {
+     "module": "akshare.fund.fund_em"
+    },
+    "fund_hk_rank_em": {
+     "module": "akshare.fund.fund_rank_em"
+    },
+    "fund_hold_structure_em": {
+     "module": "akshare.fund.fund_scale_em"
+    },
+    "fund_individual_achievement_xq": {
+     "module": "akshare.fund.fund_xq"
+    },
+    "fund_individual_analysis_xq": {
+     "module": "akshare.fund.fund_xq"
+    },
+    "fund_individual_basic_info_xq": {
+     "module": "akshare.fund.fund_xq"
+    },
+    "fund_individual_detail_hold_xq": {
+     "module": "akshare.fund.fund_xq"
+    },
+    "fund_individual_detail_info_xq": {
+     "module": "akshare.fund.fund_xq"
+    },
+    "fund_individual_profit_probability_xq": {
+     "module": "akshare.fund.fund_xq"
+    },
+    "fund_info_index_em": {
+     "module": "akshare.fund.fund_em"
+    },
+    "fund_info_ths": {
+     "module": "akshare.fund.fund_info_ths"
+    },
+    "fund_linghuo_position_lg": {
+     "module": "akshare.fund.fund_position_lg"
+    },
+    "fund_lof_hist_em": {
+     "module": "akshare.fund.fund_lof_em"
+    },
+    "fund_lof_hist_min_em": {
+     "module": "akshare.fund.fund_lof_em"
+    },
+    "fund_lof_spot_em": {
+     "module": "akshare.fund.fund_lof_em"
+    },
+    "fund_manager_cancelled_info_amac": {
+     "module": "akshare.fund.fund_amac"
+    },
+    "fund_manager_classify_info_amac": {
+     "module": "akshare.fund.fund_amac"
+    },
+    "fund_manager_em": {
+     "module": "akshare.fund.fund_manager"
+    },
+    "fund_manager_info_amac": {
+     "module": "akshare.fund.fund_amac"
+    },
+    "fund_member_info_amac": {
+     "module": "akshare.fund.fund_amac"
+    },
+    "fund_member_sub_info_amac": {
+     "module": "akshare.fund.fund_amac"
+    },
+    "fund_money_rank_em": {
+     "module": "akshare.fund.fund_rank_em"
+    },
+    "fund_money_yield_em": {
+     "module": "akshare.fund.fund_em"
+    },
+    "fund_money_yield_hist_em": {
+     "module": "akshare.fund.fund_em"
+    },
+    "fund_name_em": {
+     "module": "akshare.fund.fund_em"
+    },
+    "fund_new_found_em": {
+     "module": "akshare.fund.fund_init_em"
+    },
+    "fund_new_found_ths": {
+     "module": "akshare.fund.fund_init_ths"
+    },
+    "fund_open_fund_info_em": {
+     "module": "akshare.fund.fund_em"
+    },
+    "fund_open_fund_rank_em": {
+     "module": "akshare.fund.fund_rank_em"
+    },
+    "fund_open_nav_em": {
+     "module": "akshare.fund.fund_em"
+    },
+    "fund_overview_em": {
+     "module": "akshare.fund.fund_overview_em"
+    },
+    "fund_person_bond_org_list_amac": {
+     "module": "akshare.fund.fund_amac"
+    },
+    "fund_person_fund_org_list_amac": {
+     "module": "akshare.fund.fund_amac"
+    },
+    "fund_portfolio_bond_hold_em": {
+     "module": "akshare.fund.fund_portfolio_em"
+    },
+    "fund_portfolio_change_em": {
+     "module": "akshare.fund.fund_portfolio_em"
+    },
+    "fund_portfolio_hold_em": {
+     "module": "akshare.fund.fund_portfolio_em"
+    },
+    "fund_portfolio_industry_allocation_em": {
+     "module": "akshare.fund.fund_portfolio_em"
+    },
+    "fund_private_fund_info_amac": {
+     "module": "akshare.fund.fund_amac"
+    },
+    "fund_private_sub_fund_info_amac": {
+     "module": "akshare.fund.fund_amac"
+    },
+    "fund_purchase_em": {
+     "module": "akshare.fund.fund_em"
+    },
+    "fund_qdii_a_index_jsl": {
+     "module": "akshare.fund.fund_qdii_jsl"
+    },
+    "fund_qdii_e_commodity_jsl": {
+     "module": "akshare.fund.fund_qdii_jsl"
+    },
+    "fund_qdii_e_index_jsl": {
+     "module": "akshare.fund.fund_qdii_jsl"
+    },
+    "fund_rating_all": {
+     "module": "akshare.fund.fund_rating"
+    },
+    "fund_rating_ja": {
+     "module": "akshare.fund.fund_rating"
+    },
+    "fund_rating_sh": {
+     "module": "akshare.fund.fund_rating"
+    },
+    "fund_rating_zs": {
+     "module": "akshare.fund.fund_rating"
+    },
+    "fund_reits_hist_em": {
+     "module": "akshare.fund.fund_reits"
+    },
+    "fund_reits_hist_min_em": {
+     "module": "akshare.fund.fund_reits"
+    },
+    "fund_reits_spot_em": {
+     "module": "akshare.fund.fund_reits"
+    },
+    "fund_report_asset_allocation_cninfo": {
+     "module": "akshare.fund.fund_report_cninfo"
+    },
+    "fund_report_industry_allocation_cninfo": {
+     "module": "akshare.fund.fund_report_cninfo"
+    },
+    "fund_report_stock_cninfo": {
+     "module": "akshare.fund.fund_report_cninfo"
+    },
+    "fund_scale_change_em": {
+     "module": "akshare.fund.fund_scale_em"
+    },
+    "fund_scale_close_sina": {
+     "module": "akshare.fund.fund_scale_sina"
+    },
+    "fund_scale_daily_szse": {
+     "module": "akshare.fund.fund_scale_szse"
+    },
+    "fund_scale_open_sina": {
+     "module": "akshare.fund.fund_scale_sina"
+    },
+    "fund_scale_structured_sina": {
+     "module": "akshare.fund.fund_scale_sina"
+    },
+    "fund_securities_info_amac": {
+     "module": "akshare.fund.fund_amac"
+    },
+    "fund_silver_etf_holding_js": {
+     "module": "akshare.fund.fund_etf_holding_js"
+    },
+    "fund_stock_position_lg": {
+     "module": "akshare.fund.fund_position_lg"
+    },
+    "fund_value_estimation_em": {
+     "module": "akshare.fund.fund_em"
+    },
+    "futures_cftc_commodity_commercial_holding_js": {
+     "module": "akshare.futures.futures_cftc_js"
+    },
+    "futures_cftc_commodity_noncommercial_holding_js": {
+     "module": "akshare.futures.futures_cftc_js"
+    },
+    "futures_cftc_currency_commercial_holding_js": {
+     "module": "akshare.futures.futures_cftc_js"
+    },
+    "futures_cftc_currency_noncommercial_holding_js": {
+     "module": "akshare.futures.futures_cftc_js"
+    },
+    "futures_cme_metal_volume_js": {
+     "module": "akshare.futures.futures_cftc_js"
+    },
+    "futures_comex_inventory": {
+     "module": "akshare.futures.futures_comex_em"
+    },
+    "futures_contract_detail": {
+     "module": "akshare.futures.futures_contract_detail"
+    },
+    "futures_contract_detail_em": {
+     "module": "akshare.futures.futures_contract_detail"
+    },
+    "futures_contract_info_cffex": {
+     "module": "akshare.futures.futures_contract_info_cffex"
+    },
+    "futures_contract_info_czce": {
+     "module": "akshare.futures.futures_contract_info_czce"
+    },
+    "futures_contract_info_dce": {
+     "module": "akshare.futures.futures_contract_info_dce"
+    },
+    "futures_contract_info_gfex": {
+     "module": "akshare.futures.futures_contract_info_gfex"
+    },
+    "futures_contract_info_ine": {
+     "module": "akshare.futures.futures_contract_info_ine"
+    },
+    "futures_contract_info_shfe": {
+     "module": "akshare.futures.futures_contract_info_shfe"
+    },
+    "futures_daily": {
+     "module": "akshare.futures.futures_daily_bar"
+    },
+    "futures_daily_cffex": {
+     "module": "akshare.futures.futures_daily_bar"
+    },
+    "futures_daily_czce": {
+     "module": "akshare.futures.futures_daily_bar"
+    },
+    "futures_daily_dce": {
+     "module": "akshare.futures.futures_daily_bar"
+    },
+    "futures_daily_gfex": {
+     "module": "akshare.futures.futures_daily_bar"
+    },
+    "futures_daily_ine": {
+     "module": "akshare.futures.futures_daily_bar"
+    },
+    "futures_daily_shfe": {
+     "module": "akshare.futures.futures_daily_bar"
+    },
+    "futures_delivery_czce": {
+     "module": "akshare.futures.futures_to_spot"
+    },
+    "futures_delivery_dce": {
+     "module": "akshare.futures.futures_to_spot"
+    },
+    "futures_delivery_match_czce": {
+     "module": "akshare.futures.futures_to_spot"
+    },
+    "futures_delivery_match_dce": {
+     "module": "akshare.futures.futures_to_spot"
+    },
+    "futures_delivery_shfe": {
+     "module": "akshare.futures.futures_to_spot"
+    },
+    "futures_display_main_sina": {
+     "module": "akshare.futures.futures_index_sina"
+    },
+    "futures_fee_9qihuo": {
+     "module": "akshare.futures.futures_comm_qihuo"
+    },
+    "futures_fee_ctp": {
+     "module": "akshare.futures.futures_comm_ctp"
+    },
+    "futures_fee_js": {
+     "module": "akshare.futures.futures_comm_js"
+    },
+    "futures_foreign_commodity_subscribe_exchange_symbol": {
+     "module": "akshare.futures.futures_hq_sina"
+    },
+    "futures_foreign_detail_sina": {
+     "module": "akshare.futures.futures_foreign"
+    },
+    "futures_foreign_hist_sina": {
+     "module": "akshare.futures.futures_foreign"
+    },
+    "futures_foreign_realtime_sina": {
+     "module": "akshare.futures.futures_hq_sina"
+    },
+    "futures_global_hist_em": {
+     "module": "akshare.futures.futures_hf_em"
+    },
+    "futures_global_realtime_em": {
+     "module": "akshare.futures.futures_hf_em"
+    },
+    "futures_hist_daily_cffex": {
+     "module": "akshare.futures.futures_daily_bar"
+    },
+    "futures_hist_em": {
+     "module": "akshare.futures.futures_hist_em"
+    },
+    "futures_hist_table_em": {
+     "module": "akshare.futures.futures_hist_em"
+    },
+    "futures_hog_core": {
+     "module": "akshare.futures.futures_hog"
+    },
+    "futures_hog_cost": {
+     "module": "akshare.futures.futures_hog"
+    },
+    "futures_hog_spot_price": {
+     "module": "akshare.futures.futures_hog_index"
+    },
+    "futures_hog_supply": {
+     "module": "akshare.futures.futures_hog"
+    },
+    "futures_hold_pos_sina": {
+     "module": "akshare.futures.futures_cot_sina"
+    },
+    "futures_hq_subscribe_exchange_symbol": {
+     "module": "akshare.futures.futures_hq_sina"
+    },
+    "futures_index_ccidx": {
+     "module": "akshare.futures.futures_index_ccidx"
+    },
+    "futures_inventory_99": {
+     "module": "akshare.futures.futures_inventory_99"
+    },
+    "futures_inventory_em": {
+     "module": "akshare.futures.futures_inventory_em"
+    },
+    "futures_main_contract_sina": {
+     "module": "akshare.futures.futures_zh_sina"
+    },
+    "futures_main_sina": {
+     "module": "akshare.futures.futures_index_sina"
+    },
+    "futures_news_shmet": {
+     "module": "akshare.futures.futures_news_shmet"
+    },
+    "futures_position_rank_dce": {
+     "module": "akshare.futures.futures_cot"
+    },
+    "futures_position_rank_gfex": {
+     "module": "akshare.futures.futures_cot"
+    },
+    "futures_position_rank_other_dce": {
+     "module": "akshare.futures.futures_cot"
+    },
+    "futures_rank_sum": {
+     "module": "akshare.futures.futures_cot"
+    },
+    "futures_rank_sum_daily": {
+     "module": "akshare.futures.futures_cot"
+    },
+    "futures_rank_table_cffex": {
+     "module": "akshare.futures.futures_cot"
+    },
+    "futures_rank_table_czce": {
+     "module": "akshare.futures.futures_cot"
+    },
+    "futures_rank_table_dce": {
+     "module": "akshare.futures.futures_cot"
+    },
+    "futures_rank_table_shfe": {
+     "module": "akshare.futures.futures_cot"
+    },
+    "futures_receipt": {
+     "module": "akshare.futures.futures_receipt"
+    },
+    "futures_roll_yield": {
+     "module": "akshare.futures.futures_roll_yield"
+    },
+    "futures_roll_yield_bar": {
+     "module": "akshare.futures.futures_roll_yield"
+    },
+    "futures_settle": {
+     "module": "akshare.futures.futures_settle"
+    },
+    "futures_settle_cffex": {
+     "module": "akshare.futures.futures_settle"
+    },
+    "futures_settle_czce": {
+     "module": "akshare.futures.futures_settle"
+    },
+    "futures_settle_gfex": {
+     "module": "akshare.futures.futures_settle"
+    },
+    "futures_settle_ine": {
+     "module": "akshare.futures.futures_settle"
+    },
+    "futures_settle_shfe": {
+     "module": "akshare.futures.futures_settle"
+    },
+    "futures_settlement_price_sgx": {
+     "module": "akshare.futures.futures_settlement_price_sgx"
+    },
+    "futures_spot_price": {
+     "module": "akshare.futures.futures_basis"
+    },
+    "futures_spot_price_daily": {
+     "module": "akshare.futures.futures_basis"
+    },
+    "futures_spot_price_previous": {
+     "module": "akshare.futures.futures_basis"
+    },
+    "futures_spot_stock": {
+     "module": "akshare.futures.futures_spot_stock_em"
+    },
+    "futures_spot_sys": {
+     "module": "akshare.futures.futures_spot_sys"
+    },
+    "futures_symbol_mark": {
+     "module": "akshare.futures.futures_zh_sina"
+    },
+    "futures_to_spot_czce": {
+     "module": "akshare.futures.futures_to_spot"
+    },
+    "futures_to_spot_dce": {
+     "module": "akshare.futures.futures_to_spot"
+    },
+    "futures_to_spot_shfe": {
+     "module": "akshare.futures.futures_to_spot"
+    },
+    "futures_trading_rule_gtja": {
+     "module": "akshare.futures.futures_rule"
+    },
+    "futures_warehouse_receipt_czce": {
+     "module": "akshare.futures.futures_warehouse_receipt"
+    },
+    "futures_warehouse_receipt_dce": {
+     "module": "akshare.futures.futures_warehouse_receipt"
+    },
+    "futures_warehouse_receipt_gfex": {
+     "module": "akshare.futures.futures_warehouse_receipt"
+    },
+    "futures_warehouse_receipt_shfe": {
+     "module": "akshare.futures.futures_warehouse_receipt"
+    },
+    "futures_zh_contract_realtime_sina": {
+     "module": "akshare.futures.futures_zh_sina"
+    },
+    "futures_zh_daily_sina": {
+     "module": "akshare.futures.futures_zh_sina"
+    },
+    "futures_zh_min_sina": {
+     "module": "akshare.futures.futures_zh_sina"
+    },
+    "futures_zh_realtime_sina": {
+     "module": "akshare.futures.futures_zh_sina"
+    },
+    "fx_boc_rate_sina": {
+     "module": "akshare.fx.fx_china_bank_sina"
+    },
+    "fx_c_swap_cm": {
+     "module": "akshare.fx.fx_c_swap_cm"
+    },
+    "fx_central_parity_safe": {
+     "module": "akshare.fx.fx_safe"
+    },
+    "fx_hist_em": {
+     "module": "akshare.fx.fx_forex_em"
+    },
+    "fx_pair_map_investing": {
+     "module": "akshare.fx.fx_currency_investing"
+    },
+    "fx_pair_quote": {
+     "module": "akshare.fx.fx_quote"
+    },
+    "fx_quote_baidu": {
+     "module": "akshare.fx.fx_quote_baidu"
+    },
+    "fx_realtime_em": {
+     "module": "akshare.fx.fx_forex_em"
+    },
+    "fx_sentiment_js": {
+     "module": "akshare.fx.fx_sentiment_jin10"
+    },
+    "fx_spot_quote": {
+     "module": "akshare.fx.fx_quote"
+    },
+    "fx_swap_quote": {
+     "module": "akshare.fx.fx_quote"
+    },
+    "get_proxies": {
+     "module": "akshare.utils.context"
+    },
+    "get_timeout": {
+     "module": "akshare.utils.context"
+    },
+    "index_all_cni": {
+     "module": "akshare.index.index_cni"
+    },
+    "index_all_csindex": {
+     "module": "akshare.index.index_csindex"
+    },
+    "index_analysis_daily_sw": {
+     "module": "akshare.index.index_research_sw"
+    },
+    "index_analysis_monthly_sw": {
+     "module": "akshare.index.index_research_sw"
+    },
+    "index_analysis_week_month_sw": {
+     "module": "akshare.index.index_research_sw"
+    },
+    "index_analysis_weekly_sw": {
+     "module": "akshare.index.index_research_sw"
+    },
+    "index_code_id_map_em": {
+     "module": "akshare.index.index_zh_em"
+    },
+    "index_commodity_price_sina": {
+     "module": "akshare.index.index_spot"
+    },
+    "index_component_sw": {
+     "module": "akshare.index.index_research_sw"
+    },
+    "index_detail_cni": {
+     "module": "akshare.index.index_cni"
+    },
+    "index_detail_hist_cni": {
+     "module": "akshare.index.index_cni"
+    },
+    "index_first_info_sw": {
+     "module": "akshare.index.index_sw"
+    },
+    "index_global_hist_em": {
+     "module": "akshare.index.index_global_em"
+    },
+    "index_global_hist_sina": {
+     "module": "akshare.index.index_global_sina"
+    },
+    "index_global_name_table": {
+     "module": "akshare.index.index_global_sina"
+    },
+    "index_global_spot_em": {
+     "module": "akshare.index.index_global_em"
+    },
+    "index_hist_cni": {
+     "module": "akshare.index.index_cni"
+    },
+    "index_hist_csindex": {
+     "module": "akshare.index.index_stock_zh_csindex"
+    },
+    "index_hist_fund_sw": {
+     "module": "akshare.index.index_research_fund_sw"
+    },
+    "index_hist_sw": {
+     "module": "akshare.index.index_research_sw"
+    },
+    "index_hk_daily_em": {
+     "module": "akshare.index.index_stock_hk"
+    },
+    "index_hk_daily_sina": {
+     "module": "akshare.index.index_stock_hk"
+    },
+    "index_hk_spot_em": {
+     "module": "akshare.index.index_stock_hk"
+    },
+    "index_hk_spot_sina": {
+     "module": "akshare.index.index_stock_hk"
+    },
+    "index_inner_quota_sugar_msweet": {
+     "module": "akshare.index.index_sugar"
+    },
+    "index_kq_fashion": {
+     "module": "akshare.index.index_kq_ss"
+    },
+    "index_min_sw": {
+     "module": "akshare.index.index_research_sw"
+    },
+    "index_option_1000index_qvix": {
+     "module": "akshare.index.index_option_qvix"
+    },
+    "index_option_100etf_min_qvix": {
+     "module": "akshare.index.index_option_qvix"
+    },
+    "index_option_100etf_qvix": {
+     "module": "akshare.index.index_option_qvix"
+    },
+    "index_option_300etf_min_qvix": {
+     "module": "akshare.index.index_option_qvix"
+    },
+    "index_option_300etf_qvix": {
+     "module": "akshare.index.index_option_qvix"
+    },
+    "index_option_300index_qvix": {
+     "module": "akshare.index.index_option_qvix"
+    },
+    "index_option_500etf_min_qvix": {
+     "module": "akshare.index.index_option_qvix"
+    },
+    "index_option_500etf_qvix": {
+     "module": "akshare.index.index_option_qvix"
+    },
+    "index_option_50etf_min_qvix": {
+     "module": "akshare.index.index_option_qvix"
+    },
+    "index_option_50etf_qvix": {
+     "module": "akshare.index.index_option_qvix"
+    },
+    "index_option_50index_qvix": {
+     "module": "akshare.index.index_option_qvix"
+    },
+    "index_option_cyb_min_qvix": {
+     "module": "akshare.index.index_option_qvix"
+    },
+    "index_option_cyb_qvix": {
+     "module": "akshare.index.index_option_qvix"
+    },
+    "index_option_kcb_min_qvix": {
+     "module": "akshare.index.index_option_qvix"
+    },
+    "index_option_kcb_qvix": {
+     "module": "akshare.index.index_option_qvix"
+    },
+    "index_outer_quota_sugar_msweet": {
+     "module": "akshare.index.index_sugar"
+    },
+    "index_price_cflp": {
+     "module": "akshare.index.index_cflp"
+    },
+    "index_second_info_sw": {
+     "module": "akshare.index.index_sw"
+    },
+    "index_spot_fund_sw": {
+     "module": "akshare.index.index_research_fund_sw"
+    },
+    "index_spot_sw": {
+     "module": "akshare.index.index_research_sw"
+    },
+    "index_stock_cons": {
+     "module": "akshare.index.index_cons"
+    },
+    "index_stock_cons_csindex": {
+     "module": "akshare.index.index_cons"
+    },
+    "index_stock_cons_sina": {
+     "module": "akshare.index.index_cons"
+    },
+    "index_stock_cons_weight_csindex": {
+     "module": "akshare.index.index_cons"
+    },
+    "index_stock_info": {
+     "module": "akshare.index.index_cons"
+    },
+    "index_sugar_msweet": {
+     "module": "akshare.index.index_sugar"
+    },
+    "index_third_cons_sw": {
+     "module": "akshare.index.index_sw"
+    },
+    "index_third_info_sw": {
+     "module": "akshare.index.index_sw"
+    },
+    "index_us_daily_sina": {
+     "module": "akshare.index.index_stock_us_sina"
+    },
+    "index_us_sox_em": {
+     "module": "akshare.index.index_sox_em"
+    },
+    "index_us_sp500_min": {
+     "module": "akshare.index.index_sp500_min"
+    },
+    "index_value_csindex": {
+     "module": "akshare.index.index_stock_zh_csindex"
+    },
+    "index_volume_cflp": {
+     "module": "akshare.index.index_cflp"
+    },
+    "index_wci_drewry": {
+     "module": "akshare.index.index_drewry"
+    },
+    "index_zh_daily_em": {
+     "module": "akshare.index.index_stock_zh"
+    },
+    "index_zh_daily_sina": {
+     "module": "akshare.index.index_stock_zh"
+    },
+    "index_zh_daily_tx": {
+     "module": "akshare.index.index_stock_zh"
+    },
+    "index_zh_hist_em": {
+     "module": "akshare.index.index_zh_em"
+    },
+    "index_zh_hist_min_em": {
+     "module": "akshare.index.index_zh_em"
+    },
+    "index_zh_spot_em": {
+     "module": "akshare.index.index_stock_zh"
+    },
+    "index_zh_spot_sina": {
+     "module": "akshare.index.index_stock_zh"
+    },
+    "interest_rate_hibor_js": {
+     "module": "akshare.interest_rate.interest_rate_ibor_js"
+    },
+    "interest_rate_interbank_em": {
+     "module": "akshare.interest_rate.interest_rate_interbank_em"
+    },
+    "interest_rate_lpr_em": {
+     "module": "akshare.interest_rate.interest_rate_lpr_em"
+    },
+    "interest_rate_repo_hist_cm": {
+     "module": "akshare.interest_rate.interest_rate_repo"
+    },
+    "interest_rate_repo_query_cm": {
+     "module": "akshare.interest_rate.interest_rate_repo"
+    },
+    "interest_rate_shibor_js": {
+     "module": "akshare.interest_rate.interest_rate_ibor_js"
+    },
+    "interest_rate_swap_cm": {
+     "module": "akshare.interest_rate.interest_rate_swap_cm"
+    },
+    "interface_info": {
+     "module": "akshare.registry"
+    },
+    "list_categories": {
+     "module": "akshare.registry"
+    },
+    "macro_australia_bank_rate": {
+     "module": "akshare.macro.macro_australia"
+    },
+    "macro_australia_cpi_qoq": {
+     "module": "akshare.macro.macro_australia"
+    },
+    "macro_australia_cpi_yoy": {
+     "module": "akshare.macro.macro_australia"
+    },
+    "macro_australia_ppi_qoq": {
+     "module": "akshare.macro.macro_australia"
+    },
+    "macro_australia_retail_sales_mom": {
+     "module": "akshare.macro.macro_australia"
+    },
+    "macro_australia_trade": {
+     "module": "akshare.macro.macro_australia"
+    },
+    "macro_australia_unemployment_rate": {
+     "module": "akshare.macro.macro_australia"
+    },
+    "macro_calendar_baidu": {
+     "module": "akshare.macro.macro_news_baidu"
+    },
+    "macro_calendar_ws": {
+     "module": "akshare.macro.macro_info_ws"
+    },
+    "macro_canada_bank_rate": {
+     "module": "akshare.macro.macro_canada"
+    },
+    "macro_canada_core_cpi_mom": {
+     "module": "akshare.macro.macro_canada"
+    },
+    "macro_canada_core_cpi_yoy": {
+     "module": "akshare.macro.macro_canada"
+    },
+    "macro_canada_cpi_mom": {
+     "module": "akshare.macro.macro_canada"
+    },
+    "macro_canada_cpi_yoy": {
+     "module": "akshare.macro.macro_canada"
+    },
+    "macro_canada_gdp_mom": {
+     "module": "akshare.macro.macro_canada"
+    },
+    "macro_canada_house_starts": {
+     "module": "akshare.macro.macro_canada"
+    },
+    "macro_canada_retail_sales_mom": {
+     "module": "akshare.macro.macro_canada"
+    },
+    "macro_canada_trade": {
+     "module": "akshare.macro.macro_canada"
+    },
+    "macro_canada_unemployment_rate": {
+     "module": "akshare.macro.macro_canada"
+    },
+    "macro_china_agricultural_index": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_agricultural_product": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_ai_cx": {
+     "module": "akshare.macro.macro_china_cx"
+    },
+    "macro_china_awpr_cx": {
+     "module": "akshare.macro.macro_china_cx"
+    },
+    "macro_china_bank_financing": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_bdti_index": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_bei_cx": {
+     "module": "akshare.macro.macro_china_cx"
+    },
+    "macro_china_bsi_index": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_cci_cx": {
+     "module": "akshare.macro.macro_china_cx"
+    },
+    "macro_china_central_bank_balance": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_cgpi": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_ci_cx": {
+     "module": "akshare.macro.macro_china_cx"
+    },
+    "macro_china_commodity_price_index": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_construction_index": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_construction_price_index": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_consumer_confidence": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_consumer_goods_retail": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_cpi": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_customs_trade": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_deposit": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_energy_index": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_enterprise_boom_index": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_fdi": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_fiscal_revenue": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_fixed_asset_investment": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_freight_index": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_fx_gold_em": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_fx_gold_sina": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_fx_loan": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_gdp": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_hk_building_amount": {
+     "module": "akshare.macro.macro_china_hk"
+    },
+    "macro_china_hk_building_volume": {
+     "module": "akshare.macro.macro_china_hk"
+    },
+    "macro_china_hk_cpi": {
+     "module": "akshare.macro.macro_china_hk"
+    },
+    "macro_china_hk_cpi_yoy": {
+     "module": "akshare.macro.macro_china_hk"
+    },
+    "macro_china_hk_gdp": {
+     "module": "akshare.macro.macro_china_hk"
+    },
+    "macro_china_hk_gdp_yoy": {
+     "module": "akshare.macro.macro_china_hk"
+    },
+    "macro_china_hk_ppi_yoy": {
+     "module": "akshare.macro.macro_china_hk"
+    },
+    "macro_china_hk_trade_balance_yoy": {
+     "module": "akshare.macro.macro_china_hk"
+    },
+    "macro_china_hk_unemployment_rate": {
+     "module": "akshare.macro.macro_china_hk"
+    },
+    "macro_china_industrial_value_added": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_insurance": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_insurance_income": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_international_tourism_fx": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_leverage_nifd": {
+     "module": "akshare.macro.macro_cnbs"
+    },
+    "macro_china_li_cx": {
+     "module": "akshare.macro.macro_china_cx"
+    },
+    "macro_china_lpi_index": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_mobile_number": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_money_supply_em": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_money_supply_sina": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_national_tax_receipts": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_nbs_nation": {
+     "module": "akshare.macro.macro_china_nbs"
+    },
+    "macro_china_nbs_region": {
+     "module": "akshare.macro.macro_china_nbs"
+    },
+    "macro_china_neaw_cx": {
+     "module": "akshare.macro.macro_china_cx"
+    },
+    "macro_china_neei_cx": {
+     "module": "akshare.macro.macro_china_cx"
+    },
+    "macro_china_nei_cx": {
+     "module": "akshare.macro.macro_china_cx"
+    },
+    "macro_china_new_financial_credit": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_new_house_price": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_passenger_load_factor": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_pmi": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_pmi_composite_cx": {
+     "module": "akshare.macro.macro_china_cx"
+    },
+    "macro_china_pmi_manufacturing_cx": {
+     "module": "akshare.macro.macro_china_cx"
+    },
+    "macro_china_pmi_services_cx": {
+     "module": "akshare.macro.macro_china_cx"
+    },
+    "macro_china_postal_telecommunicational": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_ppi": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_qli_cx": {
+     "module": "akshare.macro.macro_china_cx"
+    },
+    "macro_china_real_estate": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_reserve_requirement_ratio": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_retail_price_index": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_rmb_deposit_ths": {
+     "module": "akshare.macro.macro_finance_ths"
+    },
+    "macro_china_rmb_loan_ths": {
+     "module": "akshare.macro.macro_finance_ths"
+    },
+    "macro_china_social_financing": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_society_electricity": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_society_traffic_volume": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_stock_financing_ths": {
+     "module": "akshare.macro.macro_finance_ths"
+    },
+    "macro_china_stock_market_cap": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_ti_cx": {
+     "module": "akshare.macro.macro_china_cx"
+    },
+    "macro_china_urban_unemployment": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_vegetable_basket": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_china_yw_electronic_index": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_germany_cpi_mom": {
+     "module": "akshare.macro.macro_germany"
+    },
+    "macro_germany_cpi_yoy": {
+     "module": "akshare.macro.macro_germany"
+    },
+    "macro_germany_gdp": {
+     "module": "akshare.macro.macro_germany"
+    },
+    "macro_germany_ifo": {
+     "module": "akshare.macro.macro_germany"
+    },
+    "macro_germany_retail_sales_mom": {
+     "module": "akshare.macro.macro_germany"
+    },
+    "macro_germany_retail_sales_yoy": {
+     "module": "akshare.macro.macro_germany"
+    },
+    "macro_germany_trade_adjusted": {
+     "module": "akshare.macro.macro_germany"
+    },
+    "macro_germany_zew": {
+     "module": "akshare.macro.macro_germany"
+    },
+    "macro_japan_bank_rate": {
+     "module": "akshare.macro.macro_japan"
+    },
+    "macro_japan_core_cpi_yoy": {
+     "module": "akshare.macro.macro_japan"
+    },
+    "macro_japan_cpi_yoy": {
+     "module": "akshare.macro.macro_japan"
+    },
+    "macro_japan_leading_indicator": {
+     "module": "akshare.macro.macro_japan"
+    },
+    "macro_japan_unemployment_rate": {
+     "module": "akshare.macro.macro_japan"
+    },
+    "macro_shipping_bci": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_shipping_bcti": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_shipping_bdi": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_shipping_bpi": {
+     "module": "akshare.macro.macro_china"
+    },
+    "macro_swiss_bank_rate": {
+     "module": "akshare.macro.macro_swiss"
+    },
+    "macro_swiss_cpi_yoy": {
+     "module": "akshare.macro.macro_swiss"
+    },
+    "macro_swiss_gdp_qoq": {
+     "module": "akshare.macro.macro_swiss"
+    },
+    "macro_swiss_gdp_yoy": {
+     "module": "akshare.macro.macro_swiss"
+    },
+    "macro_swiss_svme": {
+     "module": "akshare.macro.macro_swiss"
+    },
+    "macro_swiss_trade": {
+     "module": "akshare.macro.macro_swiss"
+    },
+    "macro_uk_bank_rate": {
+     "module": "akshare.macro.macro_uk"
+    },
+    "macro_uk_core_cpi_mom": {
+     "module": "akshare.macro.macro_uk"
+    },
+    "macro_uk_core_cpi_yoy": {
+     "module": "akshare.macro.macro_uk"
+    },
+    "macro_uk_cpi_mom": {
+     "module": "akshare.macro.macro_uk"
+    },
+    "macro_uk_cpi_yoy": {
+     "module": "akshare.macro.macro_uk"
+    },
+    "macro_uk_gdp_qoq": {
+     "module": "akshare.macro.macro_uk"
+    },
+    "macro_uk_gdp_yoy": {
+     "module": "akshare.macro.macro_uk"
+    },
+    "macro_uk_halifax_mom": {
+     "module": "akshare.macro.macro_uk"
+    },
+    "macro_uk_halifax_yoy": {
+     "module": "akshare.macro.macro_uk"
+    },
+    "macro_uk_retail_sales_mom": {
+     "module": "akshare.macro.macro_uk"
+    },
+    "macro_uk_retail_sales_yoy": {
+     "module": "akshare.macro.macro_uk"
+    },
+    "macro_uk_rightmove_mom": {
+     "module": "akshare.macro.macro_uk"
+    },
+    "macro_uk_rightmove_yoy": {
+     "module": "akshare.macro.macro_uk"
+    },
+    "macro_uk_trade": {
+     "module": "akshare.macro.macro_uk"
+    },
+    "macro_uk_unemployment_rate": {
+     "module": "akshare.macro.macro_uk"
+    },
+    "macro_usa_cpi_yoy": {
+     "module": "akshare.macro.macro_usa"
+    },
+    "macro_usa_crude_production": {
+     "module": "akshare.macro.macro_usa"
+    },
+    "macro_usa_pending_home_sales_em": {
+     "module": "akshare.macro.macro_usa"
+    },
+    "option_cffex_hs300_daily_sina": {
+     "module": "akshare.option.option_finance_sina"
+    },
+    "option_cffex_hs300_list_sina": {
+     "module": "akshare.option.option_finance_sina"
+    },
+    "option_cffex_hs300_realtime_sina": {
+     "module": "akshare.option.option_finance_sina"
+    },
+    "option_cffex_sz50_daily_sina": {
+     "module": "akshare.option.option_finance_sina"
+    },
+    "option_cffex_sz50_list_sina": {
+     "module": "akshare.option.option_finance_sina"
+    },
+    "option_cffex_sz50_realtime_sina": {
+     "module": "akshare.option.option_finance_sina"
+    },
+    "option_cffex_zz1000_daily_sina": {
+     "module": "akshare.option.option_finance_sina"
+    },
+    "option_cffex_zz1000_list_sina": {
+     "module": "akshare.option.option_finance_sina"
+    },
+    "option_cffex_zz1000_realtime_sina": {
+     "module": "akshare.option.option_finance_sina"
+    },
+    "option_commodity_contract_sina": {
+     "module": "akshare.option.option_commodity_sina"
+    },
+    "option_commodity_contract_table_sina": {
+     "module": "akshare.option.option_commodity_sina"
+    },
+    "option_commodity_hist_sina": {
+     "module": "akshare.option.option_commodity_sina"
+    },
+    "option_contract_info_ctp": {
+     "module": "akshare.option.option_contract_info_ctp"
+    },
+    "option_current_day_sse": {
+     "module": "akshare.option.option_current_sse"
+    },
+    "option_current_day_szse": {
+     "module": "akshare.option.option_current_szse"
+    },
+    "option_daily_stats_sse": {
+     "module": "akshare.option.option_daily_stats_sse_szse"
+    },
+    "option_daily_stats_szse": {
+     "module": "akshare.option.option_daily_stats_sse_szse"
+    },
+    "option_fee_9qihuo": {
+     "module": "akshare.option.option_comm_qihuo"
+    },
+    "option_fee_symbol_9qihuo": {
+     "module": "akshare.option.option_comm_qihuo"
+    },
+    "option_finance_board": {
+     "module": "akshare.option.option_finance"
+    },
+    "option_finance_min_sina": {
+     "module": "akshare.option.option_finance_sina"
+    },
+    "option_finance_underlying_sse": {
+     "module": "akshare.option.option_finance"
+    },
+    "option_hist_czce": {
+     "module": "akshare.option.option_commodity"
+    },
+    "option_hist_dce": {
+     "module": "akshare.option.option_commodity"
+    },
+    "option_hist_gfex": {
+     "module": "akshare.option.option_commodity"
+    },
+    "option_hist_shfe": {
+     "module": "akshare.option.option_commodity"
+    },
+    "option_hist_yearly_czce": {
+     "module": "akshare.option.option_czce"
+    },
+    "option_lhb_em": {
+     "module": "akshare.option.option_lhb_em"
+    },
+    "option_margin": {
+     "module": "akshare.option.option_margin"
+    },
+    "option_margin_symbol": {
+     "module": "akshare.option.option_margin"
+    },
+    "option_min_em": {
+     "module": "akshare.option.option_finance_sina"
+    },
+    "option_premium_analysis_em": {
+     "module": "akshare.option.option_premium_analysis_em"
+    },
+    "option_realtime_em": {
+     "module": "akshare.option.option_em"
+    },
+    "option_risk_analysis_em": {
+     "module": "akshare.option.option_risk_analysis_em"
+    },
+    "option_risk_indicator_sse": {
+     "module": "akshare.option.option_risk_indicator_sse"
+    },
+    "option_sse_codes_sina": {
+     "module": "akshare.option.option_finance_sina"
+    },
+    "option_sse_daily_sina": {
+     "module": "akshare.option.option_finance_sina"
+    },
+    "option_sse_expire_day_sina": {
+     "module": "akshare.option.option_finance_sina"
+    },
+    "option_sse_greeks_sina": {
+     "module": "akshare.option.option_finance_sina"
+    },
+    "option_sse_list_sina": {
+     "module": "akshare.option.option_finance_sina"
+    },
+    "option_sse_min_sina": {
+     "module": "akshare.option.option_finance_sina"
+    },
+    "option_sse_realtime_sina": {
+     "module": "akshare.option.option_finance_sina"
+    },
+    "option_sse_underlying_realtime_sina": {
+     "module": "akshare.option.option_finance_sina"
+    },
+    "option_value_analysis_em": {
+     "module": "akshare.option.option_value_analysis_em"
+    },
+    "option_vol_gfex": {
+     "module": "akshare.option.option_commodity"
+    },
+    "option_vol_shfe": {
+     "module": "akshare.option.option_commodity"
+    },
+    "renamed_info": {
+     "module": "akshare.registry"
+    },
+    "research_epu_index": {
+     "module": "akshare.research.research_epu_index"
+    },
+    "research_ff_crr": {
+     "module": "akshare.research.research_ff_factor"
+    },
+    "research_fred_md": {
+     "module": "akshare.research.research_fred_md"
+    },
+    "research_fred_qd": {
+     "module": "akshare.research.research_fred_md"
+    },
+    "research_rv_input_futures_sina": {
+     "module": "akshare.research.research_rv"
+    },
+    "research_rv_input_stock_em": {
+     "module": "akshare.research.research_rv"
+    },
+    "research_rv_rlab": {
+     "module": "akshare.research.research_risk_rv"
+    },
+    "research_yz_rv": {
+     "module": "akshare.research.research_rv"
+    },
+    "search": {
+     "module": "akshare.registry"
+    },
+    "set_proxies": {
+     "module": "akshare.utils.context"
+    },
+    "set_timeout": {
+     "module": "akshare.utils.context"
+    },
+    "spot_corn_price_soozhu": {
+     "module": "akshare.spot.spot_hog_soozhu"
+    },
+    "spot_golden_benchmark_sge": {
+     "module": "akshare.spot.spot_sge"
+    },
+    "spot_hist_sge": {
+     "module": "akshare.spot.spot_sge"
+    },
+    "spot_hog_crossbred_soozhu": {
+     "module": "akshare.spot.spot_hog_soozhu"
+    },
+    "spot_hog_lean_price_soozhu": {
+     "module": "akshare.spot.spot_hog_soozhu"
+    },
+    "spot_hog_soozhu": {
+     "module": "akshare.spot.spot_hog_soozhu"
+    },
+    "spot_hog_three_way_soozhu": {
+     "module": "akshare.spot.spot_hog_soozhu"
+    },
+    "spot_hog_year_trend_soozhu": {
+     "module": "akshare.spot.spot_hog_soozhu"
+    },
+    "spot_mixed_feed_soozhu": {
+     "module": "akshare.spot.spot_hog_soozhu"
+    },
+    "spot_price_qh": {
+     "module": "akshare.spot.spot_price_qh"
+    },
+    "spot_price_table_qh": {
+     "module": "akshare.spot.spot_price_qh"
+    },
+    "spot_realtime_sge": {
+     "module": "akshare.spot.spot_sge"
+    },
+    "spot_sge_report_js": {
+     "module": "akshare.spot.spot_sge_js"
+    },
+    "spot_silver_benchmark_sge": {
+     "module": "akshare.spot.spot_sge"
+    },
+    "spot_soybean_price_soozhu": {
+     "module": "akshare.spot.spot_hog_soozhu"
+    },
+    "spot_symbol_table_sge": {
+     "module": "akshare.spot.spot_sge"
+    },
+    "stock_a_all_pb": {
+     "module": "akshare.stock.valuation.stock_all_pb"
+    },
+    "stock_a_below_net_asset_statistics": {
+     "module": "akshare.stock.valuation.stock_a_below_net_asset_statistics"
+    },
+    "stock_a_code_to_symbol": {
+     "module": "akshare.stock.other.stock_code_symbol"
+    },
+    "stock_a_congestion_lg": {
+     "module": "akshare.stock.valuation.stock_congestion_lg"
+    },
+    "stock_a_gxl_lg": {
+     "module": "akshare.stock.valuation.stock_gxl_lg"
+    },
+    "stock_a_high_low_statistics": {
+     "module": "akshare.stock.valuation.stock_a_high_low"
+    },
+    "stock_a_ttm_lyr": {
+     "module": "akshare.stock.valuation.stock_ttm_lyr"
+    },
+    "stock_account_statistics_em": {
+     "module": "akshare.stock.flow.stock_account_em"
+    },
+    "stock_add_stock": {
+     "module": "akshare.stock.issue.stock_finance_sina"
+    },
+    "stock_allotment_cninfo": {
+     "module": "akshare.stock.finance.stock_allotment_cninfo"
+    },
+    "stock_analyst_detail_em": {
+     "module": "akshare.stock.research.stock_analyst_em"
+    },
+    "stock_analyst_rank_em": {
+     "module": "akshare.stock.research.stock_analyst_em"
+    },
+    "stock_area_summary_szse": {
+     "module": "akshare.stock.quote.stock_summary"
+    },
+    "stock_balance_sheet_by_report_delisted_em": {
+     "module": "akshare.stock.finance.stock_three_report_em"
+    },
+    "stock_balance_sheet_by_report_em": {
+     "module": "akshare.stock.finance.stock_three_report_em"
+    },
+    "stock_balance_sheet_by_yearly_em": {
+     "module": "akshare.stock.finance.stock_three_report_em"
+    },
+    "stock_balance_sheet_ths": {
+     "module": "akshare.stock.finance.stock_finance_ths"
+    },
+    "stock_bid_ask_em": {
+     "module": "akshare.stock.quote.stock_ask_bid_em"
+    },
+    "stock_bj_a_spot_em": {
+     "module": "akshare.stock.quote.stock_hist_em"
+    },
+    "stock_board_change_em": {
+     "module": "akshare.stock.board.stock_pankou_em"
+    },
+    "stock_board_concept_cons_em": {
+     "module": "akshare.stock.board.stock_board_concept_em"
+    },
+    "stock_board_concept_hist_em": {
+     "module": "akshare.stock.board.stock_board_concept_em"
+    },
+    "stock_board_concept_hist_min_em": {
+     "module": "akshare.stock.board.stock_board_concept_em"
+    },
+    "stock_board_concept_index_ths": {
+     "module": "akshare.stock.board.stock_board_concept_ths"
+    },
+    "stock_board_concept_info_ths": {
+     "module": "akshare.stock.board.stock_board_concept_ths"
+    },
+    "stock_board_concept_name_em": {
+     "module": "akshare.stock.board.stock_board_concept_em"
+    },
+    "stock_board_concept_name_ths": {
+     "module": "akshare.stock.board.stock_board_concept_ths"
+    },
+    "stock_board_concept_spot_em": {
+     "module": "akshare.stock.board.stock_board_concept_em"
+    },
+    "stock_board_concept_summary_ths": {
+     "module": "akshare.stock.board.stock_board_concept_ths"
+    },
+    "stock_board_industry_cons_em": {
+     "module": "akshare.stock.board.stock_board_industry_em"
+    },
+    "stock_board_industry_hist_em": {
+     "module": "akshare.stock.board.stock_board_industry_em"
+    },
+    "stock_board_industry_hist_min_em": {
+     "module": "akshare.stock.board.stock_board_industry_em"
+    },
+    "stock_board_industry_index_ths": {
+     "module": "akshare.stock.board.stock_board_industry_ths"
+    },
+    "stock_board_industry_info_ths": {
+     "module": "akshare.stock.board.stock_board_industry_ths"
+    },
+    "stock_board_industry_name_em": {
+     "module": "akshare.stock.board.stock_board_industry_em"
+    },
+    "stock_board_industry_name_ths": {
+     "module": "akshare.stock.board.stock_board_industry_ths"
+    },
+    "stock_board_industry_spot_em": {
+     "module": "akshare.stock.board.stock_board_industry_em"
+    },
+    "stock_board_industry_summary_ths": {
+     "module": "akshare.stock.board.stock_board_industry_ths"
+    },
+    "stock_buffett_index_lg": {
+     "module": "akshare.stock.valuation.stock_buffett_index_lg"
+    },
+    "stock_calendar_dividend_baidu": {
+     "module": "akshare.stock.issue.stock_news_baidu"
+    },
+    "stock_calendar_report_baidu": {
+     "module": "akshare.stock.issue.stock_news_baidu"
+    },
+    "stock_calendar_suspend_baidu": {
+     "module": "akshare.stock.issue.stock_news_baidu"
+    },
+    "stock_cash_flow_sheet_by_quarterly_em": {
+     "module": "akshare.stock.finance.stock_three_report_em"
+    },
+    "stock_cash_flow_sheet_by_report_delisted_em": {
+     "module": "akshare.stock.finance.stock_three_report_em"
+    },
+    "stock_cash_flow_sheet_by_report_em": {
+     "module": "akshare.stock.finance.stock_three_report_em"
+    },
+    "stock_cash_flow_sheet_by_yearly_em": {
+     "module": "akshare.stock.finance.stock_three_report_em"
+    },
+    "stock_cash_flow_sheet_ths": {
+     "module": "akshare.stock.finance.stock_finance_ths"
+    },
+    "stock_cg_equity_mortgage_cninfo": {
+     "module": "akshare.stock.research.stock_cg_equity_mortgage"
+    },
+    "stock_cg_guarantee_cninfo": {
+     "module": "akshare.stock.research.stock_cg_guarantee"
+    },
+    "stock_cg_lawsuit_cninfo": {
+     "module": "akshare.stock.research.stock_cg_lawsuit"
+    },
+    "stock_changes_em": {
+     "module": "akshare.stock.board.stock_pankou_em"
+    },
+    "stock_circulate_stock_holder": {
+     "module": "akshare.stock.issue.stock_finance_sina"
+    },
+    "stock_classify_sina": {
+     "module": "akshare.stock.board.stock_classify_sina"
+    },
+    "stock_comment_detail_scrd_desire_em": {
+     "module": "akshare.stock.board.stock_comment_em"
+    },
+    "stock_comment_detail_scrd_focus_em": {
+     "module": "akshare.stock.board.stock_comment_em"
+    },
+    "stock_comment_detail_zhpj_lspf_em": {
+     "module": "akshare.stock.board.stock_comment_em"
+    },
+    "stock_comment_detail_zlkp_jgcyd_em": {
+     "module": "akshare.stock.board.stock_comment_em"
+    },
+    "stock_comment_em": {
+     "module": "akshare.stock.board.stock_comment_em"
+    },
+    "stock_cy_a_spot_em": {
+     "module": "akshare.stock.quote.stock_hist_em"
+    },
+    "stock_cyq_em": {
+     "module": "akshare.stock.flow.stock_cyq_em"
+    },
+    "stock_deal_daily_sse": {
+     "module": "akshare.stock.quote.stock_summary"
+    },
+    "stock_dividend_cninfo": {
+     "module": "akshare.stock.issue.stock_dividend_cninfo"
+    },
+    "stock_dxsyl_em": {
+     "module": "akshare.stock.issue.stock_dxsyl_em"
+    },
+    "stock_dzjy_hygtj": {
+     "module": "akshare.stock.flow.stock_dzjy_em"
+    },
+    "stock_dzjy_hyyybtj": {
+     "module": "akshare.stock.flow.stock_dzjy_em"
+    },
+    "stock_dzjy_mrmx": {
+     "module": "akshare.stock.flow.stock_dzjy_em"
+    },
+    "stock_dzjy_mrtj": {
+     "module": "akshare.stock.flow.stock_dzjy_em"
+    },
+    "stock_dzjy_sctj": {
+     "module": "akshare.stock.flow.stock_dzjy_em"
+    },
+    "stock_dzjy_yybph": {
+     "module": "akshare.stock.flow.stock_dzjy_em"
+    },
+    "stock_ebs_lg": {
+     "module": "akshare.stock.valuation.stock_ebs_lg"
+    },
+    "stock_esg_hz_sina": {
+     "module": "akshare.stock.other.stock_esg_sina"
+    },
+    "stock_esg_msci_sina": {
+     "module": "akshare.stock.other.stock_esg_sina"
+    },
+    "stock_esg_rft_sina": {
+     "module": "akshare.stock.other.stock_esg_sina"
+    },
+    "stock_esg_zd_sina": {
+     "module": "akshare.stock.other.stock_esg_sina"
+    },
+    "stock_fhps_detail_em": {
+     "module": "akshare.stock.issue.stock_fhps_em"
+    },
+    "stock_fhps_detail_ths": {
+     "module": "akshare.stock.issue.stock_fhps_ths"
+    },
+    "stock_fhps_em": {
+     "module": "akshare.stock.issue.stock_fhps_em"
+    },
+    "stock_financial_abstract": {
+     "module": "akshare.stock.issue.stock_finance_sina"
+    },
+    "stock_financial_analysis_indicator": {
+     "module": "akshare.stock.issue.stock_finance_sina"
+    },
+    "stock_financial_analysis_indicator_em": {
+     "module": "akshare.stock.issue.stock_finance_sina"
+    },
+    "stock_financial_hk_analysis_indicator_em": {
+     "module": "akshare.stock.finance.stock_finance_hk_em"
+    },
+    "stock_financial_hk_report_em": {
+     "module": "akshare.stock.finance.stock_finance_hk_em"
+    },
+    "stock_financial_key_indicator_ths": {
+     "module": "akshare.stock.finance.stock_finance_ths"
+    },
+    "stock_financial_report_sina": {
+     "module": "akshare.stock.issue.stock_finance_sina"
+    },
+    "stock_financial_us_analysis_indicator_em": {
+     "module": "akshare.stock.finance.stock_finance_us_em"
+    },
+    "stock_financial_us_report_em": {
+     "module": "akshare.stock.finance.stock_finance_us_em"
+    },
+    "stock_fund_flow_big_deal_ths": {
+     "module": "akshare.stock.flow.stock_fund_flow"
+    },
+    "stock_fund_flow_concept_hist_em": {
+     "module": "akshare.stock.flow.stock_fund_em"
+    },
+    "stock_fund_flow_concept_ths": {
+     "module": "akshare.stock.flow.stock_fund_flow"
+    },
+    "stock_fund_flow_individual_hist_em": {
+     "module": "akshare.stock.flow.stock_fund_em"
+    },
+    "stock_fund_flow_individual_rank_em": {
+     "module": "akshare.stock.flow.stock_fund_em"
+    },
+    "stock_fund_flow_individual_ths": {
+     "module": "akshare.stock.flow.stock_fund_flow"
+    },
+    "stock_fund_flow_industry_ths": {
+     "module": "akshare.stock.flow.stock_fund_flow"
+    },
+    "stock_fund_flow_main_em": {
+     "module": "akshare.stock.flow.stock_fund_em"
+    },
+    "stock_fund_flow_market_em": {
+     "module": "akshare.stock.flow.stock_fund_em"
+    },
+    "stock_fund_flow_sector_hist_em": {
+     "module": "akshare.stock.flow.stock_fund_em"
+    },
+    "stock_fund_flow_sector_rank_em": {
+     "module": "akshare.stock.flow.stock_fund_em"
+    },
+    "stock_fund_flow_sector_summary_em": {
+     "module": "akshare.stock.flow.stock_fund_em"
+    },
+    "stock_fund_stock_holder": {
+     "module": "akshare.stock.issue.stock_finance_sina"
+    },
+    "stock_gddh_em": {
+     "module": "akshare.stock.holder.stock_gddh_em"
+    },
+    "stock_gdfx_free_holding_analyse_em": {
+     "module": "akshare.stock.holder.stock_gdfx_em"
+    },
+    "stock_gdfx_free_holding_change_em": {
+     "module": "akshare.stock.holder.stock_gdfx_em"
+    },
+    "stock_gdfx_free_holding_detail_em": {
+     "module": "akshare.stock.holder.stock_gdfx_em"
+    },
+    "stock_gdfx_free_holding_statistics_em": {
+     "module": "akshare.stock.holder.stock_gdfx_em"
+    },
+    "stock_gdfx_free_holding_teamwork_em": {
+     "module": "akshare.stock.holder.stock_gdfx_em"
+    },
+    "stock_gdfx_free_top_10_em": {
+     "module": "akshare.stock.holder.stock_gdfx_em"
+    },
+    "stock_gdfx_holding_analyse_em": {
+     "module": "akshare.stock.holder.stock_gdfx_em"
+    },
+    "stock_gdfx_holding_change_em": {
+     "module": "akshare.stock.holder.stock_gdfx_em"
+    },
+    "stock_gdfx_holding_detail_em": {
+     "module": "akshare.stock.holder.stock_gdfx_em"
+    },
+    "stock_gdfx_holding_statistics_em": {
+     "module": "akshare.stock.holder.stock_gdfx_em"
+    },
+    "stock_gdfx_holding_teamwork_em": {
+     "module": "akshare.stock.holder.stock_gdfx_em"
+    },
+    "stock_gdfx_top_10_em": {
+     "module": "akshare.stock.holder.stock_gdfx_em"
+    },
+    "stock_ggcg_em": {
+     "module": "akshare.stock.holder.stock_gdzjc_em"
+    },
+    "stock_gpzy_distribute_statistics_bank_em": {
+     "module": "akshare.stock.holder.stock_gpzy_em"
+    },
+    "stock_gpzy_distribute_statistics_company_em": {
+     "module": "akshare.stock.holder.stock_gpzy_em"
+    },
+    "stock_gpzy_individual_pledge_ratio_detail_em": {
+     "module": "akshare.stock.holder.stock_gpzy_em"
+    },
+    "stock_gpzy_industry_data_em": {
+     "module": "akshare.stock.holder.stock_gpzy_em"
+    },
+    "stock_gpzy_pledge_ratio_detail_em": {
+     "module": "akshare.stock.holder.stock_gpzy_em"
+    },
+    "stock_gpzy_pledge_ratio_em": {
+     "module": "akshare.stock.holder.stock_gpzy_em"
+    },
+    "stock_gpzy_profile_em": {
+     "module": "akshare.stock.holder.stock_gpzy_em"
+    },
+    "stock_gsrl_gsdt_em": {
+     "module": "akshare.stock.issue.stock_gsrl_em"
+    },
+    "stock_history_dividend": {
+     "module": "akshare.stock.issue.stock_finance_sina"
+    },
+    "stock_history_dividend_detail": {
+     "module": "akshare.stock.issue.stock_finance_sina"
+    },
+    "stock_hk_company_profile_em": {
+     "module": "akshare.stock.quote.stock_profile_em"
+    },
+    "stock_hk_dividend_payout_em": {
+     "module": "akshare.stock.quote.stock_profile_em"
+    },
+    "stock_hk_famous_spot_em": {
+     "module": "akshare.stock.quote.stock_hk_famous"
+    },
+    "stock_hk_fhpx_detail_ths": {
+     "module": "akshare.stock.issue.stock_hk_fhpx_ths"
+    },
+    "stock_hk_financial_indicator_em": {
+     "module": "akshare.stock.quote.stock_profile_em"
+    },
+    "stock_hk_ggt_components_em": {
+     "module": "akshare.stock.flow.stock_hsgt_em"
+    },
+    "stock_hk_growth_comparison_em": {
+     "module": "akshare.stock.quote.stock_hk_comparison_em"
+    },
+    "stock_hk_gxl_lg": {
+     "module": "akshare.stock.valuation.stock_gxl_lg"
+    },
+    "stock_hk_hist_em": {
+     "module": "akshare.stock.quote.stock_hist_em"
+    },
+    "stock_hk_hist_min_em": {
+     "module": "akshare.stock.quote.stock_hist_em"
+    },
+    "stock_hk_hist_sina": {
+     "module": "akshare.stock.quote.stock_hk_sina"
+    },
+    "stock_hk_hot_rank_detail_em": {
+     "module": "akshare.stock.board.stock_hk_hot_rank_em"
+    },
+    "stock_hk_hot_rank_detail_realtime_em": {
+     "module": "akshare.stock.board.stock_hk_hot_rank_em"
+    },
+    "stock_hk_hot_rank_em": {
+     "module": "akshare.stock.board.stock_hk_hot_rank_em"
+    },
+    "stock_hk_hot_rank_latest_em": {
+     "module": "akshare.stock.board.stock_hk_hot_rank_em"
+    },
+    "stock_hk_indicator_eniu": {
+     "module": "akshare.stock.valuation.stock_a_indicator"
+    },
+    "stock_hk_main_board_spot_em": {
+     "module": "akshare.stock.quote.stock_hist_em"
+    },
+    "stock_hk_profit_forecast_et": {
+     "module": "akshare.stock.research.stock_profit_forecast_hk_etnet"
+    },
+    "stock_hk_scale_comparison_em": {
+     "module": "akshare.stock.quote.stock_hk_comparison_em"
+    },
+    "stock_hk_security_profile_em": {
+     "module": "akshare.stock.quote.stock_profile_em"
+    },
+    "stock_hk_spot_em": {
+     "module": "akshare.stock.quote.stock_hist_em"
+    },
+    "stock_hk_spot_sina": {
+     "module": "akshare.stock.quote.stock_hk_sina"
+    },
+    "stock_hk_valuation_baidu": {
+     "module": "akshare.stock.valuation.stock_hk_valuation_baidu"
+    },
+    "stock_hk_valuation_comparison_em": {
+     "module": "akshare.stock.quote.stock_hk_comparison_em"
+    },
+    "stock_hold_control_cninfo": {
+     "module": "akshare.stock.research.stock_hold_control_cninfo"
+    },
+    "stock_hold_management_detail_cninfo": {
+     "module": "akshare.stock.research.stock_hold_control_cninfo"
+    },
+    "stock_hold_management_detail_em": {
+     "module": "akshare.stock.research.stock_hold_control_em"
+    },
+    "stock_hold_management_person_em": {
+     "module": "akshare.stock.research.stock_hold_control_em"
+    },
+    "stock_hold_num_cninfo": {
+     "module": "akshare.stock.research.stock_hold_num_cninfo"
+    },
+    "stock_hot_deal_xq": {
+     "module": "akshare.stock.board.stock_hot_xq"
+    },
+    "stock_hot_follow_xq": {
+     "module": "akshare.stock.board.stock_hot_xq"
+    },
+    "stock_hot_keyword_em": {
+     "module": "akshare.stock.board.stock_hot_rank_em"
+    },
+    "stock_hot_rank_detail_em": {
+     "module": "akshare.stock.board.stock_hot_rank_em"
+    },
+    "stock_hot_rank_detail_realtime_em": {
+     "module": "akshare.stock.board.stock_hot_rank_em"
+    },
+    "stock_hot_rank_em": {
+     "module": "akshare.stock.board.stock_hot_rank_em"
+    },
+    "stock_hot_rank_latest_em": {
+     "module": "akshare.stock.board.stock_hot_rank_em"
+    },
+    "stock_hot_rank_relate_em": {
+     "module": "akshare.stock.board.stock_hot_rank_em"
+    },
+    "stock_hot_search_baidu": {
+     "module": "akshare.stock.board.stock_hot_search_baidu"
+    },
+    "stock_hot_tweet_xq": {
+     "module": "akshare.stock.board.stock_hot_xq"
+    },
+    "stock_hot_up_em": {
+     "module": "akshare.stock.board.stock_hot_up_em"
+    },
+    "stock_hsgt_fund_flow_summary_em": {
+     "module": "akshare.stock.flow.stock_hsgt_em"
+    },
+    "stock_hsgt_fund_min_em": {
+     "module": "akshare.stock.flow.stock_hsgt_min_em"
+    },
+    "stock_hsgt_hist_em": {
+     "module": "akshare.stock.flow.stock_hsgt_em"
+    },
+    "stock_hsgt_individual_detail_em": {
+     "module": "akshare.stock.flow.stock_hsgt_em"
+    },
+    "stock_hsgt_individual_em": {
+     "module": "akshare.stock.flow.stock_hsgt_em"
+    },
+    "stock_hsgt_institution_statistics_em": {
+     "module": "akshare.stock.flow.stock_hsgt_em"
+    },
+    "stock_hsgt_sh_hk_spot_em": {
+     "module": "akshare.stock.quote.stock_hsgt_spot_em"
+    },
+    "stock_hsgt_stock_statistics_em": {
+     "module": "akshare.stock.flow.stock_hsgt_em"
+    },
+    "stock_index_pb_lg": {
+     "module": "akshare.stock.valuation.stock_a_pe_and_pb"
+    },
+    "stock_index_pe_lg": {
+     "module": "akshare.stock.valuation.stock_a_pe_and_pb"
+    },
+    "stock_individual_basic_info_hk_xq": {
+     "module": "akshare.stock.quote.stock_basic_info_xq"
+    },
+    "stock_individual_basic_info_us_xq": {
+     "module": "akshare.stock.quote.stock_basic_info_xq"
+    },
+    "stock_individual_basic_info_xq": {
+     "module": "akshare.stock.quote.stock_basic_info_xq"
+    },
+    "stock_individual_info_em": {
+     "module": "akshare.stock.quote.stock_info_em"
+    },
+    "stock_individual_notice_report": {
+     "module": "akshare.stock.research.stock_notice"
+    },
+    "stock_individual_spot_xq": {
+     "module": "akshare.stock.quote.stock_xq"
+    },
+    "stock_industry_category_cninfo": {
+     "module": "akshare.stock.finance.stock_industry_cninfo"
+    },
+    "stock_industry_change_cninfo": {
+     "module": "akshare.stock.finance.stock_industry_cninfo"
+    },
+    "stock_industry_clf_hist_sw": {
+     "module": "akshare.stock.research.stock_industry_sw"
+    },
+    "stock_industry_pe_ratio_cninfo": {
+     "module": "akshare.stock.research.stock_industry_pe_cninfo"
+    },
+    "stock_info_a_code_name": {
+     "module": "akshare.stock.issue.stock_info"
+    },
+    "stock_info_bj_name_code": {
+     "module": "akshare.stock.issue.stock_info"
+    },
+    "stock_info_change_name": {
+     "module": "akshare.stock.issue.stock_info"
+    },
+    "stock_info_sh_delist": {
+     "module": "akshare.stock.issue.stock_info"
+    },
+    "stock_info_sh_name_code": {
+     "module": "akshare.stock.issue.stock_info"
+    },
+    "stock_info_sz_change_name": {
+     "module": "akshare.stock.issue.stock_info"
+    },
+    "stock_info_sz_delist": {
+     "module": "akshare.stock.issue.stock_info"
+    },
+    "stock_info_sz_name_code": {
+     "module": "akshare.stock.issue.stock_info"
+    },
+    "stock_inner_trade_xq": {
+     "module": "akshare.stock.board.stock_inner_trade_xq"
+    },
+    "stock_institute_hold": {
+     "module": "akshare.stock.holder.stock_hold"
+    },
+    "stock_institute_hold_detail": {
+     "module": "akshare.stock.holder.stock_hold"
+    },
+    "stock_institute_recommend": {
+     "module": "akshare.stock.research.stock_recommend"
+    },
+    "stock_institute_recommend_detail": {
+     "module": "akshare.stock.research.stock_recommend"
+    },
+    "stock_intraday_em": {
+     "module": "akshare.stock.quote.stock_intraday_em"
+    },
+    "stock_intraday_sina": {
+     "module": "akshare.stock.quote.stock_intraday_sina"
+    },
+    "stock_ipo_benefit_ths": {
+     "module": "akshare.stock.board.stock_board_industry_ths"
+    },
+    "stock_ipo_declare_em": {
+     "module": "akshare.stock.issue.stock_ipo_declare"
+    },
+    "stock_ipo_hk_ths": {
+     "module": "akshare.stock.issue.stock_ipo_ths"
+    },
+    "stock_ipo_info": {
+     "module": "akshare.stock.issue.stock_finance_sina"
+    },
+    "stock_ipo_review_em": {
+     "module": "akshare.stock.issue.stock_ipo_review"
+    },
+    "stock_ipo_summary_cninfo": {
+     "module": "akshare.stock.finance.stock_ipo_summary_cninfo"
+    },
+    "stock_ipo_ths": {
+     "module": "akshare.stock.issue.stock_ipo_ths"
+    },
+    "stock_ipo_tutor_em": {
+     "module": "akshare.stock.issue.stock_ipo_tutor"
+    },
+    "stock_irm_ans_cninfo": {
+     "module": "akshare.stock.board.stock_irm_cninfo"
+    },
+    "stock_irm_cninfo": {
+     "module": "akshare.stock.board.stock_irm_cninfo"
+    },
+    "stock_jgdy_detail_em": {
+     "module": "akshare.stock.holder.stock_jgdy_em"
+    },
+    "stock_jgdy_tj_em": {
+     "module": "akshare.stock.holder.stock_jgdy_em"
+    },
+    "stock_kc_a_spot_em": {
+     "module": "akshare.stock.quote.stock_hist_em"
+    },
+    "stock_lh_yyb_capital": {
+     "module": "akshare.stock.flow.stock_lh_yybpm"
+    },
+    "stock_lh_yyb_control": {
+     "module": "akshare.stock.flow.stock_lh_yybpm"
+    },
+    "stock_lh_yyb_most": {
+     "module": "akshare.stock.flow.stock_lh_yybpm"
+    },
+    "stock_lhb_detail_daily_sina": {
+     "module": "akshare.stock.flow.stock_lhb_sina"
+    },
+    "stock_lhb_detail_em": {
+     "module": "akshare.stock.flow.stock_lhb_em"
+    },
+    "stock_lhb_ggtj_sina": {
+     "module": "akshare.stock.flow.stock_lhb_sina"
+    },
+    "stock_lhb_hyyyb_em": {
+     "module": "akshare.stock.flow.stock_lhb_em"
+    },
+    "stock_lhb_jgmmtj_em": {
+     "module": "akshare.stock.flow.stock_lhb_em"
+    },
+    "stock_lhb_jgmx_sina": {
+     "module": "akshare.stock.flow.stock_lhb_sina"
+    },
+    "stock_lhb_jgstatistic_em": {
+     "module": "akshare.stock.flow.stock_lhb_em"
+    },
+    "stock_lhb_jgzz_sina": {
+     "module": "akshare.stock.flow.stock_lhb_sina"
+    },
+    "stock_lhb_stock_detail_date_em": {
+     "module": "akshare.stock.flow.stock_lhb_em"
+    },
+    "stock_lhb_stock_detail_em": {
+     "module": "akshare.stock.flow.stock_lhb_em"
+    },
+    "stock_lhb_stock_statistic_em": {
+     "module": "akshare.stock.flow.stock_lhb_em"
+    },
+    "stock_lhb_traderstatistic_em": {
+     "module": "akshare.stock.flow.stock_lhb_em"
+    },
+    "stock_lhb_yyb_detail_em": {
+     "module": "akshare.stock.flow.stock_lhb_em"
+    },
+    "stock_lhb_yybph_em": {
+     "module": "akshare.stock.flow.stock_lhb_em"
+    },
+    "stock_lhb_yytj_sina": {
+     "module": "akshare.stock.flow.stock_lhb_sina"
+    },
+    "stock_lrb_em": {
+     "module": "akshare.stock.finance.stock_report_em"
+    },
+    "stock_main_stock_holder": {
+     "module": "akshare.stock.issue.stock_finance_sina"
+    },
+    "stock_management_change_ths": {
+     "module": "akshare.stock.finance.stock_finance_ths"
+    },
+    "stock_margin_account_info": {
+     "module": "akshare.stock.flow.stock_margin_em"
+    },
+    "stock_margin_bse": {
+     "module": "akshare.stock.flow.stock_margin_bse"
+    },
+    "stock_margin_detail_bse": {
+     "module": "akshare.stock.flow.stock_margin_bse"
+    },
+    "stock_margin_detail_sse": {
+     "module": "akshare.stock.flow.stock_margin_sse"
+    },
+    "stock_margin_detail_szse": {
+     "module": "akshare.stock.flow.stock_margin_szse"
+    },
+    "stock_margin_ratio_pa": {
+     "module": "akshare.stock.flow.stock_margin_sse"
+    },
+    "stock_margin_sse": {
+     "module": "akshare.stock.flow.stock_margin_sse"
+    },
+    "stock_margin_sse_js": {
+     "module": "akshare.stock.flow.stock_margin_js"
+    },
+    "stock_margin_szse": {
+     "module": "akshare.stock.flow.stock_margin_szse"
+    },
+    "stock_margin_szse_js": {
+     "module": "akshare.stock.flow.stock_margin_js"
+    },
+    "stock_margin_underlying_info_bse": {
+     "module": "akshare.stock.flow.stock_margin_bse"
+    },
+    "stock_margin_underlying_info_szse": {
+     "module": "akshare.stock.flow.stock_margin_szse"
+    },
+    "stock_market_activity_legu": {
+     "module": "akshare.stock.valuation.stock_market_legu"
+    },
+    "stock_market_pb_lg": {
+     "module": "akshare.stock.valuation.stock_a_pe_and_pb"
+    },
+    "stock_market_pe_lg": {
+     "module": "akshare.stock.valuation.stock_a_pe_and_pb"
+    },
+    "stock_new_a_spot_em": {
+     "module": "akshare.stock.quote.stock_hist_em"
+    },
+    "stock_new_gh_cninfo": {
+     "module": "akshare.stock.research.stock_new_cninfo"
+    },
+    "stock_new_ipo_cninfo": {
+     "module": "akshare.stock.research.stock_new_cninfo"
+    },
+    "stock_news_cjzc_em": {
+     "module": "akshare.stock.research.stock_info"
+    },
+    "stock_news_em": {
+     "module": "akshare.stock.research.stock_news_stock"
+    },
+    "stock_news_global_cls": {
+     "module": "akshare.stock.research.stock_info"
+    },
+    "stock_news_global_em": {
+     "module": "akshare.stock.research.stock_info"
+    },
+    "stock_news_global_futu": {
+     "module": "akshare.stock.research.stock_info"
+    },
+    "stock_news_global_sina": {
+     "module": "akshare.stock.research.stock_info"
+    },
+    "stock_news_global_ths": {
+     "module": "akshare.stock.research.stock_info"
+    },
+    "stock_news_main_cx": {
+     "module": "akshare.stock.research.stock_news_cx"
+    },
+    "stock_notice_report": {
+     "module": "akshare.stock.research.stock_notice"
+    },
+    "stock_pg_em": {
+     "module": "akshare.stock.issue.stock_zf_pg"
+    },
+    "stock_profile_cninfo": {
+     "module": "akshare.stock.finance.stock_profile_cninfo"
+    },
+    "stock_profit_forecast_em": {
+     "module": "akshare.stock.research.stock_profit_forecast_em"
+    },
+    "stock_profit_forecast_ths": {
+     "module": "akshare.stock.research.stock_profit_forecast_ths"
+    },
+    "stock_profit_sheet_by_quarterly_em": {
+     "module": "akshare.stock.finance.stock_three_report_em"
+    },
+    "stock_profit_sheet_by_report_delisted_em": {
+     "module": "akshare.stock.finance.stock_three_report_em"
+    },
+    "stock_profit_sheet_by_report_em": {
+     "module": "akshare.stock.finance.stock_three_report_em"
+    },
+    "stock_profit_sheet_by_yearly_em": {
+     "module": "akshare.stock.finance.stock_three_report_em"
+    },
+    "stock_profit_sheet_ths": {
+     "module": "akshare.stock.finance.stock_finance_ths"
+    },
+    "stock_qbzf_em": {
+     "module": "akshare.stock.issue.stock_zf_pg"
+    },
+    "stock_qsjy_em": {
+     "module": "akshare.stock.research.stock_qsjy_em"
+    },
+    "stock_rank_cxd_ths": {
+     "module": "akshare.stock.other.stock_technology_ths"
+    },
+    "stock_rank_cxfl_ths": {
+     "module": "akshare.stock.other.stock_technology_ths"
+    },
+    "stock_rank_cxg_ths": {
+     "module": "akshare.stock.other.stock_technology_ths"
+    },
+    "stock_rank_cxsl_ths": {
+     "module": "akshare.stock.other.stock_technology_ths"
+    },
+    "stock_rank_ljqd_ths": {
+     "module": "akshare.stock.other.stock_technology_ths"
+    },
+    "stock_rank_ljqs_ths": {
+     "module": "akshare.stock.other.stock_technology_ths"
+    },
+    "stock_rank_lxsz_ths": {
+     "module": "akshare.stock.other.stock_technology_ths"
+    },
+    "stock_rank_lxxd_ths": {
+     "module": "akshare.stock.other.stock_technology_ths"
+    },
+    "stock_rank_xstp_ths": {
+     "module": "akshare.stock.other.stock_technology_ths"
+    },
+    "stock_rank_xxtp_ths": {
+     "module": "akshare.stock.other.stock_technology_ths"
+    },
+    "stock_rank_xzjp_ths": {
+     "module": "akshare.stock.other.stock_technology_ths"
+    },
+    "stock_rating_forecast_cninfo": {
+     "module": "akshare.stock.research.stock_rank_forecast"
+    },
+    "stock_register_all_em": {
+     "module": "akshare.stock.issue.stock_register_em"
+    },
+    "stock_register_bj": {
+     "module": "akshare.stock.issue.stock_register_em"
+    },
+    "stock_register_cyb": {
+     "module": "akshare.stock.issue.stock_register_em"
+    },
+    "stock_register_db": {
+     "module": "akshare.stock.issue.stock_register_em"
+    },
+    "stock_register_kcb": {
+     "module": "akshare.stock.issue.stock_register_em"
+    },
+    "stock_register_sh": {
+     "module": "akshare.stock.issue.stock_register_em"
+    },
+    "stock_register_sz": {
+     "module": "akshare.stock.issue.stock_register_em"
+    },
+    "stock_report_disclosure": {
+     "module": "akshare.stock.finance.stock_yjyg_cninfo"
+    },
+    "stock_report_fund_hold": {
+     "module": "akshare.stock.holder.stock_fund_hold"
+    },
+    "stock_report_fund_hold_detail": {
+     "module": "akshare.stock.holder.stock_fund_hold"
+    },
+    "stock_repurchase_em": {
+     "module": "akshare.stock.issue.stock_repurchase_em"
+    },
+    "stock_research_report_em": {
+     "module": "akshare.stock.research.stock_research_report_em"
+    },
+    "stock_restricted_release_detail_em": {
+     "module": "akshare.stock.issue.stock_restricted_em"
+    },
+    "stock_restricted_release_queue_em": {
+     "module": "akshare.stock.issue.stock_restricted_em"
+    },
+    "stock_restricted_release_queue_sina": {
+     "module": "akshare.stock.issue.stock_finance_sina"
+    },
+    "stock_restricted_release_stockholder_em": {
+     "module": "akshare.stock.issue.stock_restricted_em"
+    },
+    "stock_restricted_release_summary_em": {
+     "module": "akshare.stock.issue.stock_restricted_em"
+    },
+    "stock_sector_detail": {
+     "module": "akshare.stock.board.stock_industry"
+    },
+    "stock_sector_spot": {
+     "module": "akshare.stock.board.stock_industry"
+    },
+    "stock_sector_summary_szse": {
+     "module": "akshare.stock.quote.stock_summary"
+    },
+    "stock_sgt_reference_exchange_rate_sse": {
+     "module": "akshare.stock.flow.stock_hsgt_exchange_rate"
+    },
+    "stock_sgt_reference_exchange_rate_szse": {
+     "module": "akshare.stock.flow.stock_hsgt_exchange_rate"
+    },
+    "stock_sgt_settlement_exchange_rate_sse": {
+     "module": "akshare.stock.flow.stock_hsgt_exchange_rate"
+    },
+    "stock_sgt_settlement_exchange_rate_szse": {
+     "module": "akshare.stock.flow.stock_hsgt_exchange_rate"
+    },
+    "stock_sh_a_spot_em": {
+     "module": "akshare.stock.quote.stock_hist_em"
+    },
+    "stock_share_change_all_cninfo": {
+     "module": "akshare.stock.research.stock_hold_control_cninfo"
+    },
+    "stock_share_change_cninfo": {
+     "module": "akshare.stock.finance.stock_share_changes_cninfo"
+    },
+    "stock_share_hold_change_bse": {
+     "module": "akshare.stock.research.stock_share_hold"
+    },
+    "stock_share_hold_change_sse": {
+     "module": "akshare.stock.research.stock_share_hold"
+    },
+    "stock_share_hold_change_szse": {
+     "module": "akshare.stock.research.stock_share_hold"
+    },
+    "stock_shareholder_change_ths": {
+     "module": "akshare.stock.finance.stock_finance_ths"
+    },
+    "stock_sns_sseinfo": {
+     "module": "akshare.stock.board.stock_sns_sseinfo"
+    },
+    "stock_summary_sse": {
+     "module": "akshare.stock.quote.stock_summary"
+    },
+    "stock_summary_szse": {
+     "module": "akshare.stock.quote.stock_summary"
+    },
+    "stock_sy_em": {
+     "module": "akshare.stock.finance.stock_sy_em"
+    },
+    "stock_sy_hy_em": {
+     "module": "akshare.stock.finance.stock_sy_em"
+    },
+    "stock_sy_jz_em": {
+     "module": "akshare.stock.finance.stock_sy_em"
+    },
+    "stock_sy_profile_em": {
+     "module": "akshare.stock.finance.stock_sy_em"
+    },
+    "stock_sy_yq_em": {
+     "module": "akshare.stock.finance.stock_sy_em"
+    },
+    "stock_sz_a_spot_em": {
+     "module": "akshare.stock.quote.stock_hist_em"
+    },
+    "stock_target_price_js": {
+     "module": "akshare.stock.research.stock_us_js"
+    },
+    "stock_tfp_em": {
+     "module": "akshare.stock.issue.stock_tfp_em"
+    },
+    "stock_us_famous_spot_em": {
+     "module": "akshare.stock.quote.stock_us_famous"
+    },
+    "stock_us_hist_em": {
+     "module": "akshare.stock.quote.stock_hist_em"
+    },
+    "stock_us_hist_min_em": {
+     "module": "akshare.stock.quote.stock_hist_em"
+    },
+    "stock_us_hist_sina": {
+     "module": "akshare.stock.quote.stock_us_sina"
+    },
+    "stock_us_name_sina": {
+     "module": "akshare.stock.quote.stock_us_sina"
+    },
+    "stock_us_pink_spot_em": {
+     "module": "akshare.stock.quote.stock_us_pink"
+    },
+    "stock_us_spot_em": {
+     "module": "akshare.stock.quote.stock_hist_em"
+    },
+    "stock_us_spot_sina": {
+     "module": "akshare.stock.quote.stock_us_sina"
+    },
+    "stock_us_valuation_baidu": {
+     "module": "akshare.stock.valuation.stock_us_valuation_baidu"
+    },
+    "stock_value_em": {
+     "module": "akshare.stock.valuation.stock_value_em"
+    },
+    "stock_xgsglb_em": {
+     "module": "akshare.stock.issue.stock_dxsyl_em"
+    },
+    "stock_xgsr_ths": {
+     "module": "akshare.stock.board.stock_board_industry_ths"
+    },
+    "stock_xjll_em": {
+     "module": "akshare.stock.finance.stock_report_em"
+    },
+    "stock_yjbb_em": {
+     "module": "akshare.stock.finance.stock_yjbb_em"
+    },
+    "stock_yjkb_em": {
+     "module": "akshare.stock.finance.stock_yjyg_em"
+    },
+    "stock_yjyg_em": {
+     "module": "akshare.stock.finance.stock_yjyg_em"
+    },
+    "stock_yysj_em": {
+     "module": "akshare.stock.finance.stock_yjyg_em"
+    },
+    "stock_yzxdr_em": {
+     "module": "akshare.stock.holder.stock_yzxdr_em"
+    },
+    "stock_zcfz_bj_em": {
+     "module": "akshare.stock.finance.stock_report_em"
+    },
+    "stock_zcfz_em": {
+     "module": "akshare.stock.finance.stock_report_em"
+    },
+    "stock_zdhtmx_em": {
+     "module": "akshare.stock.research.stock_zdhtmx_em"
+    },
+    "stock_zh_a_cdr_hist_sina": {
+     "module": "akshare.stock.quote.stock_zh_a_sina"
+    },
+    "stock_zh_a_disclosure_relation_cninfo": {
+     "module": "akshare.stock.finance.stock_disclosure_cninfo"
+    },
+    "stock_zh_a_disclosure_report_cninfo": {
+     "module": "akshare.stock.finance.stock_disclosure_cninfo"
+    },
+    "stock_zh_a_gbjg_em": {
+     "module": "akshare.stock.finance.stock_gbjg_em"
+    },
+    "stock_zh_a_gdhs": {
+     "module": "akshare.stock.holder.stock_gdhs"
+    },
+    "stock_zh_a_gdhs_detail_em": {
+     "module": "akshare.stock.holder.stock_gdhs"
+    },
+    "stock_zh_a_hist_em": {
+     "module": "akshare.stock.quote.stock_hist_em"
+    },
+    "stock_zh_a_hist_min_em": {
+     "module": "akshare.stock.quote.stock_hist_em"
+    },
+    "stock_zh_a_hist_min_sina": {
+     "module": "akshare.stock.quote.stock_zh_a_sina"
+    },
+    "stock_zh_a_hist_pre_min_em": {
+     "module": "akshare.stock.quote.stock_hist_em"
+    },
+    "stock_zh_a_hist_sina": {
+     "module": "akshare.stock.quote.stock_zh_a_sina"
+    },
+    "stock_zh_a_hist_tx": {
+     "module": "akshare.stock.quote.stock_hist_tx"
+    },
+    "stock_zh_a_new": {
+     "module": "akshare.stock.quote.stock_zh_a_special"
+    },
+    "stock_zh_a_new_em": {
+     "module": "akshare.stock.quote.stock_zh_a_special"
+    },
+    "stock_zh_a_spot_em": {
+     "module": "akshare.stock.quote.stock_hist_em"
+    },
+    "stock_zh_a_spot_sina": {
+     "module": "akshare.stock.quote.stock_zh_a_sina"
+    },
+    "stock_zh_a_spot_tx": {
+     "module": "akshare.stock.quote.stock_zh_a_tx"
+    },
+    "stock_zh_a_st_em": {
+     "module": "akshare.stock.quote.stock_zh_a_special"
+    },
+    "stock_zh_a_stop_em": {
+     "module": "akshare.stock.quote.stock_zh_a_special"
+    },
+    "stock_zh_a_tick_tx": {
+     "module": "akshare.stock.quote.stock_zh_a_tick_tx"
+    },
+    "stock_zh_ab_comparison_em": {
+     "module": "akshare.stock.quote.stock_hist_em"
+    },
+    "stock_zh_ah_daily_tx": {
+     "module": "akshare.stock.quote.stock_zh_ah_tx"
+    },
+    "stock_zh_ah_name_tx": {
+     "module": "akshare.stock.quote.stock_zh_ah_tx"
+    },
+    "stock_zh_ah_spot_em": {
+     "module": "akshare.stock.quote.stock_hsgt_spot_em"
+    },
+    "stock_zh_ah_spot_tx": {
+     "module": "akshare.stock.quote.stock_zh_ah_tx"
+    },
+    "stock_zh_b_hist_min_sina": {
+     "module": "akshare.stock.quote.stock_zh_b_sina"
+    },
+    "stock_zh_b_hist_sina": {
+     "module": "akshare.stock.quote.stock_zh_b_sina"
+    },
+    "stock_zh_b_spot_em": {
+     "module": "akshare.stock.quote.stock_hist_em"
+    },
+    "stock_zh_b_spot_sina": {
+     "module": "akshare.stock.quote.stock_zh_b_sina"
+    },
+    "stock_zh_dupont_comparison_em": {
+     "module": "akshare.stock.quote.stock_zh_comparison_em"
+    },
+    "stock_zh_growth_comparison_em": {
+     "module": "akshare.stock.quote.stock_zh_comparison_em"
+    },
+    "stock_zh_kcb_hist_sina": {
+     "module": "akshare.stock.quote.stock_zh_kcb_sina"
+    },
+    "stock_zh_kcb_report_em": {
+     "module": "akshare.stock.quote.stock_zh_kcb_report"
+    },
+    "stock_zh_kcb_spot_sina": {
+     "module": "akshare.stock.quote.stock_zh_kcb_sina"
+    },
+    "stock_zh_scale_comparison_em": {
+     "module": "akshare.stock.quote.stock_zh_comparison_em"
+    },
+    "stock_zh_valuation_baidu": {
+     "module": "akshare.stock.valuation.stock_zh_valuation_baidu"
+    },
+    "stock_zh_valuation_comparison_em": {
+     "module": "akshare.stock.quote.stock_zh_comparison_em"
+    },
+    "stock_zh_vote_baidu": {
+     "module": "akshare.stock.valuation.stock_zh_vote_baidu"
+    },
+    "stock_zt_pool_dtgc_em": {
+     "module": "akshare.stock.quote.stock_ztb_em"
+    },
+    "stock_zt_pool_em": {
+     "module": "akshare.stock.quote.stock_ztb_em"
+    },
+    "stock_zt_pool_previous_em": {
+     "module": "akshare.stock.quote.stock_ztb_em"
+    },
+    "stock_zt_pool_strong_em": {
+     "module": "akshare.stock.quote.stock_ztb_em"
+    },
+    "stock_zt_pool_sub_new_em": {
+     "module": "akshare.stock.quote.stock_ztb_em"
+    },
+    "stock_zt_pool_zbgc_em": {
+     "module": "akshare.stock.quote.stock_ztb_em"
+    },
+    "stock_zygc_em": {
+     "module": "akshare.stock.finance.stock_zygc"
+    },
+    "stock_zyjs_ths": {
+     "module": "akshare.stock.finance.stock_zyjs_ths"
+    }
+   },
+   "last_success": "2026-12-02T18:12:12+00:00",
+   "origin": "https://pypi.org/project/akshare/1.20.73/",
+   "state": "observed"
+  },
+  "qmt": {
+   "checked_at": "2026-12-02T18:12:12+00:00",
+   "entries": {
+    "add_sector": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "call_formula": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "call_formula_batch": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "conv_time": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "create_sector": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "create_sector_folder": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "download_cb_data": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "download_etf_info": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "download_financial_data": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "download_financial_data2": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "download_history_contracts": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "download_history_data": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "download_history_data2": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "download_holiday_data": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "download_index_weight": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "download_sector_data": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "generate_index_data": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "get_cb_info": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "get_divid_factors": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "get_etf_info": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "get_financial_data": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "get_full_kline": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "get_full_tick": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "get_holidays": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "get_index_weight": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "get_instrument_detail": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "get_instrument_type": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "get_ipo_info": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "get_local_data": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "get_market_data": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "get_market_data_ex": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "get_option_detail_data": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "get_period_list": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "get_sector_list": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "get_stock_list_in_sector": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "get_trade_times": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "get_trading_calendar": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "get_trading_dates": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "get_trading_time": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "on_data": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "print": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "remove_sector": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "remove_stock_from_sector": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "reset_sector": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "run": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "subscribe_formula": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "subscribe_quote": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "subscribe_whole_quote": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "unsubscribe_formula": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    },
+    "unsubscribe_quote": {
+     "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
+    }
+   },
+   "last_success": "2026-12-02T18:12:12+00:00",
+   "origin": "https://dict.thinktrader.net/nativeApi/xtdata.html",
+   "state": "observed"
+  },
+  "tushare": {
+   "checked_at": "2026-12-02T18:12:12+00:00",
+   "entries": {
+    "access:10000以上": {
+     "conditions": [
+      "500",
+      "常规数据无上限，特色数据300次每分钟",
+      "特色数据权限，包括盈利预测数据、每日筹码和胜率、筹码分布、券商每月金股等数据",
+      "1000"
+     ],
+     "url": "https://tushare.pro/document/1?doc_id=290"
+    },
+    "access:120": {
+     "conditions": [
+      "50",
+      "8000次",
+      "非复权日线数据，其他接口无法调取",
+      "0"
+     ],
+     "url": "https://tushare.pro/document/1?doc_id=290"
+    },
+    "access:15000以上": {
+     "conditions": [
+      "500",
+      "特色数据无总量限制",
+      "特色数据专属权限",
+      "1500"
+     ],
+     "url": "https://tushare.pro/document/1?doc_id=290"
+    },
+    "access:2000以上": {
+     "conditions": [
+      "200",
+      "100000次/个API",
+      "可参考每个接口文档的积分要求",
+      "200"
+     ],
+     "url": "https://tushare.pro/document/1?doc_id=290"
+    },
+    "access:5000以上": {
+     "conditions": [
+      "500",
+      "常规数据无上限",
+      "可参考每个接口文档的积分要求",
+      "500"
+     ],
+     "url": "https://tushare.pro/document/1?doc_id=290"
+    },
+    "access:ETF实时参考": {
+     "conditions": [
+      "盘中ETF实时申赎和IOPV情况",
+      "盘中更新",
+      "300/月",
+      "每分钟50次，每次可以提取全市场"
+     ],
+     "url": "https://tushare.pro/document/1?doc_id=290"
+    },
+    "access:ETF实时日线": {
+     "conditions": [
+      "开盘后当日ETF实时日线成交情况",
+      "每天9点半开始",
+      "200/月",
+      "每分钟50次，每次可以提取全市场"
+     ],
+     "url": "https://tushare.pro/document/1?doc_id=290"
+    },
+    "access:上证e互动、深证互动易": {
+     "conditions": [
+      "上海和深圳交易所董秘问答文本数据",
+      "历史：深证25年历史 上证2年历史，每天更新数据",
+      "单独500元",
+      "每分钟500次，总量不限制"
+     ],
+     "url": "https://tushare.pro/document/1?doc_id=290"
+    },
+    "access:公告信息": {
+     "conditions": [
+      "包括上市公司、基金、固收相关的历史和增量公告，包括标题和pdf下载链接",
+      "10年以上",
+      "单独1000元",
+      "每分钟500次"
+     ],
+     "url": "https://tushare.pro/document/1?doc_id=290"
+    },
+    "access:券商研报库": {
+     "conditions": [
+      "券商研究报告",
+      "每天更新两次",
+      "单独500元",
+      "每分钟500次"
+     ],
+     "url": "https://tushare.pro/document/1?doc_id=290"
+    },
+    "access:历史分钟": {
+     "conditions": [
+      "1、5、15、30、60分钟",
+      "2009年",
+      "单独2000元",
+      "每分钟500次，每次8000行数据，正常调取"
+     ],
+     "url": "https://tushare.pro/document/1?doc_id=290"
+    },
+    "access:可转债价格变动": {
+     "conditions": [
+      "可转债转股价变动",
+      "全历史",
+      "单独500元",
+      "每分钟500次，总量不限制"
+     ],
+     "url": "https://tushare.pro/document/1?doc_id=290"
+    },
+    "access:央行货币政策执行报告": {
+     "conditions": [
+      "央行货币政策执行报告",
+      "每月更新",
+      "单独200元",
+      "每分钟200次"
+     ],
+     "url": "https://tushare.pro/document/1?doc_id=290"
+    },
+    "access:实时分钟": {
+     "conditions": [
+      "1、5、15、30、60分钟",
+      "实时",
+      "1000/月",
+      "每分钟500次，单次可同时请求300个公司"
+     ],
+     "url": "https://tushare.pro/document/1?doc_id=290"
+    },
+    "access:实时日线": {
+     "conditions": [
+      "开盘后当日实时日线成交情况",
+      "每天9点半开始",
+      "200/月",
+      "每分钟50次，每次可以提取全市场"
+     ],
+     "url": "https://tushare.pro/document/1?doc_id=290"
+    },
+    "access:指数实时日线": {
+     "conditions": [
+      "开盘后指数实时成交情况",
+      "每天9点半开始",
+      "200/月",
+      "每分钟50次，每次可以提取全市场"
+     ],
+     "url": "https://tushare.pro/document/1?doc_id=290"
+    },
+    "access:政策法规库": {
+     "conditions": [
+      "国家政策法规库",
+      "每天更新一次",
+      "单独1000元",
+      "每分钟500次"
+     ],
+     "url": "https://tushare.pro/document/1?doc_id=290"
+    },
+    "access:新闻资讯": {
+     "conditions": [
+      "快讯、长篇新闻、新闻联播",
+      "3年以上",
+      "单独1000元",
+      "每分钟400次，总量不限制"
+     ],
+     "url": "https://tushare.pro/document/1?doc_id=290"
+    },
+    "access:期权历史分钟": {
+     "conditions": [
+      "1、5、15、30、60分钟",
+      "2010年",
+      "单独2000元，包含股指和商品期权",
+      "每分钟500次，每次8000行数据，总量不限制"
+     ],
+     "url": "https://tushare.pro/document/1?doc_id=290"
+    },
+    "access:期货历史分钟": {
+     "conditions": [
+      "1、5、15、30、60分钟",
+      "2010年",
+      "单独2000元",
+      "每分钟500次，每次8000行数据，总量不限制"
+     ],
+     "url": "https://tushare.pro/document/1?doc_id=290"
+    },
+    "access:期货实时分钟": {
+     "conditions": [
+      "1、5、15、30、60分钟",
+      "全市场日盘夜盘实时更新",
+      "1000/月",
+      "支持SDK/HTTP/WebSocket"
+     ],
+     "url": "https://tushare.pro/document/1?doc_id=290"
+    },
+    "access:港股财报": {
+     "conditions": [
+      "财报",
+      "2000年",
+      "单独500元",
+      "每分钟500次，每次10000行，总量不限制"
+     ],
+     "url": "https://tushare.pro/document/1?doc_id=290"
+    },
+    "access:申万分钟": {
+     "conditions": [
+      "同上",
+      "2015年",
+      "单独2000元",
+      "每分钟500次，每次8000行数据，总量不限制"
+     ],
+     "url": "https://tushare.pro/document/1?doc_id=290"
+    },
+    "access:申万指数实时行情": {
+     "conditions": [
+      "开盘后申万指数实时行情情况",
+      "每天9点半开始",
+      "200/月",
+      "每分钟50次，每次可以提取全市场"
+     ],
+     "url": "https://tushare.pro/document/1?doc_id=290"
+    },
+    "access:盘前股本": {
+     "conditions": [
+      "开盘前当日股本情况",
+      "近2年，每天更新次日数据",
+      "单独500元",
+      "每分钟500次，总量不限制"
+     ],
+     "url": "https://tushare.pro/document/1?doc_id=290"
+    },
+    "access:类型": {
+     "conditions": [
+      "包含数据",
+      "历史起始",
+      "价格（元/年）",
+      "频次"
+     ],
+     "url": "https://tushare.pro/document/1?doc_id=290"
+    },
+    "access:美股日线": {
+     "conditions": [
+      "日线，包含估值指标、换手率等，提供复权行情",
+      "全历史",
+      "单独2000元",
+      "每分钟500次，每次8000行，总量不限制"
+     ],
+     "url": "https://tushare.pro/document/1?doc_id=290"
+    },
+    "access:美股财报": {
+     "conditions": [
+      "财报",
+      "2000年",
+      "单独500元",
+      "每分钟500次，每次10000行，总量不限制"
+     ],
+     "url": "https://tushare.pro/document/1?doc_id=290"
+    },
+    "access:集合竞价": {
+     "conditions": [
+      "开盘后当日集合竞价成交情况",
+      "每天9点半之前可以提取当日集合成交",
+      "单独500元",
+      "每分钟500次，总量不限制"
+     ],
+     "url": "https://tushare.pro/document/1?doc_id=290"
+    },
+    "doc:100": {
+     "name": "股票曾用名",
+     "url": "https://tushare.pro/document/2?doc_id=100"
+    },
+    "doc:103": {
+     "conditions": [
+      "权限：起始时间2000-01-01，单次查询返回2000行，每日20点~21点更新，用户需要至少2000积分才可以调取，具体请参阅"
+     ],
+     "endpoint": "dividend",
+     "fields": [
+      "ann_date",
+      "base_date",
+      "base_share",
+      "cash_div",
+      "cash_div_tax",
+      "div_listdate",
+      "div_proc",
+      "end_date",
+      "ex_date",
+      "imp_ann_date",
+      "pay_date",
+      "record_date",
+      "stk_bo_rate",
+      "stk_co_rate",
+      "stk_div",
+      "ts_code"
+     ],
+     "name": "分红送股数据",
+     "url": "https://tushare.pro/document/2?doc_id=103"
+    },
+    "doc:106": {
+     "name": "龙虎榜每日统计单",
+     "url": "https://tushare.pro/document/2?doc_id=106"
+    },
+    "doc:107": {
+     "name": "龙虎榜机构交易单",
+     "url": "https://tushare.pro/document/2?doc_id=107"
+    },
+    "doc:109": {
+     "name": "通用行情接口",
+     "url": "https://tushare.pro/document/2?doc_id=109"
+    },
+    "doc:110": {
+     "name": "股权质押统计数据",
+     "url": "https://tushare.pro/document/2?doc_id=110"
+    },
+    "doc:111": {
+     "name": "股权质押明细数据",
+     "url": "https://tushare.pro/document/2?doc_id=111"
+    },
+    "doc:112": {
+     "name": "上市公司基本信息",
+     "url": "https://tushare.pro/document/2?doc_id=112"
+    },
+    "doc:118": {
+     "name": "基金管理人",
+     "url": "https://tushare.pro/document/2?doc_id=118"
+    },
+    "doc:119": {
+     "conditions": [
+      "积分：用户需要至少2000积分才可以调取，具体请参阅"
+     ],
+     "endpoint": "fund_nav",
+     "fields": [
+      "accum_div",
+      "accum_nav",
+      "adj_nav",
+      "ann_date",
+      "end_date",
+      "market",
+      "nav_date",
+      "net_asset",
+      "start_date",
+      "total_netasset",
+      "ts_code",
+      "unit_nav"
+     ],
+     "name": "基金净值",
+     "url": "https://tushare.pro/document/2?doc_id=119"
+    },
+    "doc:120": {
+     "name": "基金分红",
+     "url": "https://tushare.pro/document/2?doc_id=120"
+    },
+    "doc:121": {
+     "name": "基金持仓",
+     "url": "https://tushare.pro/document/2?doc_id=121"
+    },
+    "doc:123": {
+     "name": "IPO新股上市",
+     "url": "https://tushare.pro/document/2?doc_id=123"
+    },
+    "doc:124": {
+     "name": "股票回购",
+     "url": "https://tushare.pro/document/2?doc_id=124"
+    },
+    "doc:127": {
+     "conditions": [
+      "限量：单次最大5000行记录，可以根据ETF代码和日期循环获取历史，总量不限制",
+      "积分：需要至少5000积分才可以调取，8000积分频次更高，具体请参阅"
+     ],
+     "endpoint": "fund_daily",
+     "fields": [
+      "amount",
+      "change",
+      "close",
+      "end_date",
+      "high",
+      "low",
+      "open",
+      "pct_chg",
+      "pre_close",
+      "start_date",
+      "trade_date",
+      "ts_code",
+      "vol"
+     ],
+     "name": "ETF日线行情",
+     "url": "https://tushare.pro/document/2?doc_id=127"
+    },
+    "doc:128": {
+     "name": "大盘指数每日指标",
+     "url": "https://tushare.pro/document/2?doc_id=128"
+    },
+    "doc:134": {
+     "name": "期货数据",
+     "url": "https://tushare.pro/document/2?doc_id=134"
+    },
+    "doc:135": {
+     "name": "合约信息",
+     "url": "https://tushare.pro/document/2?doc_id=135"
+    },
+    "doc:138": {
+     "name": "期货日线行情",
+     "url": "https://tushare.pro/document/2?doc_id=138"
+    },
+    "doc:139": {
+     "name": "每日持仓排名",
+     "url": "https://tushare.pro/document/2?doc_id=139"
+    },
+    "doc:14": {
+     "name": "格式说明",
+     "url": "https://tushare.pro/document/2?doc_id=14"
+    },
+    "doc:140": {
+     "name": "仓单日报",
+     "url": "https://tushare.pro/document/2?doc_id=140"
+    },
+    "doc:141": {
+     "name": "每日结算参数",
+     "url": "https://tushare.pro/document/2?doc_id=141"
+    },
+    "doc:142": {
+     "conditions": [],
+     "fields": [],
+     "name": "大模型语料",
+     "url": "https://tushare.pro/document/2?doc_id=142"
+    },
+    "doc:143": {
+     "name": "新闻快讯（短讯）",
+     "url": "https://tushare.pro/document/2?doc_id=143"
+    },
+    "doc:144": {
+     "name": "周线行情",
+     "url": "https://tushare.pro/document/2?doc_id=144"
+    },
+    "doc:145": {
+     "name": "月线行情",
+     "url": "https://tushare.pro/document/2?doc_id=145"
+    },
+    "doc:146": {
+     "name": "复权行情",
+     "url": "https://tushare.pro/document/2?doc_id=146"
+    },
+    "doc:147": {
+     "name": "宏观经济",
+     "url": "https://tushare.pro/document/2?doc_id=147"
+    },
+    "doc:148": {
+     "name": "利率数据",
+     "url": "https://tushare.pro/document/2?doc_id=148"
+    },
+    "doc:149": {
+     "name": "Shibor利率",
+     "url": "https://tushare.pro/document/2?doc_id=149"
+    },
+    "doc:15": {
+     "name": "行情数据",
+     "url": "https://tushare.pro/document/2?doc_id=15"
+    },
+    "doc:150": {
+     "name": "Shibor报价数据",
+     "url": "https://tushare.pro/document/2?doc_id=150"
+    },
+    "doc:151": {
+     "name": "LPR贷款基础利率",
+     "url": "https://tushare.pro/document/2?doc_id=151"
+    },
+    "doc:152": {
+     "name": "Libor利率",
+     "url": "https://tushare.pro/document/2?doc_id=152"
+    },
+    "doc:153": {
+     "name": "Hibor利率",
+     "url": "https://tushare.pro/document/2?doc_id=153"
+    },
+    "doc:154": {
+     "name": "新闻联播文字稿",
+     "url": "https://tushare.pro/document/2?doc_id=154"
+    },
+    "doc:157": {
+     "name": "期权数据",
+     "url": "https://tushare.pro/document/2?doc_id=157"
+    },
+    "doc:158": {
+     "name": "期权合约信息",
+     "url": "https://tushare.pro/document/2?doc_id=158"
+    },
+    "doc:159": {
+     "name": "期权日线行情",
+     "url": "https://tushare.pro/document/2?doc_id=159"
+    },
+    "doc:16": {
+     "name": "财务数据",
+     "url": "https://tushare.pro/document/2?doc_id=16"
+    },
+    "doc:160": {
+     "name": "限售股解禁",
+     "url": "https://tushare.pro/document/2?doc_id=160"
+    },
+    "doc:161": {
+     "name": "大宗交易",
+     "url": "https://tushare.pro/document/2?doc_id=161"
+    },
+    "doc:162": {
+     "name": "财报披露日期表",
+     "url": "https://tushare.pro/document/2?doc_id=162"
+    },
+    "doc:164": {
+     "name": "股票开户数据（停）",
+     "url": "https://tushare.pro/document/2?doc_id=164"
+    },
+    "doc:165": {
+     "name": "股票开户数据（旧）",
+     "url": "https://tushare.pro/document/2?doc_id=165"
+    },
+    "doc:166": {
+     "name": "股东人数",
+     "url": "https://tushare.pro/document/2?doc_id=166"
+    },
+    "doc:17": {
+     "name": "参考数据",
+     "url": "https://tushare.pro/document/2?doc_id=17"
+    },
+    "doc:170": {
+     "name": "个股资金流向",
+     "url": "https://tushare.pro/document/2?doc_id=170"
+    },
+    "doc:171": {
+     "name": "指数周线行情",
+     "url": "https://tushare.pro/document/2?doc_id=171"
+    },
+    "doc:172": {
+     "name": "指数月线行情",
+     "url": "https://tushare.pro/document/2?doc_id=172"
+    },
+    "doc:173": {
+     "name": "温州民间借贷利率",
+     "url": "https://tushare.pro/document/2?doc_id=173"
+    },
+    "doc:174": {
+     "name": "广州民间借贷利率",
+     "url": "https://tushare.pro/document/2?doc_id=174"
+    },
+    "doc:175": {
+     "name": "股东增减持",
+     "url": "https://tushare.pro/document/2?doc_id=175"
+    },
+    "doc:176": {
+     "name": "上市公司公告",
+     "url": "https://tushare.pro/document/2?doc_id=176"
+    },
+    "doc:177": {
+     "name": "外汇数据",
+     "url": "https://tushare.pro/document/2?doc_id=177"
+    },
+    "doc:178": {
+     "name": "外汇基础信息（海外）",
+     "url": "https://tushare.pro/document/2?doc_id=178"
+    },
+    "doc:179": {
+     "name": "外汇日线行情",
+     "url": "https://tushare.pro/document/2?doc_id=179"
+    },
+    "doc:18": {
+     "name": "公募基金",
+     "url": "https://tushare.pro/document/2?doc_id=18"
+    },
+    "doc:181": {
+     "name": "申万行业分类",
+     "url": "https://tushare.pro/document/2?doc_id=181"
+    },
+    "doc:183": {
+     "name": "每日涨跌停价格",
+     "url": "https://tushare.pro/document/2?doc_id=183"
+    },
+    "doc:184": {
+     "name": "债券专题",
+     "url": "https://tushare.pro/document/2?doc_id=184"
+    },
+    "doc:185": {
+     "name": "可转债基础信息",
+     "url": "https://tushare.pro/document/2?doc_id=185"
+    },
+    "doc:186": {
+     "name": "可转债发行",
+     "url": "https://tushare.pro/document/2?doc_id=186"
+    },
+    "doc:187": {
+     "name": "可转债历史日线",
+     "url": "https://tushare.pro/document/2?doc_id=187"
+    },
+    "doc:189": {
+     "name": "期货主力与连续合约",
+     "url": "https://tushare.pro/document/2?doc_id=189"
+    },
+    "doc:19": {
+     "name": "基金列表",
+     "url": "https://tushare.pro/document/2?doc_id=19"
+    },
+    "doc:190": {
+     "name": "港股数据",
+     "url": "https://tushare.pro/document/2?doc_id=190"
+    },
+    "doc:191": {
+     "name": "港股基础信息",
+     "url": "https://tushare.pro/document/2?doc_id=191"
+    },
+    "doc:192": {
+     "name": "港股日线行情",
+     "url": "https://tushare.pro/document/2?doc_id=192"
+    },
+    "doc:193": {
+     "name": "上市公司管理层",
+     "url": "https://tushare.pro/document/2?doc_id=193"
+    },
+    "doc:194": {
+     "name": "管理层薪酬和持股",
+     "url": "https://tushare.pro/document/2?doc_id=194"
+    },
+    "doc:195": {
+     "name": "新闻通讯（长篇）",
+     "url": "https://tushare.pro/document/2?doc_id=195"
+    },
+    "doc:199": {
+     "conditions": [
+      "限量：单次最大提取2000行记录，可循环提取，数据总量不限制",
+      "积分：用户积2000积分可调取，超过5000积分以上频次相对较高。具体请参阅"
+     ],
+     "endpoint": "fund_adj",
+     "fields": [
+      "adj_factor",
+      "end_date",
+      "limit",
+      "offset",
+      "start_date",
+      "trade_date",
+      "ts_code"
+     ],
+     "name": "ETF复权因子",
+     "url": "https://tushare.pro/document/2?doc_id=199"
+    },
+    "doc:201": {
+     "name": "国债收益率曲线",
+     "url": "https://tushare.pro/document/2?doc_id=201"
+    },
+    "doc:207": {
+     "name": "基金规模",
+     "url": "https://tushare.pro/document/2?doc_id=207"
+    },
+    "doc:208": {
+     "name": "基金经理",
+     "url": "https://tushare.pro/document/2?doc_id=208"
+    },
+    "doc:211": {
+     "name": "国际主要指数",
+     "url": "https://tushare.pro/document/2?doc_id=211"
+    },
+    "doc:214": {
+     "name": "每日停复牌信息",
+     "url": "https://tushare.pro/document/2?doc_id=214"
+    },
+    "doc:215": {
+     "name": "沪深市场每日交易统计",
+     "url": "https://tushare.pro/document/2?doc_id=215"
+    },
+    "doc:216": {
+     "name": "期货主要品种交易周报",
+     "url": "https://tushare.pro/document/2?doc_id=216"
+    },
+    "doc:217": {
+     "name": "国际宏观",
+     "url": "https://tushare.pro/document/2?doc_id=217"
+    },
+    "doc:218": {
+     "name": "美国利率",
+     "url": "https://tushare.pro/document/2?doc_id=218"
+    },
+    "doc:219": {
+     "name": "国债收益率曲线利率",
+     "url": "https://tushare.pro/document/2?doc_id=219"
+    },
+    "doc:220": {
+     "name": "国债实际收益率曲线利率",
+     "url": "https://tushare.pro/document/2?doc_id=220"
+    },
+    "doc:221": {
+     "name": "短期国债利率",
+     "url": "https://tushare.pro/document/2?doc_id=221"
+    },
+    "doc:222": {
+     "name": "国债长期利率",
+     "url": "https://tushare.pro/document/2?doc_id=222"
+    },
+    "doc:223": {
+     "name": "国债长期利率平均值",
+     "url": "https://tushare.pro/document/2?doc_id=223"
+    },
+    "doc:224": {
+     "name": "国内宏观",
+     "url": "https://tushare.pro/document/2?doc_id=224"
+    },
+    "doc:225": {
+     "name": "国民经济",
+     "url": "https://tushare.pro/document/2?doc_id=225"
+    },
+    "doc:226": {
+     "name": "价格指数",
+     "url": "https://tushare.pro/document/2?doc_id=226"
+    },
+    "doc:227": {
+     "name": "国内生产总值（GDP）",
+     "url": "https://tushare.pro/document/2?doc_id=227"
+    },
+    "doc:228": {
+     "name": "居民消费价格指数（CPI）",
+     "url": "https://tushare.pro/document/2?doc_id=228"
+    },
+    "doc:233": {
+     "name": "全球财经事件",
+     "url": "https://tushare.pro/document/2?doc_id=233"
+    },
+    "doc:24": {
+     "name": "基础数据",
+     "url": "https://tushare.pro/document/2?doc_id=24"
+    },
+    "doc:240": {
+     "name": "金融",
+     "url": "https://tushare.pro/document/2?doc_id=240"
+    },
+    "doc:241": {
+     "name": "货币供应量",
+     "url": "https://tushare.pro/document/2?doc_id=241"
+    },
+    "doc:242": {
+     "name": "货币供应量（月）",
+     "url": "https://tushare.pro/document/2?doc_id=242"
+    },
+    "doc:245": {
+     "name": "工业生产者出厂价格指数（PPI）",
+     "url": "https://tushare.pro/document/2?doc_id=245"
+    },
+    "doc:246": {
+     "name": "可转债转股价变动",
+     "url": "https://tushare.pro/document/2?doc_id=246"
+    },
+    "doc:247": {
+     "name": "可转债转股结果",
+     "url": "https://tushare.pro/document/2?doc_id=247"
+    },
+    "doc:25": {
+     "conditions": [
+      "限量：每次最多返回6000行数据（覆盖全市场A股，会随股票总数增长而增加）",
+      "权限：2000积分起，每分钟请求50次。此接口是基础信息，调取一次就可以拉取完，建议保存倒本地存储后使用"
+     ],
+     "endpoint": "stock_basic",
+     "fields": [
+      "act_ent_type",
+      "act_name",
+      "area",
+      "cnspell",
+      "curr_type",
+      "delist_date",
+      "enname",
+      "exchange",
+      "fullname",
+      "industry",
+      "is_hs",
+      "list_date",
+      "list_status",
+      "market",
+      "name",
+      "symbol",
+      "ts_code"
+     ],
+     "name": "股票列表",
+     "url": "https://tushare.pro/document/2?doc_id=25"
+    },
+    "doc:250": {
+     "name": "港股交易日历",
+     "url": "https://tushare.pro/document/2?doc_id=250"
+    },
+    "doc:251": {
+     "name": "美股数据",
+     "url": "https://tushare.pro/document/2?doc_id=251"
+    },
+    "doc:252": {
+     "name": "美股基础信息",
+     "url": "https://tushare.pro/document/2?doc_id=252"
+    },
+    "doc:253": {
+     "name": "美股交易日历",
+     "url": "https://tushare.pro/document/2?doc_id=253"
+    },
+    "doc:254": {
+     "name": "美股日线行情",
+     "url": "https://tushare.pro/document/2?doc_id=254"
+    },
+    "doc:255": {
+     "name": "备用行情",
+     "url": "https://tushare.pro/document/2?doc_id=255"
+    },
+    "doc:256": {
+     "name": "债券回购日行情",
+     "url": "https://tushare.pro/document/2?doc_id=256"
+    },
+    "doc:259": {
+     "name": "THS概念板块分类",
+     "url": "https://tushare.pro/document/2?doc_id=259"
+    },
+    "doc:26": {
+     "name": "交易日历",
+     "url": "https://tushare.pro/document/2?doc_id=26"
+    },
+    "doc:260": {
+     "name": "THS概念板块行情",
+     "url": "https://tushare.pro/document/2?doc_id=260"
+    },
+    "doc:261": {
+     "name": "THS概念板块成分",
+     "url": "https://tushare.pro/document/2?doc_id=261"
+    },
+    "doc:262": {
+     "name": "股票历史列表",
+     "url": "https://tushare.pro/document/2?doc_id=262"
+    },
+    "doc:267": {
+     "name": "券商月度金股",
+     "url": "https://tushare.pro/document/2?doc_id=267"
+    },
+    "doc:268": {
+     "name": "深圳市场每日交易情况",
+     "url": "https://tushare.pro/document/2?doc_id=268"
+    },
+    "doc:269": {
+     "name": "可转债赎回信息",
+     "url": "https://tushare.pro/document/2?doc_id=269"
+    },
+    "doc:27": {
+     "conditions": [],
+     "endpoint": "daily",
+     "fields": [
+      "ah_amount",
+      "ah_vol",
+      "amount",
+      "change",
+      "close",
+      "end_date",
+      "high",
+      "low",
+      "open",
+      "pct_chg",
+      "pre_close",
+      "start_date",
+      "trade_date",
+      "ts_code",
+      "vol"
+     ],
+     "name": "历史日线",
+     "url": "https://tushare.pro/document/2?doc_id=27"
+    },
+    "doc:271": {
+     "name": "大宗交易",
+     "url": "https://tushare.pro/document/2?doc_id=271"
+    },
+    "doc:272": {
+     "name": "大宗交易明细",
+     "url": "https://tushare.pro/document/2?doc_id=272"
+    },
+    "doc:275": {
+     "name": "机构调研数据",
+     "url": "https://tushare.pro/document/2?doc_id=275"
+    },
+    "doc:28": {
+     "name": "复权因子",
+     "url": "https://tushare.pro/document/2?doc_id=28"
+    },
+    "doc:283": {
+     "name": "现货数据",
+     "url": "https://tushare.pro/document/2?doc_id=283"
+    },
+    "doc:284": {
+     "name": "上海黄金基础信息",
+     "url": "https://tushare.pro/document/2?doc_id=284"
+    },
+    "doc:285": {
+     "name": "上海黄金现货日行情",
+     "url": "https://tushare.pro/document/2?doc_id=285"
+    },
+    "doc:291": {
+     "name": "特色数据",
+     "url": "https://tushare.pro/document/2?doc_id=291"
+    },
+    "doc:292": {
+     "name": "券商盈利预测数据",
+     "url": "https://tushare.pro/document/2?doc_id=292"
+    },
+    "doc:293": {
+     "name": "每日筹码及胜率",
+     "url": "https://tushare.pro/document/2?doc_id=293"
+    },
+    "doc:294": {
+     "name": "每日筹码分布",
+     "url": "https://tushare.pro/document/2?doc_id=294"
+    },
+    "doc:296": {
+     "name": "股票技术面因子",
+     "url": "https://tushare.pro/document/2?doc_id=296"
+    },
+    "doc:298": {
+     "name": "涨跌停和炸板数据",
+     "url": "https://tushare.pro/document/2?doc_id=298"
+    },
+    "doc:304": {
+     "name": "港股分钟行情",
+     "url": "https://tushare.pro/document/2?doc_id=304"
+    },
+    "doc:305": {
+     "name": "可转债票面利率",
+     "url": "https://tushare.pro/document/2?doc_id=305"
+    },
+    "doc:308": {
+     "name": "中信行业指数日行情",
+     "url": "https://tushare.pro/document/2?doc_id=308"
+    },
+    "doc:309": {
+     "name": "社会融资",
+     "url": "https://tushare.pro/document/2?doc_id=309"
+    },
+    "doc:310": {
+     "name": "社融增量（月度）",
+     "url": "https://tushare.pro/document/2?doc_id=310"
+    },
+    "doc:311": {
+     "name": "市场游资最全名录",
+     "url": "https://tushare.pro/document/2?doc_id=311"
+    },
+    "doc:312": {
+     "name": "游资交易每日明细",
+     "url": "https://tushare.pro/document/2?doc_id=312"
+    },
+    "doc:313": {
+     "name": "历史分钟行情",
+     "url": "https://tushare.pro/document/2?doc_id=313"
+    },
+    "doc:314": {
+     "name": "历史Tick行情",
+     "url": "https://tushare.pro/document/2?doc_id=314"
+    },
+    "doc:32": {
+     "conditions": [
+      "积分：至少2000积分才可以调取，5000积分无总量限制，具体请参阅"
+     ],
+     "endpoint": "daily_basic",
+     "fields": [
+      "circ_mv",
+      "close",
+      "dv_ratio",
+      "dv_ttm",
+      "end_date",
+      "float_share",
+      "free_share",
+      "limit_status",
+      "pb",
+      "pe",
+      "pe_ttm",
+      "ps",
+      "ps_ttm",
+      "start_date",
+      "total_mv",
+      "total_share",
+      "trade_date",
+      "ts_code",
+      "turnover_rate",
+      "turnover_rate_f",
+      "volume_ratio"
+     ],
+     "name": "“每日指标”",
+     "url": "https://tushare.pro/document/2?doc_id=32"
+    },
+    "doc:320": {
+     "name": "THS热榜",
+     "url": "https://tushare.pro/document/2?doc_id=320"
+    },
+    "doc:321": {
+     "name": "DC热榜",
+     "url": "https://tushare.pro/document/2?doc_id=321"
+    },
+    "doc:322": {
+     "name": "柜台流通式债券报价",
+     "url": "https://tushare.pro/document/2?doc_id=322"
+    },
+    "doc:323": {
+     "name": "柜台流通式债券最优报价",
+     "url": "https://tushare.pro/document/2?doc_id=323"
+    },
+    "doc:324": {
+     "name": "景气度",
+     "url": "https://tushare.pro/document/2?doc_id=324"
+    },
+    "doc:325": {
+     "name": "采购经理指数（PMI）",
+     "url": "https://tushare.pro/document/2?doc_id=325"
+    },
+    "doc:326": {
+     "name": "融资融券标的（盘前）",
+     "url": "https://tushare.pro/document/2?doc_id=326"
+    },
+    "doc:327": {
+     "name": "申万日线行情",
+     "url": "https://tushare.pro/document/2?doc_id=327"
+    },
+    "doc:328": {
+     "name": "股票技术面因子(专业版）",
+     "url": "https://tushare.pro/document/2?doc_id=328"
+    },
+    "doc:329": {
+     "name": "每日股本（盘前）",
+     "url": "https://tushare.pro/document/2?doc_id=329"
+    },
+    "doc:33": {
+     "conditions": [
+      "积分：用户需要至少2000积分才可以调取，具体请参阅"
+     ],
+     "endpoint": "income",
+     "fields": [
+      "adj_lossgain",
+      "admin_exp",
+      "amodcost_fin_assets",
+      "ann_date",
+      "ass_invest_income",
+      "asset_disp_income",
+      "assets_impair_loss",
+      "basic_eps",
+      "biz_tax_surchg",
+      "capit_comstock_div",
+      "comm_exp",
+      "comm_income",
+      "comp_type",
+      "compens_payout",
+      "compens_payout_refu",
+      "compr_inc_attr_m_s",
+      "compr_inc_attr_p",
+      "comshare_payable_dvd",
+      "continued_net_profit",
+      "credit_impa_loss",
+      "diluted_eps",
+      "distable_profit",
+      "distr_profit_shrhder",
+      "div_payt",
+      "ebit",
+      "ebitda",
+      "end_date",
+      "end_net_profit",
+      "end_type",
+      "f_ann_date",
+      "fin_exp",
+      "fin_exp_int_exp",
+      "fin_exp_int_inc",
+      "forex_gain",
+      "fv_value_chg_gain",
+      "income_tax",
+      "insur_reser_refu",
+      "insurance_exp",
+      "int_exp",
+      "int_income",
+      "invest_income",
+      "minority_gain",
+      "n_asset_mg_income",
+      "n_commis_income",
+      "n_income",
+      "n_income_attr_p",
+      "n_oth_b_income",
+      "n_oth_income",
+      "n_sec_tb_income",
+      "n_sec_uw_income",
+      "nca_disploss",
+      "net_after_nr_lp_correct",
+      "net_expo_hedging_benefits",
+      "non_oper_exp",
+      "non_oper_income",
+      "oper_cost",
+      "oper_exp",
+      "operate_profit",
+      "oth_b_income",
+      "oth_compr_income",
+      "oth_impair_loss_assets",
+      "oth_income",
+      "other_bus_cost",
+      "out_prem",
+      "period",
+      "prem_earned",
+      "prem_income",
+      "prem_refund",
+      "prfshare_payable_dvd",
+      "rd_exp",
+      "reins_cost_refund",
+      "reins_exp",
+      "reins_income",
+      "report_type",
+      "reser_insur_liab",
+      "revenue",
+      "sell_exp",
+      "start_date",
+      "t_compr_income",
+      "total_cogs",
+      "total_opcost",
+      "total_profit",
+      "total_revenue",
+      "transfer_housing_imprest",
+      "transfer_oth",
+      "transfer_surplus_rese",
+      "ts_code",
+      "undist_profit",
+      "une_prem_reser",
+      "update_flag",
+      "withdra_biz_devfund",
+      "withdra_legal_pubfund",
+      "withdra_legal_surplus",
+      "withdra_oth_ersu",
+      "withdra_rese_fund",
+      "workers_welfare"
+     ],
+     "name": "利润表",
+     "url": "https://tushare.pro/document/2?doc_id=33"
+    },
+    "doc:330": {
+     "name": "两融及转融通",
+     "url": "https://tushare.pro/document/2?doc_id=330"
+    },
+    "doc:331": {
+     "name": "转融资交易汇总",
+     "url": "https://tushare.pro/document/2?doc_id=331"
+    },
+    "doc:332": {
+     "name": "转融券交易汇总(停）",
+     "url": "https://tushare.pro/document/2?doc_id=332"
+    },
+    "doc:333": {
+     "name": "转融券交易明细(停）",
+     "url": "https://tushare.pro/document/2?doc_id=333"
+    },
+    "doc:334": {
+     "name": "做市借券交易汇总(停）",
+     "url": "https://tushare.pro/document/2?doc_id=334"
+    },
+    "doc:335": {
+     "name": "申万行业成分（分级）",
+     "url": "https://tushare.pro/document/2?doc_id=335"
+    },
+    "doc:336": {
+     "name": "周/月线行情(每日更新)",
+     "url": "https://tushare.pro/document/2?doc_id=336"
+    },
+    "doc:337": {
+     "name": "期货周/月线行情(每日更新)",
+     "url": "https://tushare.pro/document/2?doc_id=337"
+    },
+    "doc:338": {
+     "name": "美股复权行情",
+     "url": "https://tushare.pro/document/2?doc_id=338"
+    },
+    "doc:339": {
+     "name": "港股复权行情",
+     "url": "https://tushare.pro/document/2?doc_id=339"
+    },
+    "doc:340": {
+     "name": "实时分钟行情",
+     "url": "https://tushare.pro/document/2?doc_id=340"
+    },
+    "doc:341": {
+     "name": "期权分钟行情",
+     "url": "https://tushare.pro/document/2?doc_id=341"
+    },
+    "doc:342": {
+     "name": "资金流向数据",
+     "url": "https://tushare.pro/document/2?doc_id=342"
+    },
+    "doc:343": {
+     "name": "行业资金流向（THS）",
+     "url": "https://tushare.pro/document/2?doc_id=343"
+    },
+    "doc:344": {
+     "name": "板块资金流向（DC）",
+     "url": "https://tushare.pro/document/2?doc_id=344"
+    },
+    "doc:345": {
+     "name": "大盘资金流向（DC）",
+     "url": "https://tushare.pro/document/2?doc_id=345"
+    },
+    "doc:346": {
+     "name": "打板专题数据",
+     "url": "https://tushare.pro/document/2?doc_id=346"
+    },
+    "doc:347": {
+     "name": "榜单数据（KP）",
+     "url": "https://tushare.pro/document/2?doc_id=347"
+    },
+    "doc:348": {
+     "name": "个股资金流向（THS）",
+     "url": "https://tushare.pro/document/2?doc_id=348"
+    },
+    "doc:349": {
+     "name": "个股资金流向（DC）",
+     "url": "https://tushare.pro/document/2?doc_id=349"
+    },
+    "doc:351": {
+     "name": "题材成分（KP）",
+     "url": "https://tushare.pro/document/2?doc_id=351"
+    },
+    "doc:353": {
+     "name": "股票开盘集合竞价数据",
+     "url": "https://tushare.pro/document/2?doc_id=353"
+    },
+    "doc:354": {
+     "name": "股票收盘集合竞价数据",
+     "url": "https://tushare.pro/document/2?doc_id=354"
+    },
+    "doc:355": {
+     "name": "THS涨跌停榜单",
+     "url": "https://tushare.pro/document/2?doc_id=355"
+    },
+    "doc:356": {
+     "name": "涨停股票连板天梯",
+     "url": "https://tushare.pro/document/2?doc_id=356"
+    },
+    "doc:357": {
+     "name": "涨停最强板块统计",
+     "url": "https://tushare.pro/document/2?doc_id=357"
+    },
+    "doc:358": {
+     "name": "指数技术面因子(专业版)",
+     "url": "https://tushare.pro/document/2?doc_id=358"
+    },
+    "doc:359": {
+     "name": "技术面因子(专业版)",
+     "url": "https://tushare.pro/document/2?doc_id=359"
+    },
+    "doc:36": {
+     "name": "资产负债表",
+     "url": "https://tushare.pro/document/2?doc_id=36"
+    },
+    "doc:362": {
+     "name": "DC概念板块分类",
+     "url": "https://tushare.pro/document/2?doc_id=362"
+    },
+    "doc:363": {
+     "name": "DC概念板块成分",
+     "url": "https://tushare.pro/document/2?doc_id=363"
+    },
+    "doc:364": {
+     "name": "神奇九转指标",
+     "url": "https://tushare.pro/document/2?doc_id=364"
+    },
+    "doc:365": {
+     "name": "周/月线复权行情(每日更新)",
+     "url": "https://tushare.pro/document/2?doc_id=365"
+    },
+    "doc:366": {
+     "name": "上证e互动问答",
+     "url": "https://tushare.pro/document/2?doc_id=366"
+    },
+    "doc:367": {
+     "name": "深证易互动问答",
+     "url": "https://tushare.pro/document/2?doc_id=367"
+    },
+    "doc:368": {
+     "name": "期货合约涨跌停价格",
+     "url": "https://tushare.pro/document/2?doc_id=368"
+    },
+    "doc:369": {
+     "name": "开盘竞价成交（当日）",
+     "url": "https://tushare.pro/document/2?doc_id=369"
+    },
+    "doc:370": {
+     "name": "历史分钟",
+     "url": "https://tushare.pro/document/2?doc_id=370"
+    },
+    "doc:371": {
+     "name": "板块资金流向（THS)",
+     "url": "https://tushare.pro/document/2?doc_id=371"
+    },
+    "doc:372": {
+     "name": "实时日线",
+     "url": "https://tushare.pro/document/2?doc_id=372"
+    },
+    "doc:373": {
+     "name": "中信行业成分",
+     "url": "https://tushare.pro/document/2?doc_id=373"
+    },
+    "doc:374": {
+     "name": "实时分钟",
+     "url": "https://tushare.pro/document/2?doc_id=374"
+    },
+    "doc:375": {
+     "name": "北交所新旧代码对照",
+     "url": "https://tushare.pro/document/2?doc_id=375"
+    },
+    "doc:376": {
+     "name": "TDX概念板块分类",
+     "url": "https://tushare.pro/document/2?doc_id=376"
+    },
+    "doc:377": {
+     "name": "TDX概念板块成分",
+     "url": "https://tushare.pro/document/2?doc_id=377"
+    },
+    "doc:378": {
+     "name": "TDX概念板块行情",
+     "url": "https://tushare.pro/document/2?doc_id=378"
+    },
+    "doc:382": {
+     "name": "DC概念板块行情",
+     "url": "https://tushare.pro/document/2?doc_id=382"
+    },
+    "doc:383": {
+     "name": "港股实时日线",
+     "url": "https://tushare.pro/document/2?doc_id=383"
+    },
+    "doc:384": {
+     "name": "ETF专题",
+     "url": "https://tushare.pro/document/2?doc_id=384"
+    },
+    "doc:385": {
+     "name": "ETF基本信息",
+     "url": "https://tushare.pro/document/2?doc_id=385"
+    },
+    "doc:386": {
+     "name": "ETF跟踪指数",
+     "url": "https://tushare.pro/document/2?doc_id=386"
+    },
+    "doc:387": {
+     "name": "ETF历史分钟",
+     "url": "https://tushare.pro/document/2?doc_id=387"
+    },
+    "doc:388": {
+     "name": "港股财务指标数据",
+     "url": "https://tushare.pro/document/2?doc_id=388"
+    },
+    "doc:389": {
+     "name": "港股利润表",
+     "url": "https://tushare.pro/document/2?doc_id=389"
+    },
+    "doc:390": {
+     "name": "港股资产负债表",
+     "url": "https://tushare.pro/document/2?doc_id=390"
+    },
+    "doc:391": {
+     "name": "港股现金流量表",
+     "url": "https://tushare.pro/document/2?doc_id=391"
+    },
+    "doc:392": {
+     "name": "可转债技术面因子(专业版)",
+     "url": "https://tushare.pro/document/2?doc_id=392"
+    },
+    "doc:393": {
+     "name": "美股财务指标数据",
+     "url": "https://tushare.pro/document/2?doc_id=393"
+    },
+    "doc:394": {
+     "name": "美股利润表",
+     "url": "https://tushare.pro/document/2?doc_id=394"
+    },
+    "doc:395": {
+     "name": "美股资产负债表",
+     "url": "https://tushare.pro/document/2?doc_id=395"
+    },
+    "doc:396": {
+     "name": "美股现金流量表",
+     "url": "https://tushare.pro/document/2?doc_id=396"
+    },
+    "doc:397": {
+     "name": "ST股票列表",
+     "url": "https://tushare.pro/document/2?doc_id=397"
+    },
+    "doc:398": {
+     "name": "沪深港通股票列表",
+     "url": "https://tushare.pro/document/2?doc_id=398"
+    },
+    "doc:399": {
+     "name": "AH股比价",
+     "url": "https://tushare.pro/document/2?doc_id=399"
+    },
+    "doc:400": {
+     "name": "ETF实时日线",
+     "url": "https://tushare.pro/document/2?doc_id=400"
+    },
+    "doc:401": {
+     "name": "港股复权因子",
+     "url": "https://tushare.pro/document/2?doc_id=401"
+    },
+    "doc:402": {
+     "name": "美股复权因子",
+     "url": "https://tushare.pro/document/2?doc_id=402"
+    },
+    "doc:403": {
+     "name": "指数实时日线",
+     "url": "https://tushare.pro/document/2?doc_id=403"
+    },
+    "doc:406": {
+     "name": "国家政策库",
+     "url": "https://tushare.pro/document/2?doc_id=406"
+    },
+    "doc:408": {
+     "name": "ETF份额规模",
+     "url": "https://tushare.pro/document/2?doc_id=408"
+    },
+    "doc:415": {
+     "name": "券商研究报告",
+     "url": "https://tushare.pro/document/2?doc_id=415"
+    },
+    "doc:416": {
+     "name": "ETF实时分钟",
+     "url": "https://tushare.pro/document/2?doc_id=416"
+    },
+    "doc:417": {
+     "name": "申万实时行情",
+     "url": "https://tushare.pro/document/2?doc_id=417"
+    },
+    "doc:419": {
+     "name": "指数历史分钟",
+     "url": "https://tushare.pro/document/2?doc_id=419"
+    },
+    "doc:420": {
+     "name": "指数实时分钟",
+     "url": "https://tushare.pro/document/2?doc_id=420"
+    },
+    "doc:423": {
+     "name": "ST风险警示板股票",
+     "url": "https://tushare.pro/document/2?doc_id=423"
+    },
+    "doc:44": {
+     "name": "现金流量表",
+     "url": "https://tushare.pro/document/2?doc_id=44"
+    },
+    "doc:445": {
+     "name": "组合保存",
+     "url": "https://tushare.pro/document/2?doc_id=445"
+    },
+    "doc:446": {
+     "name": "组合列表",
+     "url": "https://tushare.pro/document/2?doc_id=446"
+    },
+    "doc:447": {
+     "name": "组合删除",
+     "url": "https://tushare.pro/document/2?doc_id=447"
+    },
+    "doc:449": {
+     "name": "成分查询",
+     "url": "https://tushare.pro/document/2?doc_id=449"
+    },
+    "doc:45": {
+     "name": "业绩预告",
+     "url": "https://tushare.pro/document/2?doc_id=45"
+    },
+    "doc:451": {
+     "name": "个股异常波动",
+     "url": "https://tushare.pro/document/2?doc_id=451"
+    },
+    "doc:452": {
+     "name": "个股严重异常波动",
+     "url": "https://tushare.pro/document/2?doc_id=452"
+    },
+    "doc:453": {
+     "name": "交易所重点提示证券",
+     "url": "https://tushare.pro/document/2?doc_id=453"
+    },
+    "doc:454": {
+     "name": "ETF实时参考",
+     "url": "https://tushare.pro/document/2?doc_id=454"
+    },
+    "doc:457": {
+     "name": "A股实时分钟-日累计",
+     "url": "https://tushare.pro/document/2?doc_id=457"
+    },
+    "doc:458": {
+     "name": "可转债债券评级",
+     "url": "https://tushare.pro/document/2?doc_id=458"
+    },
+    "doc:459": {
+     "name": "可转债十大持有人",
+     "url": "https://tushare.pro/document/2?doc_id=459"
+    },
+    "doc:46": {
+     "name": "业绩快报",
+     "url": "https://tushare.pro/document/2?doc_id=46"
+    },
+    "doc:460": {
+     "name": "指数公司公告",
+     "url": "https://tushare.pro/document/2?doc_id=460"
+    },
+    "doc:461": {
+     "name": "中国经济数据发布日程",
+     "url": "https://tushare.pro/document/2?doc_id=461"
+    },
+    "doc:462": {
+     "name": "基金业绩基准",
+     "url": "https://tushare.pro/document/2?doc_id=462"
+    },
+    "doc:465": {
+     "name": "央行货币政策执行报告",
+     "url": "https://tushare.pro/document/2?doc_id=465"
+    },
+    "doc:467": {
+     "name": "期货交易日历",
+     "url": "https://tushare.pro/document/2?doc_id=467"
+    },
+    "doc:468": {
+     "name": "南华期货指数日线行情",
+     "url": "https://tushare.pro/document/2?doc_id=468"
+    },
+    "doc:469": {
+     "name": "SW历史分钟",
+     "url": "https://tushare.pro/document/2?doc_id=469"
+    },
+    "doc:470": {
+     "name": "ETF实时分钟-日累计",
+     "url": "https://tushare.pro/document/2?doc_id=470"
+    },
+    "doc:471": {
+     "name": "每日篮子组合(沪市PCF）",
+     "url": "https://tushare.pro/document/2?doc_id=471"
+    },
+    "doc:472": {
+     "name": "每日篮子组合(深市PCF）",
+     "url": "https://tushare.pro/document/2?doc_id=472"
+    },
+    "doc:474": {
+     "name": "自选组合",
+     "url": "https://tushare.pro/document/2?doc_id=474"
+    },
+    "doc:48": {
+     "name": "沪深股通十大成交股",
+     "url": "https://tushare.pro/document/2?doc_id=48"
+    },
+    "doc:485": {
+     "name": "量化因子库",
+     "url": "https://tushare.pro/document/2?doc_id=485"
+    },
+    "doc:486": {
+     "name": "因子列表",
+     "url": "https://tushare.pro/document/2?doc_id=486"
+    },
+    "doc:490": {
+     "name": "因子数据",
+     "url": "https://tushare.pro/document/2?doc_id=490"
+    },
+    "doc:491": {
+     "name": "ETF每日涨跌停价格",
+     "url": "https://tushare.pro/document/2?doc_id=491"
+    },
+    "doc:492": {
+     "name": "期货复权行情",
+     "url": "https://tushare.pro/document/2?doc_id=492"
+    },
+    "doc:493": {
+     "name": "ETF当日集合竞价",
+     "url": "https://tushare.pro/document/2?doc_id=493"
+    },
+    "doc:494": {
+     "name": "股票增发",
+     "url": "https://tushare.pro/document/2?doc_id=494"
+    },
+    "doc:495": {
+     "name": "期货交易所库存周报",
+     "url": "https://tushare.pro/document/2?doc_id=495"
+    },
+    "doc:496": {
+     "name": "标准仓单到期数量",
+     "url": "https://tushare.pro/document/2?doc_id=496"
+    },
+    "doc:497": {
+     "name": "郑商所期货交易参数",
+     "url": "https://tushare.pro/document/2?doc_id=497"
+    },
+    "doc:498": {
+     "name": "美股恐慌指数行情",
+     "url": "https://tushare.pro/document/2?doc_id=498"
+    },
+    "doc:499": {
+     "name": "期货复权因子",
+     "url": "https://tushare.pro/document/2?doc_id=499"
+    },
+    "doc:500": {
+     "name": "中金期货交易参数",
+     "url": "https://tushare.pro/document/2?doc_id=500"
+    },
+    "doc:501": {
+     "name": "广州期货交易参数",
+     "url": "https://tushare.pro/document/2?doc_id=501"
+    },
+    "doc:502": {
+     "name": "大连商品交易所交易参数",
+     "url": "https://tushare.pro/document/2?doc_id=502"
+    },
+    "doc:504": {
+     "name": "美股ETF列表",
+     "url": "https://tushare.pro/document/2?doc_id=504"
+    },
+    "doc:506": {
+     "name": "美股ETF日行情表",
+     "url": "https://tushare.pro/document/2?doc_id=506"
+    },
+    "doc:508": {
+     "name": "韩国市场",
+     "url": "https://tushare.pro/document/2?doc_id=508"
+    },
+    "doc:509": {
+     "name": "韩国股票市场趋势",
+     "url": "https://tushare.pro/document/2?doc_id=509"
+    },
+    "doc:510": {
+     "name": "韩国股票市场资金详情",
+     "url": "https://tushare.pro/document/2?doc_id=510"
+    },
+    "doc:511": {
+     "name": "韩国资产管理公司的AUM",
+     "url": "https://tushare.pro/document/2?doc_id=511"
+    },
+    "doc:512": {
+     "name": "韩国投资资产类型的基金AUM",
+     "url": "https://tushare.pro/document/2?doc_id=512"
+    },
+    "doc:513": {
+     "name": "韩国基金资金流",
+     "url": "https://tushare.pro/document/2?doc_id=513"
+    },
+    "doc:514": {
+     "name": "韩国货币市场基金MMF",
+     "url": "https://tushare.pro/document/2?doc_id=514"
+    },
+    "doc:515": {
+     "name": "韩国分销渠道划分的销售余额",
+     "url": "https://tushare.pro/document/2?doc_id=515"
+    },
+    "doc:516": {
+     "name": "韩国海外投资基金规模",
+     "url": "https://tushare.pro/document/2?doc_id=516"
+    },
+    "doc:517": {
+     "name": "人民币汇率中间价",
+     "url": "https://tushare.pro/document/2?doc_id=517"
+    },
+    "doc:518": {
+     "name": "中信指数日度成分权重",
+     "url": "https://tushare.pro/document/2?doc_id=518"
+    },
+    "doc:519": {
+     "name": "官方储备资产",
+     "url": "https://tushare.pro/document/2?doc_id=519"
+    },
+    "doc:520": {
+     "name": "外汇储备",
+     "url": "https://tushare.pro/document/2?doc_id=520"
+    },
+    "doc:521": {
+     "name": "黄金储备",
+     "url": "https://tushare.pro/document/2?doc_id=521"
+    },
+    "doc:522": {
+     "name": "特别提款权",
+     "url": "https://tushare.pro/document/2?doc_id=522"
+    },
+    "doc:523": {
+     "name": "美国景气度",
+     "url": "https://tushare.pro/document/2?doc_id=523"
+    },
+    "doc:524": {
+     "name": "采购经理人指数",
+     "url": "https://tushare.pro/document/2?doc_id=524"
+    },
+    "doc:525": {
+     "name": "美国国民经济",
+     "url": "https://tushare.pro/document/2?doc_id=525"
+    },
+    "doc:526": {
+     "name": "美国劳工统计局BLS",
+     "url": "https://tushare.pro/document/2?doc_id=526"
+    },
+    "doc:527": {
+     "name": "美国零售销售月度变化",
+     "url": "https://tushare.pro/document/2?doc_id=527"
+    },
+    "doc:528": {
+     "name": "美国新房开工数量",
+     "url": "https://tushare.pro/document/2?doc_id=528"
+    },
+    "doc:529": {
+     "name": "美国价格指数",
+     "url": "https://tushare.pro/document/2?doc_id=529"
+    },
+    "doc:530": {
+     "name": "美国核心 PCE 物价指数",
+     "url": "https://tushare.pro/document/2?doc_id=530"
+    },
+    "doc:531": {
+     "name": "美国新发建筑许可",
+     "url": "https://tushare.pro/document/2?doc_id=531"
+    },
+    "doc:532": {
+     "name": "美国生产者价格指数",
+     "url": "https://tushare.pro/document/2?doc_id=532"
+    },
+    "doc:533": {
+     "name": "美国职位空缺与劳动力流动调查",
+     "url": "https://tushare.pro/document/2?doc_id=533"
+    },
+    "doc:534": {
+     "name": "金融科技发展奖获奖",
+     "url": "https://tushare.pro/document/2?doc_id=534"
+    },
+    "doc:535": {
+     "name": "ETF申赎清单明细(沪市)",
+     "url": "https://tushare.pro/document/2?doc_id=535"
+    },
+    "doc:536": {
+     "name": "ETF申赎清单明细(深市)",
+     "url": "https://tushare.pro/document/2?doc_id=536"
+    },
+    "doc:537": {
+     "name": "新发基金申报数据",
+     "url": "https://tushare.pro/document/2?doc_id=537"
+    },
+    "doc:538": {
+     "name": "可转债实时日线",
+     "url": "https://tushare.pro/document/2?doc_id=538"
+    },
+    "doc:58": {
+     "name": "融资融券交易汇总",
+     "url": "https://tushare.pro/document/2?doc_id=58"
+    },
+    "doc:59": {
+     "name": "融资融券交易明细",
+     "url": "https://tushare.pro/document/2?doc_id=59"
+    },
+    "doc:61": {
+     "name": "前十大股东",
+     "url": "https://tushare.pro/document/2?doc_id=61"
+    },
+    "doc:62": {
+     "name": "前十大流通股东",
+     "url": "https://tushare.pro/document/2?doc_id=62"
+    },
+    "doc:79": {
+     "conditions": [
+      "权限：用户需要至少2000积分才可以调取，具体请参阅"
+     ],
+     "endpoint": "fina_indicator",
+     "fields": [
+      "adminexp_of_gr",
+      "ann_date",
+      "ar_turn",
+      "arturn_days",
+      "assets_to_eqt",
+      "assets_turn",
+      "assets_yoy",
+      "basic_eps_yoy",
+      "bps",
+      "bps_yoy",
+      "ca_to_assets",
+      "ca_turn",
+      "capital_rese_ps",
+      "capitalized_to_da",
+      "cash_ratio",
+      "cash_to_liqdebt",
+      "cash_to_liqdebt_withinterest",
+      "cfps",
+      "cfps_yoy",
+      "cogs_of_sales",
+      "current_exint",
+      "current_ratio",
+      "currentdebt_to_debt",
+      "daa",
+      "debt_to_assets",
+      "debt_to_eqt",
+      "diluted2_eps",
+      "dp_assets_to_eqt",
+      "dt_eps",
+      "dt_eps_yoy",
+      "dt_netprofit_yoy",
+      "dtprofit_to_profit",
+      "ebit",
+      "ebit_of_gr",
+      "ebit_ps",
+      "ebit_to_interest",
+      "ebitda",
+      "ebitda_to_debt",
+      "ebt_yoy",
+      "end_date",
+      "eps",
+      "eqt_to_debt",
+      "eqt_to_interestdebt",
+      "eqt_to_talcapital",
+      "eqt_yoy",
+      "equity_yoy",
+      "expense_of_sales",
+      "extra_item",
+      "fa_turn",
+      "fcfe",
+      "fcfe_ps",
+      "fcff",
+      "fcff_ps",
+      "finaexp_of_gr",
+      "fixed_assets",
+      "gc_of_gr",
+      "gross_margin",
+      "grossprofit_margin",
+      "impai_ttm",
+      "int_to_talcap",
+      "interestdebt",
+      "interst_income",
+      "inv_turn",
+      "invest_capital",
+      "investincome_of_ebt",
+      "invturn_days",
+      "longdeb_to_debt",
+      "longdebt_to_workingcapital",
+      "n_op_profit_of_ebt",
+      "nca_to_assets",
+      "netdebt",
+      "netprofit_margin",
+      "netprofit_yoy",
+      "networking_capital",
+      "non_op_profit",
+      "noncurrent_exint",
+      "nop_to_ebt",
+      "npta",
+      "ocf_to_debt",
+      "ocf_to_interestdebt",
+      "ocf_to_netdebt",
+      "ocf_to_opincome",
+      "ocf_to_or",
+      "ocf_to_profit",
+      "ocf_to_shortdebt",
+      "ocf_yoy",
+      "ocfps",
+      "op_income",
+      "op_of_gr",
+      "op_to_debt",
+      "op_to_ebt",
+      "op_to_liqdebt",
+      "op_yoy",
+      "opincome_of_ebt",
+      "or_yoy",
+      "period",
+      "profit_dedt",
+      "profit_prefin_exp",
+      "profit_to_gr",
+      "profit_to_op",
+      "q_adminexp_to_gr",
+      "q_dt_roe",
+      "q_dtprofit",
+      "q_dtprofit_to_profit",
+      "q_eps",
+      "q_exp_to_sales",
+      "q_finaexp_to_gr",
+      "q_gc_to_gr",
+      "q_gr_qoq",
+      "q_gr_yoy",
+      "q_gsprofit_margin",
+      "q_impair_to_gr_ttm",
+      "q_investincome",
+      "q_investincome_to_ebt",
+      "q_netprofit_margin",
+      "q_netprofit_qoq",
+      "q_netprofit_yoy",
+      "q_npta",
+      "q_ocf_to_or",
+      "q_ocf_to_sales",
+      "q_op_qoq",
+      "q_op_to_gr",
+      "q_op_yoy",
+      "q_opincome",
+      "q_opincome_to_ebt",
+      "q_profit_qoq",
+      "q_profit_to_gr",
+      "q_profit_yoy",
+      "q_roe",
+      "q_saleexp_to_gr",
+      "q_sales_qoq",
+      "q_sales_yoy",
+      "q_salescash_to_or",
+      "quick_ratio",
+      "rd_exp",
+      "retained_earnings",
+      "retainedps",
+      "revenue_ps",
+      "roa",
+      "roa2_yearly",
+      "roa_dp",
+      "roa_yearly",
+      "roe",
+      "roe_avg",
+      "roe_dt",
+      "roe_waa",
+      "roe_yearly",
+      "roe_yoy",
+      "roic",
+      "roic_yearly",
+      "saleexp_to_gr",
+      "salescash_to_or",
+      "start_date",
+      "surplus_rese_ps",
+      "tangasset_to_intdebt",
+      "tangible_asset",
+      "tangibleasset_to_debt",
+      "tangibleasset_to_netdebt",
+      "tax_to_ebt",
+      "tbassets_to_totalassets",
+      "total_fa_trun",
+      "total_revenue_ps",
+      "tr_yoy",
+      "ts_code",
+      "turn_days",
+      "undist_profit_ps",
+      "update_flag",
+      "valuechange_income",
+      "working_capital"
+     ],
+     "name": "财务指标数据",
+     "url": "https://tushare.pro/document/2?doc_id=79"
+    },
+    "doc:80": {
+     "name": "财务审计意见",
+     "url": "https://tushare.pro/document/2?doc_id=80"
+    },
+    "doc:81": {
+     "name": "主营业务构成",
+     "url": "https://tushare.pro/document/2?doc_id=81"
+    },
+    "doc:93": {
+     "name": "指数专题",
+     "url": "https://tushare.pro/document/2?doc_id=93"
+    },
+    "doc:94": {
+     "name": "指数基本信息",
+     "url": "https://tushare.pro/document/2?doc_id=94"
+    },
+    "doc:95": {
+     "name": "指数日线行情",
+     "url": "https://tushare.pro/document/2?doc_id=95"
+    },
+    "doc:96": {
+     "name": "指数成分和权重",
+     "url": "https://tushare.pro/document/2?doc_id=96"
+    }
+   },
+   "last_success": "2026-12-02T18:12:12+00:00",
+   "origin": "https://tushare.pro/document/1?doc_id=290",
+   "state": "observed"
+  }
+ }
+}

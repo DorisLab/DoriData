@@ -102,6 +102,9 @@ class ConfiguredClient:
 
     def collect(self, request, *, sources=None):
         """Execute the declared route. Historical cutoffs consult locally retained observations only."""
+        return self._collect(request, sources=sources)
+
+    def _collect(self, request, *, sources=None, single_source_read=False):
         if isinstance(sources, str):
             raise ValueError("Use a sequence of source names")
         restriction = None if sources is None else tuple(sources)
@@ -116,7 +119,7 @@ class ConfiguredClient:
                     request, (), (), "no_candidate", plan["revision"], run_id, observed_at=datetime.now(UTC)
                 )
             elif request.dataset.endswith(".daily"):
-                result = collect_bars(self, request, plan, run_id)
+                result = collect_bars(self, request, plan, run_id, allow_missing_volume=single_source_read)
             else:
                 result = collect_facts(self, request, plan, run_id)
         logger.info(

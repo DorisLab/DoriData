@@ -19,6 +19,10 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     info = commands.add_parser("describe")
     info.add_argument("--source")
+    catalog = commands.add_parser(
+        "catalog", help="Read the bundled upstream and installed capability catalog"
+    )
+    catalog.add_argument("--source")
     for command in ("validate", "plan", "doctor"):
         p = commands.add_parser(command)
         p.add_argument("--config", required=command == "validate")
@@ -35,6 +39,21 @@ def main(argv=None):
     try:
         if args.command == "describe":
             out = describe(ProviderRegistry.builtin(), args.source)
+        elif args.command == "catalog":
+            from .discovery import baseline, implemented
+
+            snapshot, installed = baseline(), implemented()
+            names = (args.source,) if args.source else sorted(installed)
+            out = {
+                "revision": snapshot["revision"],
+                "providers": {
+                    name: {
+                        "installed": installed[name],
+                        "upstream": snapshot["sources"].get(name, {"state": "registered_only"}),
+                    }
+                    for name in names
+                },
+            }
         else:
             profile = Configuration.load(args.config).profiles[args.profile] if args.config else Profile()
             client = ConfiguredClient(profile)

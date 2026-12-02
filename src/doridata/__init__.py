@@ -8,6 +8,7 @@ from .config.control import ConfigStore, RevisionConflict
 from .config.profile import ConfigIssue, Configuration, ConfigurationError, Profile
 from .contracts.provider import FieldSpec, Product, ProviderDefinition
 from .contracts.records import DataQuery, DataResult, Fact, FieldOrigin
+from .direct import NativePage, ReadResult, read
 from .journal import FactJournal
 from .model import Bar, Query, SourceError
 from .providers.registry import ProviderRegistry
@@ -48,6 +49,7 @@ __all__ = [
     "FallbackState",
     "FieldOrigin",
     "FieldSpec",
+    "NativePage",
     "Observation",
     "Policy",
     "Product",
@@ -57,6 +59,7 @@ __all__ = [
     "ProviderRegistry",
     "Query",
     "RateLimiter",
+    "ReadResult",
     "Result",
     "RevisionConflict",
     "RunArchive",
@@ -73,4 +76,5 @@ __all__ = [
     "capabilities",
     "doribt_records",
     "parse_tushare_daily",
+    "read",
 ]

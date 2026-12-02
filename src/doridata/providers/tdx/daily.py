@@ -14,6 +14,12 @@ from ...source import Capture
 _RECORD = struct.Struct("<IIIIIfII")
 
 
+def native_day_records(body: bytes):
+    if len(body) % _RECORD.size:
+        raise SourceError("invalid", "Truncated TongdaXin daily file")
+    return _RECORD.iter_unpack(body)
+
+
 class TongdaXin:
     name, origin = "tdx", "tdx"
     basis: Basis = "unadjusted"
@@ -50,11 +56,9 @@ class TongdaXin:
             return path.read_bytes()
 
         body = capture.payload("tdx-day-file", read_file)
-        if len(body) % _RECORD.size:
-            raise SourceError("invalid", "Truncated TongdaXin daily file")
         price_divisor = Decimal(100 if query.asset == "stock" else self.etf_price_divisor)
         bars = []
-        for stamp, opening, high, low, close, amount, raw_volume, _ in _RECORD.iter_unpack(body):
+        for stamp, opening, high, low, close, amount, raw_volume, _ in native_day_records(body):
             session = day(str(stamp))
             if query.start <= session <= query.end:
                 volume = raw_volume if query.asset == "stock" or self.etf_volume_unit else None
