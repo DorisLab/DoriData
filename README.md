@@ -1,15 +1,13 @@
 # DoriData
 
-DoriData 是面向 A 股和场内 ETF 的 Python 多源行情连接器。个人可以从免费日线和分红开始。有终端或账号的用户可在同一批请求中读取分钟、估值、因子和财报，按字段追溯来源。当前开发版为 0.2.0a2。[配置、字段与运行回执](docs/configuration.md)
+DoriData 是面向 A 股和场内 ETF 的 Python 多源行情连接器。个人可以从免费日线和分红开始。有终端或账号的用户可在同一批请求中读取分钟、估值、因子和财报，按字段追溯来源。当前正式版为 0.2.0。[配置、字段与运行回执](docs/configuration.md)
 
 ## 从免费日线开始
 
 需要 Python 3.11 或以上版本。基础包包括 HTTPX、AnyIO、Pydantic、Tenacity 与 Tomli-W。以下安装方式额外启用 BaoStock。
 
 ```bash
-git clone https://github.com/DorisLab/DoriData.git
-cd DoriData
-python -m pip install ".[baostock]"
+python -m pip install "doridata[baostock]==0.2.0"
 ```
 
 ```python

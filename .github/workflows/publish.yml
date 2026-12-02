@@ -1,0 +1,58 @@
+name: Publish to PyPI
+on:
+  workflow_dispatch:
+    inputs:
+      wheel_sha256:
+        description: SHA-256 of the accepted release wheel
+        required: true
+        type: string
+      sdist_sha256:
+        description: SHA-256 of the accepted source distribution
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Verify the two accepted release files
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WHEEL_SHA: ${{ inputs.wheel_sha256 }}
+          SDIST_SHA: ${{ inputs.sdist_sha256 }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$WHEEL_SHA" =~ ^[0-9a-f]{64}$ && "$SDIST_SHA" =~ ^[0-9a-f]{64}$ ]]
+          version="${GITHUB_REF_NAME#v}"
+          wheel="doridata-${version}-py3-none-any.whl"
+          sdist="doridata-${version}.tar.gz"
+          mkdir dist
+          gh release download "$GITHUB_REF_NAME" -R "$GITHUB_REPOSITORY" -D dist -p "$wheel" -p "$sdist"
+          printf '%s  %s\n' "$WHEEL_SHA" "dist/$wheel" "$SDIST_SHA" "dist/$sdist" | sha256sum -c -
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: accepted-distributions
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/doridata
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: accepted-distributions
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1
