@@ -1,0 +1,68 @@
+# DoriData
+
+DoriData 是一个 Python 多源行情连接器。第一版提供 A 股股票与场内 ETF 的历史日线。个人研究可以直接取免费行情，数据服务可以用同一个接口指定主源、备源、核验源，并留存每次选择的证据。
+
+## 从免费日线开始
+
+需要 Python 3.11 或以上版本。基础包只依赖 Python 标准库。以下安装方式额外启用 BaoStock。
+
+```bash
+git clone https://github.com/DorisLab/DoriData.git
+cd DoriData
+python -m pip install ".[baostock]"
+```
+
+```python
+from doridata import Client, Query
+
+client = Client()
+query = Query.daily("510300.SH", "2025-06-17", "2025-06-20", asset="etf")
+result = client.fetch(query)
+
+if result.status == "ok":
+    print(result.selected)
+    for bar in result.bars:
+        print(bar.session, bar.close, bar.volume)
+else:
+    for attempt in result.attempts:
+        print(attempt.source, attempt.status, attempt.message)
+```
+
+默认依次尝试 BaoStock、新浪、腾讯、东方财富。第一个符合要求的来源提供整个窗口。价格为未复权人民币元，股票成交量为股，ETF 成交量为份。成交额以人民币元计，源端缺少时返回 `None`。未提供应有交易日时，`calendar_verified` 为 `False`。
+
+## 给日线加一道核验
+
+同一个例子跨过 510300 的除息日。这里要求四天齐全，并用腾讯逐日核验候选的开、高、低、收。日历由调用方提供，可以包含停牌、上市或退市安排所要求的证券级日期。
+
+```python
+from doridata import Client, Policy, Query
+
+sessions = ("2025-06-17", "2025-06-18", "2025-06-19", "2025-06-20")
+query = Query.daily("510300.SH", sessions[0], sessions[-1],
+                    asset="etf", expected_sessions=sessions)
+policy = Policy(sources=("baostock", "sina"), references=("tencent",))
+result = Client().fetch(query, policy)
+print(result.status, result.selected, result.calendar_verified)
+
+for diff in result.differences:
+    print(diff.session, diff.field, diff.candidate_value, diff.reference_value, diff.blocking)
+```
+
+实采时，两源在这四天的 OHLC 一致。6 月 18 日 BaoStock 的成交量比腾讯多 10 份。默认记录成交量差异，配置 `volume_tolerance=0` 会要求精确一致。价格比较使用绝对容差，默认每股或每份 `0.000001` 元。若发现超出容差的价格冲突，结果为 `conflict`，行情行为空。AKShare 当前的两个适配接口都使用新浪，选源时会识别这个共同上游。
+
+## 给数据服务使用
+
+- `client.observe(query, "tushare")` 单独读取指定来源。可查看该来源实际返回的行、缺失日期和验收结果。
+- `client.fetch(query, policy)` 执行选源与核验。各次尝试记录来源、已知上游、UTC 观察时间、耗时、缺失日期和证据摘要。配置了对照源后，至少需要一个不同上游覆盖相同日期并通过核验。
+- `Client(evidence=save)` 将证据交给调用方的 `save(receipt, payload)` 函数，`payload` 为字节。每份证据带 SHA-256，适合按内容去重。证据存储失败会抛出 `EvidenceError`。未配置回调时只生成摘要。
+- Tushare 根据账号积分和接口分别限流，可覆盖账号总预算、接口预算和最长等待时间。持密钥的适配器和终端 SDK 都按需启用。见[来源、额度与实采结果](docs/sources.md)。
+- 使用固定 Git 提交或内部镜像可以复现实验。数据湖负责维护自己的交易日历、允许来源、原件存储和发布规则。回测程序可把开高低收及成交量接入行情表，交易状态、历史涨跌停价和分红另行取得。
+
+## 开发与许可
+
+```bash
+python -m pip install -e .
+python -m unittest discover -s tests -v
+```
+
+离线测试使用合成输入。实采结果及每个渠道的限制见[验收记录](docs/sources.md#首轮样本)。连接器代码采用 [Apache-2.0](LICENSE)。各来源的访问条件和行情使用权按各自约定执行。

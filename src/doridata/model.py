@@ -1,0 +1,153 @@
+"""Daily-bar contracts. Volume is expressed in shares or ETF units, amount in CNY."""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass
+from datetime import date
+from decimal import Decimal, InvalidOperation
+from typing import Literal
+
+Asset = Literal["stock", "etf"]
+Basis = Literal["unadjusted", "yahoo_native"]
+State = Literal["trading", "suspended", "unknown"]
+
+
+class SourceError(Exception):
+    def __init__(self, status: str, message: str, *, retry_after: float | None = None):
+        super().__init__(message)
+        self.status = status
+        self.retry_after = retry_after
+
+
+def day(value: str | date) -> date:
+    if isinstance(value, str):
+        return date.fromisoformat(value)
+    if type(value) is not date:
+        raise ValueError("Expected a market session date")
+    return value
+
+
+@dataclass(frozen=True)
+class Query:
+    symbol: str
+    asset: Asset
+    start: date
+    end: date
+    basis: Basis = "unadjusted"
+    expected_sessions: tuple[date, ...] | None = None
+
+    def __post_init__(self) -> None:
+        if not re.fullmatch(r"[0-9]{6}\.(SH|SZ|BJ)", self.symbol):
+            raise ValueError("Use an explicit symbol such as 600519.SH or 510300.SH")
+        if self.asset not in ("stock", "etf") or self.basis not in ("unadjusted", "yahoo_native"):
+            raise ValueError("Unknown asset or price basis")
+        prefixes = {
+            ("SH", "stock"): ("60", "68"),
+            ("SZ", "stock"): ("00", "30"),
+            ("BJ", "stock"): ("4", "8", "92"),
+            ("SH", "etf"): ("5",),
+            ("SZ", "etf"): ("15",),
+        }
+        if not self.code.startswith(prefixes.get((self.market, self.asset), ())):
+            raise ValueError("Symbol is outside the supported stock/ETF code families for this market")
+        if type(self.start) is not date or type(self.end) is not date or self.end < self.start:
+            raise ValueError("Expected an inclusive, ordered date range")
+        if self.expected_sessions is not None:
+            sessions = tuple(self.expected_sessions)
+            if len(set(sessions)) != len(sessions) or any(
+                type(d) is not date or not self.start <= d <= self.end for d in sessions
+            ):
+                raise ValueError("Expected sessions must be unique dates inside the query")
+            object.__setattr__(self, "expected_sessions", tuple(sorted(sessions)))
+
+    @classmethod
+    def daily(
+        cls,
+        symbol: str,
+        start: str | date,
+        end: str | date,
+        *,
+        asset: Asset,
+        basis: Basis = "unadjusted",
+        expected_sessions: tuple[str | date, ...] | None = None,
+    ) -> Query:
+        sessions = None if expected_sessions is None else tuple(day(d) for d in expected_sessions)
+        return cls(symbol.upper(), asset, day(start), day(end), basis, sessions)
+
+    @property
+    def code(self) -> str:
+        return self.symbol[:6]
+
+    @property
+    def market(self) -> str:
+        return self.symbol[-2:]
+
+    @property
+    def prefixed(self) -> str:
+        return self.market.lower() + self.code
+
+
+def number(value: object) -> Decimal:
+    try:
+        result = value if isinstance(value, Decimal) else Decimal(str(value))
+    except (ValueError, InvalidOperation) as exc:
+        raise SourceError("invalid", "Source returned a non-numeric value") from exc
+    if not result.is_finite():
+        raise SourceError("invalid", "Source returned a non-finite value")
+    return result
+
+
+def whole_volume(value: object) -> int:
+    size = number(value)
+    if size < 0 or size != size.to_integral_value():
+        raise SourceError("invalid", "Volume must be a whole number of shares or ETF units")
+    return int(size)
+
+
+@dataclass(frozen=True)
+class Bar:
+    session: date
+    open: Decimal
+    high: Decimal
+    low: Decimal
+    close: Decimal
+    volume: int | None
+    amount: Decimal | None = None
+    state: State = "unknown"
+
+    def __post_init__(self) -> None:
+        if type(self.session) is not date or self.state not in ("trading", "suspended", "unknown"):
+            raise SourceError("invalid", "Invalid session or trading state")
+        for field in ("open", "high", "low", "close"):
+            object.__setattr__(self, field, number(getattr(self, field)))
+        if not 0 < self.low <= min(self.open, self.close) <= max(self.open, self.close) <= self.high:
+            raise SourceError("invalid", f"{self.session}: invalid OHLC bounds")
+        if self.volume is not None:
+            object.__setattr__(self, "volume", whole_volume(self.volume))
+        if self.amount is not None:
+            amount = number(self.amount)
+            if amount < 0:
+                raise SourceError("invalid", f"{self.session}: negative turnover")
+            object.__setattr__(self, "amount", amount)
+
+    @classmethod
+    def parse(
+        cls,
+        session: str | date,
+        opening: object,
+        high: object,
+        low: object,
+        close: object,
+        volume: object | None,
+        *,
+        volume_scale: int = 1,
+        amount: object | None = None,
+        amount_scale: int = 1,
+        state: State = "unknown",
+    ) -> Bar:
+        size = None if volume is None else whole_volume(number(volume) * volume_scale)
+        turnover = None if amount is None else number(amount) * amount_scale
+        return cls(
+            day(session), number(opening), number(high), number(low), number(close), size, turnover, state
+        )

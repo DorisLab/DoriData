@@ -1,0 +1,67 @@
+# 来源、额度与实采结果
+
+## 首版覆盖
+
+使用 `600519.SH`、`000001.SZ` 这样的完整代码，并显式指定 `asset="stock"` 或 `"etf"`。传入前请根据证券目录确认身份。首轮真实样本覆盖沪深，北交所股票可向 Tushare、QMT 或自有通达信文件请求，本轮未实证北交所覆盖。
+
+| 渠道名 | 入口与价格口径 | 成交量、使用条件与覆盖限制 |
+| --- | --- | --- |
+| `baostock` | 官方 SDK，`query_history_k_data_plus`，`adjustflag="3"` | 股／份，成交额为元，提供交易状态。安装 `.[baostock]` 后即可查询，SDK 会话在进程内串行使用。[BaoStock 接口](http://baostock.com/baostock/index.php/Python_API%E6%96%87%E6%A1%A3) |
+| `sina` | 新浪公开日 K，原价 | 股／份，当前入口缺成交额。最多请求最近 1023 根，过早的窗口会报告覆盖不足。[新浪行情](https://finance.sina.com.cn/realstock/) |
+| `tencent` | 腾讯日 K，仅接受原价 `day` 序列 | 沪深常见股票和 ETF 按手换算，沪市 688／689 段按股。部分日子的量已在上游舍入，当前入口缺成交额。[腾讯行情](https://gu.qq.com/) |
+| `eastmoney` | 东方财富历史 K 线，日线 `klt=101`、不复权 `fqt=0` | 按手换算，成交额为元。会校验返回的交易所及代码。公开端点曾出现断连。[东方财富行情](https://quote.eastmoney.com/) |
+| `akshare` | 股票用 `stock_zh_a_hist_sina`，ETF 用 `fund_etf_hist_sina` | 股／份，金额为元，安装 `.[akshare]`。两个接口的实际来源都登记为新浪。[AKShare 项目](https://github.com/akfamily/akshare) |
+| `tushare` | Pro 的 `daily`、`fund_daily`，官方 HTTPS 接口 | 按手和千元换算，使用自己的 Token 和接口权限。下节给出预算配置。[股票日线](https://tushare.pro/document/2?doc_id=27) · [ETF 日线](https://tushare.pro/document/2?doc_id=127) |
+| `qmt` | XtData 的本地日线，`dividend_type="none"`、`fill_data=False` | 按手换算，成交额为元。需要可连接的 QMT 行情服务及对应 SDK。默认读取现有记录，传入 `QMT(download=True)` 才会请求下载历史。[XtData 文档](https://dict.thinktrader.net/nativeApi/xtdata.html) |
+| `yahoo` | Yahoo Finance Chart 的 `quote` 序列，必须显式请求 `basis="yahoo_native"` | 使用供应商报告的股／份，成交额缺失。Yahoo 的历史收盘价会按拆股处理，此序列只在自己的价格口径内使用。[Yahoo 历史价格说明](https://help.yahoo.com/kb/SLN28256.html) |
+| `tdx` | 通达信本地 `vipdoc/<市场>/lday/*.day` 文件 | 通过 `DORIDATA_TDX_VIPDOC` 或构造参数指定自己的原始日线目录。股票样本已验。ETF 要显式给出在自己文件上核准的 `etf_price_divisor`，要读取成交量还需 `etf_volume_unit="shares"` 或 `"lots"`。[通达信数据下载](https://www.tdx.com.cn/article/vipdata.html) |
+
+## Tushare 账号和额度
+
+设置 `TUSHARE_TOKEN` 和 `TUSHARE_POINTS` 即可在 `Policy.sources` 中启用 `tushare`。也可以为服务显式构造账号。下例将账号约束得比公开上限更严格，以便给同账号的其他应用留出额度。
+
+```python
+import os
+from doridata import Budget, Client, Policy, Tushare, TushareAccount
+
+account = TushareAccount(
+    token=os.environ["TUSHARE_TOKEN"],
+    points=int(os.environ["TUSHARE_POINTS"]),
+    budgets={"daily": Budget(per_minute=80), "fund_daily": Budget(per_minute=40)},
+    account_budget=Budget(per_minute=100),
+)
+client = Client([Tushare(account, max_wait=2)])
+policy = Policy(sources=("tushare",))
+```
+
+默认按声明的积分级别设置 50、200 或 500 次／分钟，并保留适用的每日接口上限。ETF 日线要求至少 5000 积分。对 8000 积分以上的实际提额，可以按账号已知权益单独配置。配置描述本地预算，服务端返回的权限或频率错误仍会记录在结果中。[Tushare 积分与频次](https://tushare.pro/document/1?doc_id=290) · [ETF 接口权限](https://tushare.pro/document/2?doc_id=127)
+
+默认限流器按 Token 身份在同一进程的多个客户端之间共享。每个实际分页请求同时消耗账号和接口预算。分钟窗口按滚动 60 秒计，每日预算按北京时间零点重置。默认 `max_wait=0`，额度用尽会立即交回 `rate_limited`，本地额度会提供 `retry_after` 秒数。多进程服务可注入共用的限流器，实现 `acquire(identity, limits, max_wait)`。
+
+## 读取结果
+
+| `fetch` 状态 | 含义 |
+| --- | --- |
+| `ok` | 一家来源提供整个窗口并符合本次策略，可从 `selected` 取得渠道名。 |
+| `no_sessions` | 调用方显式传入空的应有日期，本次没有交易日需要采集。 |
+| `no_candidate` | 配置的渠道均未取得可用窗口，逐次原因在 `attempts` 中。 |
+| `unconfirmed` | 至少有一个候选可用，但独立对照未就绪。 |
+| `conflict` | 候选与对照有超容差差异，字段、日期和双方数值在 `differences` 中。 |
+| `invalid` | 来源返回了重复日期、身份冲突、OHLC 越界等无效记录，需检查该次采集。 |
+
+`expected_sessions` 由使用方提供。当未给日历时，只能验证实际返回的行。对照源此时仍需与候选覆盖完全相同的日期。采集当日的生产应用还需根据交易所时区、收市时间和供方发布时间决定何时运行。证据时间表示本次观察时刻。
+
+默认比较 OHLC 并记录可比的量差。成交额和交易状态随所选源原样提供，缺字段保留为空或 `unknown`。如需强制成交额、官方身份、首次可见时间等发布条件，由使用方依据这些观察追加验收。指定 `references` 时，已知共享上游会跳过。不同渠道的上游登记不构成对终极分发链的认证，严格验收应选用调用方认可的对照。
+
+## 首轮样本
+
+2026-12-02，使用同一套适配器读取 `600519.SH` 和 `510300.SH` 在 2025-06-17 至 2025-06-20 的四个交易日。ETF 窗口跨除息日，适合观察相邻两天是否保留原价跳变。
+
+| 实际验证 | 观察 |
+| --- | --- |
+| BaoStock、新浪、腾讯、AKShare、东方财富 | 均取到股票和 ETF 各 4 行。东方财富在不同尝试中既有成功也有断连。BaoStock 与腾讯的两个窗口逐日四价完全一致，两只证券都有成交量尾差。 |
+| Tushare、QMT | 分别通过已配置的账户、已连接的终端读到两个完整窗口。ETF 除息日两个来源的收盘均为 3.904，成交量相差 10 份。 |
+| Yahoo | 两个窗口均有 4 行，按 `yahoo_native` 观察。此样本只覆盖现金分红附近的报价。 |
+| 通达信 | 使用公开测试文件 `sz000001.day`，2021-05-14 的四价及成交量与 BaoStock 一致。ETF 字段转换有合成用例，尚缺可做同样对照的真实 ETF 文件。[样本目录](https://github.com/mootdx/mootdx/tree/master/tests/fixtures/vipdoc/sz/lday) |
+
+这些实采覆盖单证券短窗。全市场覆盖率、历史回填速度和长期可用性仍需按实际运行环境测量。
