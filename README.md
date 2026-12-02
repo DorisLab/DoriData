@@ -58,6 +58,32 @@ for diff in result.differences:
 - Tushare 根据账号积分和接口分别限流，可覆盖账号总预算、接口预算和最长等待时间。持密钥的适配器和终端 SDK 都按需启用。见[来源、额度与实采结果](docs/sources.md)。
 - 使用固定 Git 提交或内部镜像可以复现实验。数据湖负责维护自己的交易日历、允许来源、原件存储和发布规则。回测程序可把开高低收及成交量接入行情表，交易状态、历史涨跌停价和分红另行取得。
 
+### 从原始响应重放一次选源
+
+```python
+from doridata import Client, Policy, Query, RunArchive, capabilities
+
+q = Query.daily("510300.SH", "2025-06-18", "2025-06-18",
+                asset="etf", expected_sessions=("2025-06-18",))
+print([(c.channel, c.upstream, c.native_volume) for c in capabilities(q)])
+store = RunArchive("./market-evidence")
+policy = Policy(sources=("baostock", "sina"), references=("tencent",),
+                unavailable_only=("sina",))
+result, run_id = store.record(Client(), q, policy, policy_id="research/1")
+checked = store.replay(run_id, reparse=True)
+print(run_id, checked.status, checked.selected)
+```
+
+`run_id` 标识一次观察及其策略版本。相同原件按 SHA-256 去重。再次采集遇到供应商修订时可以分别重放两次决定。内置适配器可以从已归档的 HTTP 响应、SDK 表或本地日线文件离线解析。限流、缺权限及网络失败按当时的观察重放。调用方负责证据目录的访问、保留期和备份。
+
+### 在 DoriBT 中读取跨除息日的 ETF 行情
+
+安装 `doribt==0.6.2` 和本包的 `baostock` 可选依赖后，在仓库根目录运行以下命令。示例免费获取 510300 的原价和交易状态，按这只 ETF 在样本期适用的规则计算涨跌停价，向 DoriBT 单独传入每份 0.088 元的分红事件。其他证券可以用 `SessionFacts` 传入各自的历史交易状态和涨跌停价。[完整示例](examples/doribt_etf.py) · [基金分红公告](https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-06-11/510300_20250611_ZAU4.pdf) · [基金交易规则](https://www.sse.com.cn/disclosure/fund/announcement/c/new/2022-06-11/510300_20220611_1_i59GRWtC.pdf) · [样本期上交所交易规则](https://www.sse.com.cn/lawandrules/sselawsrules2025/repeal/rules/c/c_20250612_10824490.shtml)
+
+```bash
+python examples/doribt_etf.py ./market-evidence
+```
+
 ## 开发与许可
 
 ```bash

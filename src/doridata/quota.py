@@ -33,6 +33,7 @@ class _Usage:
     minute: deque[float] = field(default_factory=deque)
     day: str = ""
     count: int = 0
+    retry_at: float = 0.0
 
 
 class RateLimiter:
@@ -41,6 +42,14 @@ class RateLimiter:
     def __init__(self):
         self._lock = threading.Lock()
         self._usage: dict[tuple[str, str], _Usage] = {}
+
+    def cooldown(self, identity: str, interface: str, seconds: float) -> None:
+        """Apply a provider's Retry-After to other requests sharing this credential and interface."""
+        if not isfinite(seconds) or seconds < 0:
+            raise ValueError("Invalid retry delay")
+        with self._lock:
+            usage = self._usage.setdefault((identity, interface), _Usage())
+            usage.retry_at = max(usage.retry_at, time.monotonic() + seconds)
 
     def acquire(self, identity: str, limits: dict[str, Budget], max_wait: float = 0) -> None:
         if not isfinite(max_wait) or max_wait < 0:
@@ -55,6 +64,7 @@ class RateLimiter:
                 counters = []
                 for name, budget in limits.items():
                     usage = self._usage.setdefault((identity, name), _Usage())
+                    delay = max(delay, usage.retry_at - now)
                     if usage.day != today:
                         usage.day, usage.count = today, 0
                     while usage.minute and usage.minute[0] <= now - 60:

@@ -35,9 +35,44 @@ class EvidenceError(RuntimeError):
 
 
 class Capture:
-    def __init__(self, provider: str, symbol: str, sink: Sink | None = None):
+    def __init__(
+        self,
+        provider: str,
+        symbol: str,
+        sink: Sink | None = None,
+        *,
+        inputs: Iterable[tuple[Artifact, bytes]] | None = None,
+    ):
         self.provider, self.symbol, self.sink = provider, symbol, sink
         self.artifacts: list[Artifact] = []
+        self._inputs = None if inputs is None else iter(inputs)
+
+    @property
+    def replaying(self) -> bool:
+        return self._inputs is not None
+
+    def payload(self, kind: str, read: Callable[[], bytes], *, alternatives: tuple[str, ...] = ()) -> bytes:
+        if self._inputs is not None:
+            item = next(self._inputs, None)
+            if item is None or item[0].kind not in (kind, *alternatives):
+                raise EvidenceError(f"Missing recorded {kind} input")
+            receipt, data = item
+            if (
+                receipt.provider != self.provider
+                or receipt.symbol != self.symbol
+                or receipt.size != len(data)
+                or hashlib.sha256(data).hexdigest() != receipt.sha256
+            ):
+                raise EvidenceError("Recorded input does not match its receipt")
+            self.artifacts.append(receipt)
+            return data
+        data = read()
+        self.keep(kind, data)
+        return data
+
+    def finish(self) -> None:
+        if self._inputs is not None and next(self._inputs, None) is not None:
+            raise EvidenceError("Unused recorded provider input")
 
     def keep(self, kind: str, body: bytes) -> None:
         receipt = Artifact(
@@ -68,6 +103,11 @@ def fetch_json(
     secret: str = "",
     timeout: float = 12,
 ):
+    if capture.replaying:
+        return json.loads(
+            capture.payload("http-response", bytes, alternatives=("redacted-http-response",)),
+            parse_float=Decimal,
+        )
     if params:
         url += "?" + urlencode(params)
     req = Request(

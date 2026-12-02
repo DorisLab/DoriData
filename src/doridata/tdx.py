@@ -35,15 +35,18 @@ class TongdaXin:
 
     def read(self, query: Query, capture: Capture) -> list[Bar]:
         root = self.vipdoc or os.environ.get("DORIDATA_TDX_VIPDOC")
-        if not root:
+        if not root and not capture.replaying:
             raise SourceError("unsupported", "Set DORIDATA_TDX_VIPDOC to your vipdoc directory")
         if query.asset == "etf" and self.etf_price_divisor is None:
             raise SourceError("unsupported", "Set the confirmed ETF price divisor for your daily files")
-        path = Path(root) / query.market.lower() / "lday" / (query.prefixed + ".day")
-        if not path.is_file():
-            raise SourceError("unavailable", "The requested daily file is absent from vipdoc")
-        body = path.read_bytes()
-        capture.keep("tdx-day-file", body)
+
+        def read_file() -> bytes:
+            path = Path(root) / query.market.lower() / "lday" / (query.prefixed + ".day")
+            if not path.is_file():
+                raise SourceError("unavailable", "The requested daily file is absent from vipdoc")
+            return path.read_bytes()
+
+        body = capture.payload("tdx-day-file", read_file)
         if len(body) % _RECORD.size:
             raise SourceError("invalid", "Truncated TongdaXin daily file")
         price_divisor = Decimal(100 if query.asset == "stock" else self.etf_price_divisor)

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "doridata"
-version = "0.1.0a1"
+dynamic = ["version"]
 description = "Source-aware daily market data for mainland Chinese stocks and ETFs"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -24,8 +24,11 @@ Issues = "https://github.com/DorisLab/DoriData/issues"
 [tool.hatch.build.targets.wheel]
 packages = ["src/doridata"]
 
+[tool.hatch.version]
+path = "src/doridata/version.py"
+
 [tool.hatch.build.targets.sdist]
-include = ["/src", "/tests", "/docs", "/README.md", "/LICENSE", "/pyproject.toml"]
+include = ["/src", "/tests", "/docs", "/examples", "/README.md", "/LICENSE", "/pyproject.toml"]
 
 [tool.ruff]
 line-length = 108

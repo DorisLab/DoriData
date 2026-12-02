@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import time
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, replace
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
 
 from .model import Bar, Query, SourceError, number
 from .sdk import QMT, AKShare, BaoStock
+from .selection import FallbackState
 from .source import Artifact, Capture, EvidenceError, Provider, Sink
 from .tdx import TongdaXin
 from .tushare import Tushare
@@ -23,9 +24,10 @@ class Policy:
     price_tolerance: Decimal = Decimal("0.000001")
     volume_tolerance: int | None = None
     require_volume: bool = True
+    unavailable_only: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
-        for key in ("sources", "references"):
+        for key in ("sources", "references", "unavailable_only"):
             names = getattr(self, key)
             if isinstance(names, str) or len(set(names)) != len(names):
                 raise ValueError("Sources and references must be sequences of unique names")
@@ -39,6 +41,8 @@ class Policy:
         if tolerance < 0:
             raise ValueError("Negative price tolerance")
         object.__setattr__(self, "price_tolerance", tolerance)
+        if set(self.unavailable_only) - set(self.sources[1:]):
+            raise ValueError("An unavailable-only source must be a backup candidate")
 
 
 @dataclass(frozen=True)
@@ -56,6 +60,14 @@ class Attempt:
     retry_after: float | None = None
     extra: tuple[date, ...] = ()
     reused: bool = False
+    first_session: date | None = None
+    last_session: date | None = None
+
+    @property
+    def next_attempt_at(self) -> datetime | None:
+        if self.retry_after is None:
+            return None
+        return self.started_at + timedelta(milliseconds=self.elapsed_ms, seconds=self.retry_after)
 
 
 @dataclass(frozen=True)
@@ -128,11 +140,19 @@ class Client:
         self.evidence = evidence
 
     def observe(
-        self, query: Query, source: str, *, role: str = "candidate", require_volume: bool = True
+        self,
+        query: Query,
+        source: str,
+        *,
+        role: str = "candidate",
+        require_volume: bool = True,
+        capture: Capture | None = None,
     ) -> Observation:
         provider = self.providers[source]
         started, clock = datetime.now(UTC), time.monotonic()
-        capture = Capture(source, query.symbol, self.evidence)
+        capture = Capture(source, query.symbol, self.evidence) if capture is None else capture
+        if (capture.provider, capture.symbol) != (source, query.symbol):
+            raise ValueError("Capture identity differs from the request")
         bars: tuple[Bar, ...] = ()
         missing: tuple[date, ...] = ()
         extra: tuple[date, ...] = ()
@@ -141,6 +161,7 @@ class Client:
             if query.basis != provider.basis:
                 raise SourceError("unsupported", f"Channel supplies {provider.basis} prices")
             bars = tuple(sorted(provider.read(query, capture), key=lambda b: b.session))
+            capture.finish()
             sessions = {b.session for b in bars}
             if len(sessions) != len(bars) or any(not query.start <= d <= query.end for d in sessions):
                 raise SourceError("invalid", "Duplicate or out-of-range sessions")
@@ -179,79 +200,110 @@ class Client:
             missing,
             retry,
             extra,
+            first_session=bars[0].session if bars else None,
+            last_session=bars[-1].session if bars else None,
         )
         return Observation(bars, attempt)
 
     def fetch(self, query: Query, policy: Policy | None = None) -> Result:
-        policy = policy or Policy()
-        unknown = (set(policy.sources) | set(policy.references)) - self.providers.keys()
-        if unknown:
-            raise ValueError(f"Unregistered providers: {', '.join(sorted(unknown))}")
-        if query.expected_sessions == ():
-            return Result(query, "no_sessions", None, (), ())
-        attempts: list[Attempt] = []
-        differences: list[Difference] = []
-        observations: dict[str, Observation] = {}
+        origins = {name: p.origin for name, p in self.providers.items()}
+        return select(
+            query, policy or Policy(), origins, lambda name: self.observe(query, name, require_volume=False)
+        )
 
-        def load(name: str, role: str, require_volume: bool) -> Observation:
-            reused = name in observations
-            if not reused:
-                observations[name] = self.observe(query, name, role=role, require_volume=False)
-            original = observations[name]
-            attempt = replace(original.attempt, role=role, reused=reused)
-            if attempt.status == "ok" and require_volume and any(b.volume is None for b in original.bars):
-                attempt = replace(attempt, status="incomplete", message="Comparable volume is unavailable")
-            return Observation(original.bars, attempt)
 
-        had_candidate = False
-        for name in policy.sources:
-            observation = load(name, "candidate", policy.require_volume)
-            attempts.append(observation.attempt)
-            if observation.attempt.status == "invalid":
-                return Result(query, "invalid", None, (), tuple(attempts))
-            if observation.attempt.status != "ok":
-                continue
-            had_candidate = True
-            checked_origins: set[str] = set()
-            dates = {b.session for b in observation.bars}
-            for ref_name in policy.references:
-                ref_origin = self.providers[ref_name].origin
-                if observation.attempt.origin == ref_origin or ref_origin in checked_origins:
-                    attempts.append(
-                        Attempt(
-                            ref_name,
-                            ref_origin,
-                            "reference",
-                            "shared_origin",
-                            "Upstream already represented",
-                            datetime.now(UTC),
-                            0,
-                            0,
-                            (),
-                        )
+def select(
+    query: Query, policy: Policy, origins: Mapping[str, str], observe: Callable[[str], Observation]
+) -> Result:
+    """Run the same decision for live or archived, query-bound observations."""
+    unknown = (set(policy.sources) | set(policy.references)) - origins.keys()
+    if unknown:
+        raise ValueError(f"Unregistered providers: {', '.join(sorted(unknown))}")
+    if query.expected_sessions == ():
+        return Result(query, "no_sessions", None, (), ())
+    attempts: list[Attempt] = []
+    differences: list[Difference] = []
+    observations: dict[str, Observation] = {}
+
+    def load(name: str, role: str, require_volume: bool) -> Observation:
+        reused = name in observations
+        if not reused:
+            observations[name] = observe(name)
+        original = observations[name]
+        attempt = replace(original.attempt, role=role, reused=reused)
+        if attempt.status == "ok" and require_volume and any(b.volume is None for b in original.bars):
+            attempt = replace(attempt, status="incomplete", message="Comparable volume is unavailable")
+        return Observation(original.bars, attempt)
+
+    had_candidate = False
+    gate = FallbackState()
+    for name in policy.sources:
+        if name in policy.unavailable_only and not gate.permits_backup:
+            attempts.append(
+                Attempt(
+                    name,
+                    origins[name],
+                    "candidate",
+                    "ineligible",
+                    "Reserved for primary-source unavailability",
+                    attempts[-1].started_at + timedelta(milliseconds=attempts[-1].elapsed_ms),
+                    0,
+                    0,
+                    (),
+                )
+            )
+            continue
+        observation = load(name, "candidate", policy.require_volume)
+        attempts.append(observation.attempt)
+        gate.observe(observation.attempt.status, primary=name == policy.sources[0])
+        if observation.attempt.status in ("invalid", "conflict"):
+            return Result(query, observation.attempt.status, None, (), tuple(attempts))
+        if observation.attempt.status != "ok":
+            continue
+        had_candidate = True
+        checked_origins: set[str] = set()
+        dates = {b.session for b in observation.bars}
+        for ref_name in policy.references:
+            ref_origin = origins[ref_name]
+            if observation.attempt.origin == ref_origin or ref_origin in checked_origins:
+                attempts.append(
+                    Attempt(
+                        ref_name,
+                        ref_origin,
+                        "reference",
+                        "shared_origin",
+                        "Upstream already represented",
+                        observation.attempt.started_at
+                        + timedelta(milliseconds=observation.attempt.elapsed_ms),
+                        0,
+                        0,
+                        (),
                     )
-                    continue
-                reference = load(ref_name, "reference", policy.volume_tolerance is not None)
-                attempts.append(reference.attempt)
-                if reference.attempt.status == "invalid":
-                    return Result(query, "invalid", None, (), tuple(attempts), tuple(differences))
-                if reference.attempt.status != "ok":
-                    continue
-                ref_dates = {b.session for b in reference.bars}
-                if dates != ref_dates:
-                    attempts[-1] = replace(
-                        reference.attempt,
-                        status="window_mismatch",
-                        message="Candidate and reference cover different dates",
-                        missing=tuple(sorted(dates - ref_dates)),
-                        extra=tuple(sorted(ref_dates - dates)),
-                    )
-                    continue
-                checked_origins.add(ref_origin)
-                differences.extend(_compare(observation.bars, reference, policy))
-                if any(d.blocking for d in differences):
-                    return Result(query, "conflict", None, (), tuple(attempts), tuple(differences))
-            if policy.references and not checked_origins:
+                )
                 continue
-            return Result(query, "ok", name, observation.bars, tuple(attempts), tuple(differences))
-        return Result(query, "unconfirmed" if had_candidate else "no_candidate", None, (), tuple(attempts))
+            reference = load(ref_name, "reference", policy.volume_tolerance is not None)
+            attempts.append(reference.attempt)
+            if reference.attempt.status in ("invalid", "conflict"):
+                return Result(
+                    query, reference.attempt.status, None, (), tuple(attempts), tuple(differences)
+                )
+            if reference.attempt.status != "ok":
+                continue
+            ref_dates = {b.session for b in reference.bars}
+            if dates != ref_dates:
+                attempts[-1] = replace(
+                    reference.attempt,
+                    status="window_mismatch",
+                    message="Candidate and reference cover different dates",
+                    missing=tuple(sorted(dates - ref_dates)),
+                    extra=tuple(sorted(ref_dates - dates)),
+                )
+                continue
+            checked_origins.add(ref_origin)
+            differences.extend(_compare(observation.bars, reference, policy))
+            if any(d.blocking for d in differences):
+                return Result(query, "conflict", None, (), tuple(attempts), tuple(differences))
+        if policy.references and not checked_origins:
+            continue
+        return Result(query, "ok", name, observation.bars, tuple(attempts), tuple(differences))
+    return Result(query, "unconfirmed" if had_candidate else "no_candidate", None, (), tuple(attempts))

@@ -6,7 +6,6 @@ import unittest
 from datetime import UTC, date, datetime
 from decimal import Decimal
 from pathlib import Path
-from types import SimpleNamespace
 from unittest.mock import Mock, patch
 from urllib.error import HTTPError
 
@@ -138,11 +137,11 @@ class SdkTests(unittest.TestCase):
     def test_akshare_names_underlying_source_and_filters_etf_frame(self, module):
         ak = module.return_value
         frame = ak.fund_etf_hist_sina.return_value
-        frame.to_dict.return_value = {"columns": [], "data": []}
-        frame.itertuples.return_value = [
-            SimpleNamespace(date=d, open=3, high=4, low=3, close=4, volume=101, amount=345)
-            for d in (date(2024, 1, 1), DAY)
-        ]
+        frame.to_dict.return_value = {
+            "columns": ["date", "open", "high", "low", "close", "volume", "amount"],
+            "index": [0, 1],
+            "data": [[d, 3, 4, 3, 4, 101, 345] for d in (date(2024, 1, 1), DAY)],
+        }
         client = Client([AKShare()])
         o = client.observe(ETF, "akshare")
         self.assertEqual(
@@ -155,18 +154,11 @@ class SdkTests(unittest.TestCase):
     def test_qmt_reads_without_download_or_fill_and_preserves_etf_ticks(self):
         xt = Mock()
         frame = Mock()
-        frame.to_dict.return_value = {"data": [[3.9890000000000003]]}
-        frame.itertuples.return_value = [
-            SimpleNamespace(
-                Index="20250618",
-                open=3.9890000000000003,
-                high=4.0,
-                low=3.9,
-                close=3.9890000000000003,
-                volume=1.01,
-                amount=404.0,
-            )
-        ]
+        frame.to_dict.return_value = {
+            "columns": ["open", "high", "low", "close", "volume", "amount"],
+            "index": ["20250618"],
+            "data": [[3.9890000000000003, 4.0, 3.9, 3.9890000000000003, 1.01, 404.0]],
+        }
         xt.get_market_data_ex.return_value = {ETF.symbol: frame}
         o = Client([QMT(xt)]).observe(ETF, "qmt")
         self.assertEqual((o.bars[0].close, o.bars[0].volume), (Decimal("3.989"), 101))
