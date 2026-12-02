@@ -88,6 +88,76 @@ class ProductTests(unittest.TestCase):
                 client.collect(replace(req, fields=("after_tax_text",)), sources=("baostock",)).status, "ok"
             )
 
+    def test_payment_uses_implementation_notice_and_preserves_disputed_proposal_dates(self):
+        from doridata import RunArchive
+        from doridata.source import EvidenceError
+
+        rows = [
+            ("20250403", "20250626", "20250620", "27.673"),
+            ("20250520", "20250626", "20250620", "27.673"),
+            ("20250521", "20250630", "20250621", "1.00"),
+        ]
+
+        def response(request):
+            fields = json.loads(request.content)["fields"].split(",")
+            items = []
+            for proposal, payment, notice, cash in rows:
+                native = dict(
+                    ts_code="600519.SH",
+                    end_date="20241231",
+                    ann_date=proposal,
+                    record_date="20250625",
+                    ex_date="20250626",
+                    pay_date=payment,
+                    imp_ann_date=notice,
+                    div_proc="实施",
+                    cash_div_tax=cash,
+                )
+                items.append([native.get(field) for field in fields])
+            return httpx.Response(200, json={"code": 0, "data": {"fields": fields, "items": items}})
+
+        profile = Profile.model_validate({"providers": {"tushare": {"endpoints": ["dividend"]}}})
+        request = DataQuery(
+            Query.daily("600519.SH", "2025-06-26", "2025-06-26", asset="stock"),
+            "cn.stock.dividends",
+            ("pay_date", "cash_div_tax"),
+        )
+        with TemporaryDirectory() as tmp:
+            archive = RunArchive(tmp)
+            client = ConfiguredClient(
+                profile,
+                env={"TUSHARE_TOKEN": "test"},
+                evidence=archive.keep,
+                http=HttpTransport(transport=httpx.MockTransport(response)),
+            )
+            result = client.collect(request, sources=("tushare",))
+            self.assertEqual(result.status, "ok")
+            self.assertEqual(
+                [r.values["cash_div_tax"] for r in result.rows], [Decimal("27.673"), Decimal("1")]
+            )
+            self.assertEqual(archive.reparse_product(result), result.rows)
+            first = result.rows[0]
+            wrong = replace(
+                first, origins={"pay_date": replace(first.origins["pay_date"], schema_version="1")}
+            )
+            with self.assertRaisesRegex(EvidenceError, "product schema"):
+                archive.reparse_product(replace(result, rows=(wrong,)))
+
+            result = client.collect(
+                replace(request, fields=("ann_date", "cash_div_tax")), sources=("tushare",)
+            )
+            self.assertEqual(result.status, "partial")
+            self.assertEqual(result.rows[0].missing, {"ann_date": "native_variants_disagree"})
+            self.assertEqual(result.rows[0].announced_on.isoformat(), "2025-06-20")
+            self.assertEqual(archive.reparse_product(result), result.rows)
+
+            rows[:] = [(proposal, payment, None, cash) for proposal, payment, _, cash in rows[:2]]
+            unknown_notice = client.collect(request, sources=("tushare",))
+            self.assertEqual((unknown_notice.status, len(unknown_notice.rows)), ("partial", 1))
+            self.assertIsNone(unknown_notice.rows[0].values["cash_div_tax"])
+            self.assertEqual(unknown_notice.rows[0].missing["cash_div_tax"], "incomplete_payment_identity")
+            self.assertEqual(archive.reparse_product(unknown_notice), unknown_notice.rows)
+
     def test_financial_revision_and_announcement_do_not_backdate_availability(self):
         observed = [["20250430", "0", "21.38"]]
 

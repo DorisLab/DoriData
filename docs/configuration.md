@@ -1,6 +1,6 @@
 # 配置、采集与回放
 
-本页适用于开发版 0.2.0a1。最短路径是加载示例里的 free 策略，给出证券、时间和字段。下例拿到沪深 300 ETF 的未复权收盘和成交份数，并说明每个字段来自哪里。
+本页适用于开发版 0.2.0a2。最短路径是加载示例里的 free 策略，给出证券、时间和字段。下例拿到沪深 300 ETF 的未复权收盘和成交份数，并说明每个字段来自哪里。
 
 ```python
 from doridata import Client, Configuration, DataQuery, Query
@@ -16,6 +16,8 @@ for row in result.rows:
 ```
 
 ### 安装与诊断
+
+AKShare 可选组件要求 Python 3.11.5 或更高版本。Python 3.11.0 至 3.11.4 可以使用基础包和兼容的其他来源。
 
 从源码安装使用 `python -m pip install .`。免费 HTTP 日线随基础包安装。按需选择 `".[baostock]"`、`".[akshare]"`、`".[tushare]"` 或 Windows x64 的 `".[qmt]"`。迅投行情由已连接的 MiniQMT 提供。终端磁盘没有某段历史时，默认读取会报告缺口。需要向终端请求下载时，可显式配置 `providers.qmt.download = true`。通达信读取已下载的 vipdoc 日线，ETF 文件的价格除数与量单位需要按文件版本声明。
 
@@ -74,6 +76,8 @@ fill = "missing_only"
 ```
 
 Tushare 的日线和基本面走带凭据的 HTTPS 原生查询。装有官方 SDK 时，`frame, receipts = client.pro_bar(stock, adjustment="qfq")` 使用供应商的前复权算法。底层日线和因子请求都按同一账号计量，原件可由 evidence 回调保存。OHLC 回测、除权现金和股数变化分别取所需字段。
+
+Tushare 已实施的分红按证券、登记日、除息日、支付日及实施公告区分，股票还核对报告期。同次支付的前期公告日期可以不同。原件保留各行，申请不同值的公告日期会收到 `native_variants_disagree`。同组出现多行且支付身份不完整时，现金及送股字段返回 `incomplete_payment_identity`。不同支付日或实施公告各自保留。股票和基金分红使用产品结构第 2 版。
 
 ### 宿主接入
 

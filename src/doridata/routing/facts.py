@@ -10,7 +10,7 @@ from ..source import Capture, EvidenceError
 from .collect import provenance
 
 
-def event_versions(native):
+def event_versions(native, product):
     """An implemented dividend can have several source rows with the same payment identity."""
     grouped = defaultdict(list)
     for fact in native:
@@ -22,6 +22,9 @@ def event_versions(native):
             for field in first.values
             if any(other.values[field] != first.values[field] for other in versions[1:])
         }
+        if product.endpoint in {"dividend", "fund_div"} and "" in first.key and len(versions) > 1:
+            for field in {"cash_div_tax", "stk_div", "div_cash"}.intersection(first.values):
+                missing[field] = "incomplete_payment_identity"
         yield replace(
             first, values={k: None if k in missing else v for k, v in first.values.items()}, missing=missing
         )
@@ -78,7 +81,7 @@ def collect_facts(client, request, plan, run_id):
             cap.finish()
             keys = set()
             if request.dataset.endswith(".dividends") and name in ("baostock", "tushare"):
-                native = event_versions(native)
+                native = event_versions(native, spec)
             for fact in sorted(native, key=lambda f: (f.session, f.key)):
                 if (
                     not fact.key
@@ -118,7 +121,7 @@ def collect_facts(client, request, plan, run_id):
                 ("ok", "") if rows else ("observed_empty", "No events returned for this scope")
             )
             if any(row.missing for row in rows):
-                status, message = "partial", "Native variants disagree on requested fields"
+                status, message = "partial", "Native event rows could not establish all requested fields"
         except EvidenceError:
             raise
         except SourceError as exc:

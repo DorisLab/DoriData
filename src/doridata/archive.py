@@ -145,12 +145,15 @@ class RunArchive:
         )
         if spec is None:
             raise EvidenceError("Recorded native product is unavailable")
+        recorded_schemas = {origin.schema_version for row in result.rows for origin in row.origins.values()}
+        if recorded_schemas and recorded_schemas != {spec.schema_version}:
+            raise EvidenceError(f"Raw replay needs the recorded {name}/{spec.endpoint} product schema")
         provider = self.registry.create(name)
         capture = Capture(name, result.query.instrument.symbol, inputs=self.inputs(attempt.artifacts))
         parsed = tuple(provider.read_facts(result.query, spec, capture))
         capture.finish()
         if spec.dataset.endswith(".dividends") and name in ("tushare", "baostock"):
-            parsed = tuple(event_versions(parsed))
+            parsed = tuple(event_versions(parsed, spec))
         fields = result.query.fields or tuple(f.name for f in spec.fields)
 
         def normalized(f):

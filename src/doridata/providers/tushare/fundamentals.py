@@ -87,11 +87,12 @@ PRODUCTS = (
             metric("cash_div_tax", "CNY/share", note="Pre-tax cash per share"),
             metric("stk_div", "shares/share"),
         ),
-        ("symbol", "end_date", "ex_date", "ann_date", "record_date", "pay_date"),
+        ("symbol", "end_date", "ex_date", "record_date", "pay_date", "imp_ann_date"),
         "event",
         ("stock",),
         "announcement_date_only",
         CHINA_STOCK,
+        schema_version="2",
     ),
     Product(
         "cn.etf.dividends",
@@ -108,10 +109,11 @@ PRODUCTS = (
             metric("base_unit", "10000 ETF units"),
             FieldSpec("div_proc", "div_proc", "supplier label", "supplier label", "string"),
         ),
-        ("symbol", "ex_date", "ann_date", "record_date", "pay_date"),
+        ("symbol", "ex_date", "record_date", "pay_date", "imp_anndate"),
         "event",
         ("etf",),
         "announcement_date_only",
+        schema_version="2",
     ),
 )
 
