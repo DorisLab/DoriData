@@ -1,4 +1,3 @@
-import io
 import json
 import struct
 import tempfile
@@ -7,7 +6,9 @@ from datetime import UTC, date, datetime
 from decimal import Decimal
 from pathlib import Path
 from unittest.mock import Mock, patch
-from urllib.error import HTTPError
+
+import httpx
+from http_fixture import mock_http_requests
 
 from doridata import (
     QMT,
@@ -31,11 +32,11 @@ STOCK = Query.daily("600519.SH", DAY, DAY, asset="stock", expected_sessions=(DAY
 
 
 class WebTests(unittest.TestCase):
-    @patch("doridata.web.fetch_json")
+    @mock_http_requests
     def test_tencent_uses_unadjusted_series_and_board_volume(self, fetch):
         for code, asset, units in (("510300.SH", "etf", 400), ("688001.SH", "stock", 4)):
             query = Query.daily(code, DAY, DAY, asset=asset)
-            fetch.return_value = {
+            fetch.return_value = httpx.Response(200, json={
                 "code": 0,
                 "data": {
                     query.prefixed: {
@@ -45,36 +46,37 @@ class WebTests(unittest.TestCase):
                         ]
                     }
                 },
-            }
+            })
             o = Client([Tencent()]).observe(query, "tencent")
             self.assertEqual(
                 (o.attempt.status, len(o.bars), o.bars[0].volume, o.bars[0].high),
                 ("ok", 1, units, Decimal("3.2")),
             )
-        fetch.return_value = {"code": 0, "data": {ETF.prefixed: {"qfqday": []}}}
+        fetch.return_value = httpx.Response(200, json={"code": 0, "data": {ETF.prefixed: {"qfqday": []}}})
         self.assertEqual(Client([Tencent()]).observe(ETF, "tencent").attempt.status, "invalid")
 
-    @patch("doridata.web.fetch_json")
+    @mock_http_requests
     def test_eastmoney_checks_code_market_and_amount(self, fetch):
         data = {"code": ETF.code, "market": 1, "klines": [f"{DAY},3,3.01,3.2,2.9,1.01,306.67"]}
-        fetch.return_value = {"rc": 0, "data": data}
+        fetch.return_value = httpx.Response(200, json={"rc": 0, "data": data})
         o = Client([Eastmoney()]).observe(ETF, "eastmoney")
         self.assertEqual((o.bars[0].volume, o.bars[0].amount), (101, Decimal("306.67")))
-        self.assertEqual(fetch.call_args.args[1]["fqt"], "0")
+        self.assertEqual(fetch.call_args.args[0].url.params["fqt"], "0")
         data["market"] = 0
+        fetch.return_value = httpx.Response(200, json={"rc": 0, "data": data})
         self.assertEqual(Client([Eastmoney()]).observe(ETF, "eastmoney").attempt.status, "invalid")
 
-    @patch("doridata.web.fetch_json")
+    @mock_http_requests
     def test_sina_trailing_bound_and_missing_amount(self, fetch):
         row = {"day": str(DAY), "open": "3", "low": "3", "high": "3.1", "close": "3.1", "volume": "111"}
-        fetch.return_value = [row]
+        fetch.return_value = httpx.Response(200, json=[row])
         o = Client([Sina()]).observe(ETF, "sina")
         self.assertEqual((o.bars[0].volume, o.bars[0].amount), (111, None))
-        fetch.return_value = [row] * 1023
+        fetch.return_value = httpx.Response(200, json=[row] * 1023)
         earlier = Query.daily(ETF.symbol, "2024-01-01", DAY, asset="etf")
         self.assertEqual(Client([Sina()]).observe(earlier, "sina").attempt.status, "incomplete")
 
-    @patch("doridata.web.fetch_json")
+    @mock_http_requests
     def test_yahoo_basis_local_session_and_native_quote(self, fetch):
         stamp = int(datetime(2025, 6, 17, 18, tzinfo=UTC).timestamp())
         series = {
@@ -85,7 +87,7 @@ class WebTests(unittest.TestCase):
                 "adjclose": [{"adjclose": [2]}],
             },
         }
-        fetch.return_value = {"chart": {"result": [series], "error": None}}
+        fetch.return_value = httpx.Response(200, json={"chart": {"result": [series], "error": None}})
         client = Client([Yahoo()])
         self.assertEqual(client.observe(ETF, "yahoo").attempt.status, "unsupported")
         fetch.assert_not_called()
@@ -93,6 +95,7 @@ class WebTests(unittest.TestCase):
         o = client.observe(native, "yahoo")
         self.assertEqual((o.bars[0].session, o.bars[0].close, o.bars[0].volume), (DAY, 4, 109))
         series["meta"]["currency"] = "USD"
+        fetch.return_value = httpx.Response(200, json={"chart": {"result": [series], "error": None}})
         self.assertEqual(client.observe(native, "yahoo").attempt.status, "invalid")
 
     def test_year_chunks_are_contiguous_across_leap_years(self):
@@ -104,7 +107,7 @@ class WebTests(unittest.TestCase):
 
 
 class SdkTests(unittest.TestCase):
-    @patch("doridata.sdk.module")
+    @patch("doridata.providers.baostock.daily.module")
     def test_baostock_identity_units_and_session_cleanup(self, module):
         bs = module.return_value
         bs.login.return_value.error_code = "0"
@@ -133,7 +136,7 @@ class SdkTests(unittest.TestCase):
         self.assertEqual(client.observe(ETF, "baostock").attempt.status, "unavailable")
         self.assertEqual(bs.logout.call_count, 2)
 
-    @patch("doridata.sdk.module")
+    @patch("doridata.providers.akshare.daily.module")
     def test_akshare_names_underlying_source_and_filters_etf_frame(self, module):
         ak = module.return_value
         frame = ak.fund_etf_hist_sina.return_value
@@ -200,21 +203,18 @@ class TongdaXinTests(unittest.TestCase):
 
 
 class HttpTests(unittest.TestCase):
-    @patch("doridata.source.urlopen")
+    @mock_http_requests
     def test_collects_response_body_and_redacts_token(self, opener):
         saved = []
         capture = Capture("sample", ETF.symbol, lambda receipt, body: saved.append(body))
-        opener.return_value.__enter__.return_value.read.return_value = b'{"echo":"example-secret","v":1.03}'
+        opener.return_value = httpx.Response(200, content=b'{"echo":"example-secret","v":1.03}')
         data = fetch_json("https://example.invalid", {}, capture, secret="example-secret")
         self.assertEqual(data["v"], Decimal("1.03"))
         self.assertEqual(json.loads(saved[0])["echo"], "[redacted]")
 
-    @patch("doridata.source.urlopen")
+    @mock_http_requests
     def test_rate_limited_evidence_and_retry_time(self, opener):
-        error = HTTPError(
-            "https://example.invalid", 429, "quota", {"Retry-After": "7"}, io.BytesIO(b"quota")
-        )
-        opener.side_effect = error
+        opener.return_value = httpx.Response(429, headers={"Retry-After": "7"}, content=b"quota")
         capture = Capture("sample", ETF.symbol)
         with self.assertRaises(SourceError) as ctx:
             fetch_json("https://example.invalid", {}, capture)
@@ -223,9 +223,9 @@ class HttpTests(unittest.TestCase):
             ("rate_limited", 7, 5),
         )
 
-    @patch("doridata.source.urlopen")
+    @mock_http_requests
     def test_non_json_still_has_a_receipt(self, opener):
-        opener.return_value.__enter__.return_value.read.return_value = b"<html>service unavailable</html>"
+        opener.return_value = httpx.Response(200, content=b"<html>service unavailable</html>")
         capture = Capture("sample", ETF.symbol)
         with self.assertRaises(SourceError) as ctx:
             fetch_json("https://example.invalid", {}, capture)

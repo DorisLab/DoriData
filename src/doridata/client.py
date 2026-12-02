@@ -2,19 +2,36 @@
 
 from __future__ import annotations
 
+import logging
 import time
-from collections.abc import Callable, Iterable, Mapping
+from collections.abc import Callable, Generator, Iterable, Mapping
+from contextlib import asynccontextmanager, contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
+from functools import partial
+from uuid import uuid4
+
+import anyio
 
 from .model import Bar, Query, SourceError, number
-from .sdk import QMT, AKShare, BaoStock
+from .providers.registry import ProviderRegistry
 from .selection import FallbackState
 from .source import Artifact, Capture, EvidenceError, Provider, Sink
-from .tdx import TongdaXin
-from .tushare import Tushare
-from .web import Eastmoney, Sina, Tencent, Yahoo
+from .transport.http import HttpTransport
+
+logger = logging.getLogger("doridata")
+_run_id = ContextVar("doridata_run_id", default="")
+
+
+@contextmanager
+def run_context(run_id: str = ""):
+    token = _run_id.set(run_id or _run_id.get() or uuid4().hex)
+    try:
+        yield _run_id.get()
+    finally:
+        _run_id.reset(token)
 
 
 @dataclass(frozen=True)
@@ -117,27 +134,54 @@ def _compare(candidate: tuple[Bar, ...], reference: Observation, policy: Policy)
 
 
 class Client:
-    """Host-configured adapters and optional evidence sink. The default policy uses free sources."""
+    """Source adapters, optional evidence sink and reusable sync/async HTTP sessions."""
 
-    def __init__(self, providers: Iterable[Provider] | None = None, *, evidence: Sink | None = None):
+    def __init__(
+        self,
+        providers: Iterable[Provider] | None = None,
+        *,
+        evidence: Sink | None = None,
+        registry: ProviderRegistry | None = None,
+        http: HttpTransport | None = None,
+    ):
+        self.registry = registry if registry is not None else ProviderRegistry.builtin()
         if providers is None:
-            providers = (
-                BaoStock(),
-                Sina(),
-                Tencent(),
-                Eastmoney(),
-                AKShare(),
-                Yahoo(),
-                TongdaXin(),
-                Tushare(),
-                QMT(),
-            )
+            providers = (self.registry.create(d.name) for d in self.registry.definitions)
         self.providers = {}
         for provider in providers:
             if provider.name in self.providers:
                 raise ValueError(f"Duplicate provider {provider.name}")
             self.providers[provider.name] = provider
         self.evidence = evidence
+        self.http = http if http is not None else HttpTransport()
+
+    @classmethod
+    def from_profile(cls, profile, **options):
+        """Build the configured multi-dataset client from a validated Profile."""
+        from .runtime import ConfiguredClient
+
+        return ConfiguredClient(profile, **options)
+
+    @contextmanager
+    def session(self):
+        """Reuse HTTP connections across several synchronous queries."""
+        with self.http.session():
+            yield self
+
+    @asynccontextmanager
+    async def asession(self):
+        async with self.http.asession():
+            yield self
+
+    def capabilities(self, query: Query | None = None):
+        return tuple(cap for cap in self.registry.capabilities(query) if cap.channel in self.providers)
+
+    def _capture(self, query: Query, source: str, capture: Capture | None) -> Capture:
+        if capture is None:
+            return Capture(source, query.symbol, self.evidence, http=self.http)
+        if (capture.provider, capture.symbol) != (source, query.symbol):
+            raise ValueError("Capture identity differs from the request")
+        return capture
 
     def observe(
         self,
@@ -150,17 +194,64 @@ class Client:
     ) -> Observation:
         provider = self.providers[source]
         started, clock = datetime.now(UTC), time.monotonic()
-        capture = Capture(source, query.symbol, self.evidence) if capture is None else capture
-        if (capture.provider, capture.symbol) != (source, query.symbol):
-            raise ValueError("Capture identity differs from the request")
+        capture = self._capture(query, source, capture)
+        rows, failure = (), None
+        try:
+            if query.basis != provider.basis:
+                raise SourceError("unsupported", f"Channel supplies {provider.basis} prices")
+            with capture.http.session():
+                rows = tuple(provider.read(query, capture))
+        except EvidenceError:
+            raise
+        except Exception as exc:  # noqa: BLE001 -- classified identically for sync and async adapters
+            failure = exc
+        return self._observed(
+            query, source, provider, role, require_volume, capture, started, clock, rows, failure
+        )
+
+    async def aobserve(
+        self,
+        query: Query,
+        source: str,
+        *,
+        role: str = "candidate",
+        require_volume: bool = True,
+        capture: Capture | None = None,
+    ) -> Observation:
+        provider = self.providers[source]
+        if not hasattr(provider, "aread"):
+            return await anyio.to_thread.run_sync(
+                partial(
+                    self.observe, query, source, role=role, require_volume=require_volume, capture=capture
+                ),
+                abandon_on_cancel=False,
+            )
+        started, clock = datetime.now(UTC), time.monotonic()
+        capture = self._capture(query, source, capture)
+        rows, failure = (), None
+        try:
+            if query.basis != provider.basis:
+                raise SourceError("unsupported", f"Channel supplies {provider.basis} prices")
+            async with capture.http.asession():
+                rows = await provider.aread(query, capture)
+        except EvidenceError:
+            raise
+        except Exception as exc:  # noqa: BLE001 -- errors do not carry SDK URLs or credentials into results
+            failure = exc
+        return self._observed(
+            query, source, provider, role, require_volume, capture, started, clock, rows, failure
+        )
+
+    @staticmethod
+    def _observed(query, source, provider, role, require_volume, capture, started, clock, rows, failure):
         bars: tuple[Bar, ...] = ()
         missing: tuple[date, ...] = ()
         extra: tuple[date, ...] = ()
         retry = None
         try:
-            if query.basis != provider.basis:
-                raise SourceError("unsupported", f"Channel supplies {provider.basis} prices")
-            bars = tuple(sorted(provider.read(query, capture), key=lambda b: b.session))
+            if failure is not None:
+                raise failure
+            bars = tuple(sorted(rows, key=lambda b: b.session))
             capture.finish()
             sessions = {b.session for b in bars}
             if len(sessions) != len(bars) or any(not query.start <= d <= query.end for d in sessions):
@@ -203,18 +294,103 @@ class Client:
             first_session=bars[0].session if bars else None,
             last_session=bars[-1].session if bars else None,
         )
+        logger.info(
+            "source result",
+            extra={
+                "run_id": _run_id.get(),
+                "source": source,
+                "dataset": f"cn.{query.asset}.daily",
+                "symbol": query.symbol,
+                "role": role,
+                "status": status,
+                "rows": len(bars),
+                "elapsed_ms": attempt.elapsed_ms,
+                "requests": len(capture.requests),
+                "retry_after": retry,
+            },
+        )
         return Observation(bars, attempt)
 
     def fetch(self, query: Query, policy: Policy | None = None) -> Result:
         origins = {name: p.origin for name, p in self.providers.items()}
-        return select(
-            query, policy or Policy(), origins, lambda name: self.observe(query, name, require_volume=False)
-        )
+        with run_context(), self.session():
+            return select(
+                query,
+                policy or Policy(),
+                origins,
+                lambda name: self.observe(query, name, require_volume=False),
+            )
+
+    async def afetch(self, query: Query, policy: Policy | None = None) -> Result:
+        origins = {name: p.origin for name, p in self.providers.items()}
+        with run_context():
+            async with self.asession():
+                run = _selection(query, policy or Policy(), origins)
+                try:
+                    source = next(run)
+                    while True:
+                        source = run.send(await self.aobserve(query, source, require_volume=False))
+                except StopIteration as done:
+                    return done.value
+                finally:
+                    run.close()
+
+    async def fetch_many(
+        self,
+        queries: Iterable[Query],
+        policy: Policy | None = None,
+        *,
+        concurrency: int = 4,
+        timeout: float | None = None,
+        progress=None,
+    ) -> tuple[Result, ...]:
+        """Bound work for independent instruments and return results in input order."""
+        if type(concurrency) is not int or concurrency < 1 or concurrency > 256:
+            raise ValueError("Expected concurrency between 1 and 256")
+        if timeout is not None and not 0 < timeout < float("inf"):
+            raise ValueError("Expected a positive finite batch timeout")
+        source = iter(queries)
+        results = []
+
+        async def worker():
+            for query in source:
+                index = len(results)
+                results.append(None)
+                value = await self.afetch(query, policy)
+                results[index] = value
+                if progress is not None:
+                    progress(index, value)
+
+        deadline = None if timeout is None else time.monotonic() + timeout
+        token = self.http.deadline.set(deadline)
+        try:
+            with run_context(), anyio.fail_after(timeout):
+                async with self.asession(), anyio.create_task_group() as group:
+                    for _ in range(concurrency):
+                        group.start_soon(worker)
+        finally:
+            self.http.deadline.reset(token)
+        return tuple(results)
 
 
 def select(
     query: Query, policy: Policy, origins: Mapping[str, str], observe: Callable[[str], Observation]
 ) -> Result:
+    """Drive exactly the same priority and conflict rules as asynchronous collection and replay."""
+    run = _selection(query, policy, origins)
+    try:
+        source = next(run)
+        while True:
+            source = run.send(observe(source))
+    except StopIteration as done:
+        return done.value
+    finally:
+        run.close()
+
+
+def _selection(
+    query: Query, policy: Policy, origins: Mapping[str, str]
+) -> Generator[str, Observation, Result]:
     """Run the same decision for live or archived, query-bound observations."""
     unknown = (set(policy.sources) | set(policy.references)) - origins.keys()
     if unknown:
@@ -225,10 +401,10 @@ def select(
     differences: list[Difference] = []
     observations: dict[str, Observation] = {}
 
-    def load(name: str, role: str, require_volume: bool) -> Observation:
+    def load(name: str, role: str, require_volume: bool) -> Generator[str, Observation, Observation]:
         reused = name in observations
         if not reused:
-            observations[name] = observe(name)
+            observations[name] = yield name
         original = observations[name]
         attempt = replace(original.attempt, role=role, reused=reused)
         if attempt.status == "ok" and require_volume and any(b.volume is None for b in original.bars):
@@ -253,7 +429,7 @@ def select(
                 )
             )
             continue
-        observation = load(name, "candidate", policy.require_volume)
+        observation = yield from load(name, "candidate", policy.require_volume)
         attempts.append(observation.attempt)
         gate.observe(observation.attempt.status, primary=name == policy.sources[0])
         if observation.attempt.status in ("invalid", "conflict"):
@@ -281,7 +457,7 @@ def select(
                     )
                 )
                 continue
-            reference = load(ref_name, "reference", policy.volume_tolerance is not None)
+            reference = yield from load(ref_name, "reference", policy.volume_tolerance is not None)
             attempts.append(reference.attempt)
             if reference.attempt.status in ("invalid", "conflict"):
                 return Result(

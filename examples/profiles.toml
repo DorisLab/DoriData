@@ -1,0 +1,36 @@
+# 无凭据的研究配置。成交量按股或份返回。
+[profiles.free.datasets."cn.stock.daily".groups.ohlc]
+primary = "baostock"
+fallback = ["sina", "tencent", "eastmoney"]
+
+[profiles.free.datasets."cn.etf.daily".groups.ohlc]
+primary = "baostock"
+fallback = ["sina", "tencent", "eastmoney"]
+
+# 填本账号已获准的接口、积分和本地预算。Token 由环境变量提供。
+[profiles.research.providers.tushare]
+enabled = true
+token_env = "TUSHARE_TOKEN"
+points = 2000
+endpoints = ["daily", "daily_basic", "adj_factor", "fina_indicator"]
+max_wait = 1
+
+[profiles.research.providers.tushare.account_budget]
+per_minute = 60
+
+[profiles.research.providers.tushare.budgets.daily]
+per_minute = 40
+
+[profiles.research.datasets."cn.stock.daily".groups.ohlc]
+primary = "qmt"
+fallback = ["tushare.daily"]
+compare = ["tencent"]
+selection = "whole_window"
+
+[profiles.research.datasets."cn.stock.valuation_daily".fields.pe_ttm]
+sources = ["tushare.daily_basic"]
+
+[profiles.research.runtime]
+concurrency = 3
+timeout = 12
+attempts = 2

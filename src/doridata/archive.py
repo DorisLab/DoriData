@@ -12,10 +12,10 @@ from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
 
-from .client import Attempt, Client, Observation, Policy, Result, select
+from .client import Attempt, Client, Observation, Policy, Result, run_context, select
 from .model import Bar, Query
+from .providers.registry import ProviderRegistry
 from .source import Artifact, Capture, EvidenceError
-from .tdx import TongdaXin
 from .version import __version__
 
 SCHEMA = "doridata.run.v1"
@@ -64,8 +64,9 @@ def _decision(result: Result) -> dict:
 class RunArchive:
     """A caller-owned directory. Keep the returned run ID in the host's job or experiment record."""
 
-    def __init__(self, root: str | Path):
+    def __init__(self, root: str | Path, *, registry: ProviderRegistry | None = None):
         self.root = Path(root)
+        self.registry = registry if registry is not None else ProviderRegistry.builtin()
 
     def _path(self, directory: str, digest: str) -> Path:
         if not re.fullmatch(r"[0-9a-f]{64}", digest):
@@ -99,6 +100,74 @@ class RunArchive:
             Path(temp.name).unlink(missing_ok=True)
         return digest
 
+    def keep(self, receipt: Artifact, body: bytes) -> None:
+        """Evidence sink for configured collection. Raw artifacts are content-addressed."""
+        if len(body) != receipt.size or hashlib.sha256(body).hexdigest() != receipt.sha256:
+            raise EvidenceError("Evidence receipt mismatch")
+        self._put("objects", body)
+
+    def inputs(self, receipts):
+        """Yield SHA-verified inputs for an offline parser."""
+        for artifact in receipts:
+            yield artifact, self._read("objects", artifact.sha256)
+
+    def reparse_product(self, result):
+        """Verify normalized selected facts against the original SDK or HTTP payload, offline."""
+        from .routing.facts import event_versions
+
+        if (
+            result.source is None
+            or result.query.dataset.endswith(".daily")
+            or result.query.as_of is not None
+        ):
+            raise EvidenceError("Expected a selected live minute, fundamental or event result")
+        name = result.source
+        attempt = next(
+            (
+                a
+                for a in result.attempts
+                if a.source == name and a.status in ("ok", "partial", "observed_empty")
+            ),
+            None,
+        )
+        if attempt is None or not attempt.artifacts:
+            raise EvidenceError("Missing product evidence")
+        definition = self.registry.get(name)
+        if definition.parser_version != attempt.parser_version or definition.origin != attempt.origin:
+            raise EvidenceError("Recorded product parser or upstream differs")
+        spec = next(
+            (
+                p
+                for p in definition.products
+                if p.dataset == result.query.dataset and p.endpoint == attempt.endpoint
+            ),
+            None,
+        )
+        if spec is None:
+            raise EvidenceError("Recorded native product is unavailable")
+        provider = self.registry.create(name)
+        capture = Capture(name, result.query.instrument.symbol, inputs=self.inputs(attempt.artifacts))
+        parsed = tuple(provider.read_facts(result.query, spec, capture))
+        capture.finish()
+        if spec.dataset.endswith(".dividends") and name in ("tushare", "baostock"):
+            parsed = tuple(event_versions(parsed))
+        fields = result.query.fields or tuple(f.name for f in spec.fields)
+
+        def normalized(f):
+            return (
+                f.session,
+                f.key,
+                f.announced_on,
+                {k: f.values[k] for k in fields},
+                {k: v for k, v in f.missing.items() if k in fields},
+            )
+
+        if [normalized(f) for f in sorted(parsed, key=lambda f: (f.session, f.key))] != [
+            normalized(f) for f in result.rows
+        ]:
+            raise EvidenceError("Reparsed product differs from the selected observation")
+        return result.rows
+
     def record(
         self, client: Client, query: Query, policy: Policy | None = None, *, policy_id: str = ""
     ) -> tuple[Result, str]:
@@ -111,6 +180,7 @@ class RunArchive:
         }
         observations = {}
         options = {}
+        requests = {}
 
         def keep(receipt: Artifact, data: bytes) -> None:
             if self._put("objects", data) != receipt.sha256:
@@ -119,28 +189,31 @@ class RunArchive:
                 client.evidence(receipt, data)
 
         def read(name: str) -> Observation:
-            result = client.observe(
-                query, name, require_volume=False, capture=Capture(name, query.symbol, keep)
-            )
+            capture = Capture(name, query.symbol, keep, http=client.http)
+            result = client.observe(query, name, require_volume=False, capture=capture)
+            requests[name] = capture.requests
             observations[name] = asdict(result)
             provider = client.providers[name]
-            if isinstance(provider, TongdaXin):
-                options[name] = {
-                    "etf_price_divisor": provider.etf_price_divisor,
-                    "etf_volume_unit": provider.etf_volume_unit,
-                }
+            if hasattr(provider, "replay_options"):
+                options[name] = provider.replay_options()
             return result
 
-        result = select(query, policy, origins, read)
+        with client.session(), run_context() as correlation_id:
+            result = select(query, policy, origins, read)
         run = {
             "schema": SCHEMA,
             "version": __version__,
             "policy_id": policy_id,
+            "run_id": correlation_id,
+            "requests": requests,
             "query": asdict(query),
             "policy": asdict(policy),
             "origins": origins,
             "observations": observations,
             "options": options,
+            "parsers": {
+                d.name: d.parser_version for d in client.registry.definitions if d.name in observations
+            },
             "decision": _decision(result),
         }
         return result, self._put("runs", _encode(run))
@@ -150,14 +223,12 @@ class RunArchive:
         run = json.loads(self._read("runs", run_id))
         if run.get("schema") != SCHEMA:
             raise EvidenceError("Unsupported recording schema")
-        if reparse and run["version"] != __version__:
+        if reparse and "parsers" not in run and run["version"] != "0.1.0":
             raise EvidenceError(f"Raw replay needs DoriData {run['version']}")
         query = Query.daily(**run["query"])
         policy = Policy(**run["policy"])
         observations = {name: _observation(value) for name, value in run["observations"].items()}
-        decoders = Client()
-        if "tdx" in run["options"]:
-            decoders.providers["tdx"] = TongdaXin(**run["options"]["tdx"])
+        decoders = Client([], registry=self.registry)
         for name, observed in observations.items():
             attempt = observed.attempt
             inputs = [(a, self._read("objects", a.sha256)) for a in attempt.artifacts]
@@ -167,8 +238,14 @@ class RunArchive:
                 raise EvidenceError("Source identity or size differs from the recording")
             # Transport, quota and permission failures are captured outcomes, not new network requests.
             if reparse and inputs and attempt.status in ("ok", "incomplete", "invalid"):
-                if name not in decoders.providers or decoders.providers[name].origin != attempt.origin:
-                    raise EvidenceError(f"No built-in offline parser for {name}")
+                try:
+                    definition = self.registry.get(name)
+                except KeyError:
+                    raise EvidenceError(f"No registered offline parser for {name}") from None
+                expected = run.get("parsers", {}).get(name, "1")
+                if definition.parser_version != expected or definition.origin != attempt.origin:
+                    raise EvidenceError(f"Raw replay needs the recorded {name} parser {expected}")
+                decoders.providers[name] = self.registry.create(name, **run["options"].get(name, {}))
                 capture = Capture(name, query.symbol, inputs=inputs)
                 parsed = decoders.observe(query, name, require_volume=False, capture=capture)
                 capture.finish()

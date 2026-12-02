@@ -3,18 +3,13 @@
 from __future__ import annotations
 
 import hashlib
-import json
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
-from decimal import Decimal
-from email.utils import parsedate_to_datetime
 from typing import Protocol
-from urllib.error import HTTPError, URLError
-from urllib.parse import urlencode
-from urllib.request import Request, urlopen
 
-from .model import Bar, Basis, Query, SourceError
+from .model import Bar, Basis, Query
+from .transport.http import HttpTransport, Request
 
 
 @dataclass(frozen=True)
@@ -42,9 +37,12 @@ class Capture:
         sink: Sink | None = None,
         *,
         inputs: Iterable[tuple[Artifact, bytes]] | None = None,
+        http: HttpTransport | None = None,
     ):
         self.provider, self.symbol, self.sink = provider, symbol, sink
         self.artifacts: list[Artifact] = []
+        self.http = http if http is not None else HttpTransport()
+        self.requests: list[dict] = []
         self._inputs = None if inputs is None else iter(inputs)
 
     @property
@@ -69,6 +67,22 @@ class Capture:
         data = read()
         self.keep(kind, data)
         return data
+
+    def http_body(self) -> bytes:
+        """Verify ancillary retry/encoded artifacts and return the original parser input."""
+        while True:
+            body = self.payload(
+                "http-response",
+                bytes,
+                alternatives=(
+                    "redacted-http-response",
+                    "http-error-prefix",
+                    "http-encoded-gzip",
+                    "http-encoded-deflate",
+                ),
+            )
+            if self.artifacts[-1].kind in ("http-response", "redacted-http-response"):
+                return body
 
     def finish(self) -> None:
         if self._inputs is not None and next(self._inputs, None) is not None:
@@ -101,57 +115,11 @@ def fetch_json(
     *,
     post: bytes | None = None,
     secret: str = "",
-    timeout: float = 12,
+    timeout: float | None = None,
 ):
-    if capture.replaying:
-        return json.loads(
-            capture.payload("http-response", bytes, alternatives=("redacted-http-response",)),
-            parse_float=Decimal,
-        )
-    if params:
-        url += "?" + urlencode(params)
-    req = Request(
-        url,
-        data=post,
-        headers={
-            "User-Agent": "DoriData/0.1",
-            "Accept": "application/json",
-            "Content-Type": "application/json",
-        },
-    )
-    try:
-        with urlopen(req, timeout=timeout) as response:
-            body = response.read(24 * 1024 * 1024 + 1)
-    except HTTPError as exc:
-        retry = exc.headers.get("Retry-After", "")
-        with exc:
-            error_body = exc.read(64 * 1024)
-        if error_body:
-            saved = error_body.replace(secret.encode(), b"[redacted]") if secret else error_body
-            capture.keep("http-error-prefix", saved)
-        if exc.code == 429:
-            try:
-                delay = (
-                    float(int(retry))
-                    if retry.isascii() and retry.isdigit()
-                    else (parsedate_to_datetime(retry) - datetime.now(UTC)).total_seconds()
-                )
-            except (ValueError, TypeError, OverflowError):
-                delay = None
-            raise SourceError(
-                "rate_limited", "HTTP 429", retry_after=None if delay is None else max(0.0, delay)
-            ) from None
-        raise SourceError("unavailable", f"HTTP {exc.code}") from None
-    except (URLError, OSError) as exc:
-        raise SourceError("unavailable", type(exc).__name__) from None
-    if len(body) > 24 * 1024 * 1024:
-        raise SourceError("unavailable", "Response exceeded the per-request size limit")
-    saved = body.replace(secret.encode(), b"[redacted]") if secret else body
-    capture.keep("http-response" if saved == body else "redacted-http-response", saved)
-    try:
-        return json.loads(body, parse_float=Decimal)
-    except (UnicodeError, ValueError):
-        raise SourceError("unavailable", "Source returned a non-JSON body") from None
+    """Compatibility entry point for adapters implemented against the original transport."""
+    http = capture.http if timeout is None else HttpTransport(timeout=timeout)
+    return http.fetch(Request(url, params, post, secret, idempotent=post is None), capture)
 
 
 def windows(query: Query, days: int = 366):

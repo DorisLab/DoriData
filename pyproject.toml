@@ -5,17 +5,33 @@ build-backend = "hatchling.build"
 [project]
 name = "doridata"
 dynamic = ["version"]
-description = "Source-aware daily market data for mainland Chinese stocks and ETFs"
+description = "Auditable multi-source market data for mainland Chinese stocks and ETFs"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 authors = [{name = "DorisLab"}]
-dependencies = []
+dependencies = [
+    "httpx>=0.28.1,<0.29",
+    "anyio>=4.14.1,<5",
+    "pydantic>=2.13.4,<3; python_version < '3.15'",
+    "pydantic>=2.14.4,<3; python_version >= '3.15'",
+    "tenacity>=9.2.1,<10",
+    "tomli-w>=1.2,<2",
+]
 
 [project.optional-dependencies]
 baostock = ["baostock>=0.9.4,<1"]
 akshare = ["akshare>=1.20.71,<2"]
+tushare = ["tushare>=1.4.29,<2", "six>=1.17,<2"]
+qmt = [
+    "xtquant>=250807.1.2; sys_platform == 'win32' and platform_machine == 'AMD64'",
+    "numpy>=1.26,<3; sys_platform == 'win32' and platform_machine == 'AMD64'",
+    "pandas>=2.2,<4; sys_platform == 'win32' and platform_machine == 'AMD64'",
+]
+
+[project.scripts]
+doridata = "doridata.cli:main"
 
 [project.urls]
 Repository = "https://github.com/DorisLab/DoriData"

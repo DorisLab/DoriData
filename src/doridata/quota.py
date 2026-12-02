@@ -8,24 +8,23 @@ from collections import deque
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
 from math import isfinite
+from typing import Annotated
+
+from pydantic import ConfigDict, Field
+from pydantic.dataclasses import dataclass as validated_dataclass
 
 from .model import SourceError
 
 CHINA = timezone(timedelta(hours=8))
 
 
-@dataclass(frozen=True)
-class Budget:
-    per_minute: int
-    per_day: int | None = None
+PositiveUnits = Annotated[int, Field(strict=True, gt=0)]
 
-    def __post_init__(self) -> None:
-        if (
-            type(self.per_minute) is not int
-            or self.per_minute <= 0
-            or (self.per_day is not None and (type(self.per_day) is not int or self.per_day <= 0))
-        ):
-            raise ValueError("Limits must be positive")
+
+@validated_dataclass(frozen=True, config=ConfigDict(extra="forbid", hide_input_in_errors=True))
+class Budget:
+    per_minute: PositiveUnits
+    per_day: PositiveUnits | None = None
 
 
 @dataclass

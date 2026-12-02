@@ -1,12 +1,12 @@
-import json
 import tempfile
 import unittest
 from datetime import date
 from decimal import Decimal
-from io import BytesIO
 from pathlib import Path
 from unittest.mock import patch
-from urllib.error import HTTPError
+
+import httpx
+from http_fixture import mock_http_requests
 
 from doridata import (
     Budget,
@@ -30,7 +30,7 @@ Q = Query.daily("510300.SH", DAY, DAY, asset="etf", expected_sessions=(DAY,))
 
 
 def reply(data):
-    return BytesIO(json.dumps(data).encode())
+    return httpx.Response(200, json=data)
 
 
 def sina(close="3.904"):
@@ -44,7 +44,7 @@ def tencent(close="3.904"):
 
 
 class ArchiveTests(unittest.TestCase):
-    @patch("doridata.source.urlopen")
+    @mock_http_requests
     def test_shared_upstream_decision_replays_with_original_timestamps(self, http):
         http.return_value = reply(sina())
         result, run = self.store.record(Client(), Q, Policy(("sina",), ("akshare",)))
@@ -59,13 +59,13 @@ class ArchiveTests(unittest.TestCase):
         self.root = Path(tmp.name)
         self.store = RunArchive(self.root)
 
-    @patch("doridata.source.urlopen")
+    @mock_http_requests
     def test_primary_gap_rate_limited_backup_next_selected_offline(self, http):
         body = {
             "fields": ["ts_code", "trade_date", "open", "high", "low", "close", "vol", "amount"],
             "items": [["510300.SH", "20250618", "3.903", "3.91", "3.882", "3.904", "1", "0.4"]],
         }
-        error = HTTPError("test", 429, "Quota", {"Retry-After": "90"}, BytesIO(b"slow down"))
+        error = httpx.Response(429, headers={"Retry-After": "90"}, content=b"slow down")
         http.side_effect = [reply([]), error, reply({"code": 0, "data": body})]
         client = Client()
         client.providers["tushare"] = Tushare(TushareAccount("private-secret", 5000), limiter=RateLimiter())
@@ -85,7 +85,7 @@ class ArchiveTests(unittest.TestCase):
             all(b"private-secret" not in f.read_bytes() for f in self.root.rglob("*") if f.is_file())
         )
 
-    @patch("doridata.source.urlopen")
+    @mock_http_requests
     def test_conflict_revision_and_corruption(self, http):
         policy = Policy(("sina",), ("tencent",))
         http.side_effect = [reply(sina("3.900")), reply(tencent()), reply(sina()), reply(tencent())]
@@ -105,7 +105,7 @@ class ArchiveTests(unittest.TestCase):
         with self.assertRaises(EvidenceError):
             self.store.replay(b)
 
-    @patch("doridata.source.urlopen")
+    @mock_http_requests
     def test_doribt_price_and_rule_boundaries(self, http):
         http.return_value = reply(sina())
         result, _ = self.store.record(Client(), Q, Policy(("sina",)))

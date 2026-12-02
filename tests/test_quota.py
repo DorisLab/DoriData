@@ -6,22 +6,25 @@ from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from unittest.mock import patch
 
+import httpx
+from http_fixture import mock_http_requests
+
 from doridata import Budget, Client, Query, RateLimiter, SourceError, Tushare, TushareAccount
 
 STOCK = Query.daily("600519.SH", "2025-06-18", "2025-06-18", asset="stock")
 ETF = Query.daily("510300.SH", "2025-06-18", "2025-06-18", asset="etf")
 
 
-def api_response(url, params, capture, *, post, secret):
-    request = json.loads(post)
+def api_response(http_request):
+    request = json.loads(http_request.content)
     fields = request["fields"].split(",")
-    return {
+    return httpx.Response(200, json={
         "code": 0,
         "data": {
             "fields": fields,
             "items": [[request["params"]["ts_code"], "20250618", 3, 4, 3, 4, "2.01", "0.81234"]],
         },
-    }
+    })
 
 
 class TushareTests(unittest.TestCase):
@@ -32,23 +35,24 @@ class TushareTests(unittest.TestCase):
         self.assertEqual(higher.budget("fund_daily"), Budget(650))
         self.assertNotIn("unit-test", repr(higher))
 
-    @patch("doridata.tushare.fetch_json", side_effect=api_response)
+    @mock_http_requests
     def test_routes_stock_and_etf_converts_units(self, fetch):
+        fetch.side_effect = api_response
         client = Client([Tushare(TushareAccount("unit-test", 5000), limiter=RateLimiter())])
         for q, endpoint in ((STOCK, "daily"), (ETF, "fund_daily")):
             obs = client.observe(q, "tushare")
             self.assertEqual(obs.attempt.status, "ok")
             self.assertEqual((obs.bars[0].volume, obs.bars[0].amount), (201, Decimal("812.34")))
-            self.assertEqual(json.loads(fetch.call_args.kwargs["post"])["api_name"], endpoint)
+            self.assertEqual(json.loads(fetch.call_args.args[0].content)["api_name"], endpoint)
 
-    @patch("doridata.tushare.fetch_json")
+    @mock_http_requests
     def test_insufficient_points_never_send_token(self, fetch):
         for account, q in ((TushareAccount("", 5000), STOCK), (TushareAccount("unit-test", 2000), ETF)):
             obs = Client([Tushare(account)]).observe(q, "tushare")
             self.assertEqual(obs.attempt.status, "not_entitled")
         fetch.assert_not_called()
 
-    @patch("doridata.tushare.fetch_json")
+    @mock_http_requests
     def test_server_declines_remain_visible(self, fetch):
         client = Client([Tushare(TushareAccount("sentinel", 5000), limiter=RateLimiter())])
         for message, status in (
@@ -56,13 +60,14 @@ class TushareTests(unittest.TestCase):
             ("token 没有权限 sentinel", "not_entitled"),
             ("系统维护", "unavailable"),
         ):
-            fetch.return_value = {"code": -1, "msg": message}
+            fetch.return_value = httpx.Response(200, json={"code": -1, "msg": message})
             attempt = client.observe(ETF, "tushare").attempt
             self.assertEqual(attempt.status, status)
             self.assertNotIn("sentinel", attempt.message)
 
-    @patch("doridata.tushare.fetch_json", side_effect=api_response)
+    @mock_http_requests
     def test_one_account_budget_is_shared_across_endpoints_and_clients(self, fetch):
+        fetch.side_effect = api_response
         limiter = RateLimiter()
         account = TushareAccount("unit-test", 5000, account_budget=Budget(1))
         a, b = (Client([Tushare(account, limiter=limiter)]) for _ in range(2))

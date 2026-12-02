@@ -4,10 +4,18 @@ from .archive import RunArchive
 from .backtest import SessionFacts, doribt_records
 from .catalog import Capability, capabilities
 from .client import Attempt, Client, Difference, Observation, Policy, Result
+from .config.control import ConfigStore, RevisionConflict
+from .config.profile import ConfigIssue, Configuration, ConfigurationError, Profile
+from .contracts.provider import FieldSpec, Product, ProviderDefinition
+from .contracts.records import DataQuery, DataResult, Fact, FieldOrigin
+from .journal import FactJournal
 from .model import Bar, Query, SourceError
+from .providers.registry import ProviderRegistry
 from .quota import Budget, RateLimiter
+from .runtime import ConfiguredClient
 from .sdk import QMT, AKShare, BaoStock
 from .selection import FallbackState
+from .shared_quota import SQLiteRateLimiter
 from .source import Artifact, Capture, EvidenceError, Provider
 from .tdx import TongdaXin
 from .tushare import Tushare, TushareAccount, parse_tushare_daily
@@ -25,17 +33,34 @@ __all__ = [
     "Capability",
     "Capture",
     "Client",
+    "ConfigIssue",
+    "ConfigStore",
+    "Configuration",
+    "ConfigurationError",
+    "ConfiguredClient",
+    "DataQuery",
+    "DataResult",
     "Difference",
     "Eastmoney",
     "EvidenceError",
+    "Fact",
+    "FactJournal",
     "FallbackState",
+    "FieldOrigin",
+    "FieldSpec",
     "Observation",
     "Policy",
+    "Product",
+    "Profile",
     "Provider",
+    "ProviderDefinition",
+    "ProviderRegistry",
     "Query",
     "RateLimiter",
     "Result",
+    "RevisionConflict",
     "RunArchive",
+    "SQLiteRateLimiter",
     "SessionFacts",
     "Sina",
     "SourceError",
