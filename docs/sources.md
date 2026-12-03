@@ -9,7 +9,9 @@
 
 ## 查询来源与月度变更
 
-`doridata catalog` 输出九个来源在本版登记的标准数据集。上游目录按接口标识独立列出，未适配的接口可用作开发候选。Tushare 提取官方目录、已登记重点接口的字段与权限、积分和独立权限表。AKShare 校验 PyPI 发行包摘要后读取公开导出。QMT 提取迅投文档中可识别的方法。其余来源展示安装包的登记范围。实测权益、历史起点和本地预算由账号或终端决定。[Tushare 数据目录](https://tushare.pro/document/2?doc_id=25) · [AKShare 发行包](https://pypi.org/project/akshare/) · [迅投数据接口](https://dict.thinktrader.net/nativeApi/xtdata.html)
+`doridata catalog` 的 `installed` 来自已安装版本的注册表。0.4.0 包含 10 个来源、16 个数据集、34 个来源与数据集组合。`upstream` 单独列出供应商公开能力。随包月度基线覆盖 Tushare 官方目录及权限表、AKShare 发行包的公开导出和 QMT 文档中的方法。BaoStock、新浪、腾讯、东方财富、Yahoo、通达信和 Nasdaq 的 `registered_only` 表示当前只登记了适配器覆盖的范围。[Tushare 数据目录](https://tushare.pro/document/2?doc_id=25) · [AKShare 发行包](https://pypi.org/project/akshare/) · [迅投行情文档](https://dict.thinktrader.net/nativeApi/xtdata.html)
+
+查询自己的账号或终端时，用 `doridata doctor` 指定来源、产品、证券和日期。预检检查本地配置，实际请求的回执记录该样本取到了什么。Tushare 将 A 股历史分钟列为单独授权。0.4.0 的 A 股一分钟适配器使用 QMT，终端能提供多早的数据，要按所需证券和区间实测。[Tushare 独立权限表](https://tushare.pro/document/1?doc_id=290)
 
 每月 GitHub Actions 对最近随包基线执行契约测试并生成两个审阅文件。也可运行 `python -m doridata.discovery --output upstream.json --diff changes.json`，用 `--previous` 指定最近已复核快照。差异列出来源、接口标识和前后值。抓取失败的来源保留最近成功记录并标为待核实。维护者审核报告、发布带修订时间的快照，再决定需要增补的适配器。账号实测和原始私有响应留在调用方。
 
