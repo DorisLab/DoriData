@@ -18,7 +18,7 @@ factors = read("cn.stock.adjustment", source="tushare", symbol="600519.SH",
                start="2025-06-17", end="2025-06-20", fields=["adj_factor"])
 ```
 
-`rows` 含标准字段和来源，`attempts` 说明空表、权限、限额或解析问题。默认交付实际返回的交易日，传入 `expected_sessions` 可检查完整窗口。`include_raw=True` 保留同次响应的原始记录和分页正文。分钟例子按上海时间筛选标准行，原始页保留终端返回的整页。用 `doridata describe --source tushare` 查本版实现的字段和单位，用 `doridata catalog --source tushare` 查随包发布的上游目录、权限依据和核对日期。[来源与目录更新](docs/sources.md)
+`rows` 含标准字段和来源，`attempts` 说明空表、权限、限额或解析问题。默认交付实际返回的交易日，传入 `expected_sessions` 可检查完整窗口。`include_raw=True` 保留同次响应的原始记录和分页正文。分钟例子按上海时间筛选标准行，原始页保留终端返回的整页。用 `doridata describe --source tushare` 查本版实现的字段和单位，用 `doridata catalog --source tushare` 查随包发布的上游目录、权限依据和核对日期。[上游清单](src/doridata/data/upstream.json) · [分来源入口与月度记录](docs/sources.md#查询来源与月度变更)
 
 ## 美国指数与 ETF 历史
 

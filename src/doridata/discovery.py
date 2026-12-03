@@ -12,54 +12,51 @@ from datetime import UTC, datetime
 from html.parser import HTMLParser
 from importlib.resources import files
 from pathlib import Path
-from urllib.parse import parse_qs, urlsplit
 from zipfile import BadZipFile, ZipFile
 
 import httpx
 
 from .providers.registry import ProviderRegistry
+from .providers.tushare.directory import DIRECTORY_URL, Directory
 
-TS_DOC = "https://tushare.pro/document/2?doc_id="
 TS_ACCESS = "https://tushare.pro/document/1?doc_id=290"
 QMT_DOC = "https://dict.thinktrader.net/nativeApi/xtdata.html"
 AK_RELEASE = "https://pypi.org/pypi/akshare/json"
-# Official pages for the products used by the installed Tushare adapter.
-TS_PRODUCTS = (25, 27, 32, 33, 79, 103, 119, 127, 129, 142, 199)
+# Fetch field definitions for installed products and previously tracked reference products.
+TS_PRODUCTS = (25, 27, 28, 32, 33, 79, 103, 119, 120, 127, 183, 199)
 SCHEMA = "doridata.upstream-catalog.v1"
 
 
 class Document(HTMLParser):
     def __init__(self, body):
         super().__init__()
-        self.links, self.rows, self.codes, self.texts = {}, [], [], []
-        self._href = self._link = self._cell = self._row = self._code = None
+        self.headers, self.rows, self.codes, self.texts = [], [], [], []
+        self._cell = self._row = self._code = None
+        self._header = False
         self.feed(body)
 
     def handle_starttag(self, tag, attrs):
-        if tag == "a":
-            self._href, self._link = dict(attrs).get("href", ""), []
-        elif tag == "tr":
+        if tag == "tr":
             self._row = []
+            self._header = False
         elif tag in ("td", "th"):
             self._cell = []
+            self._header = self._header or tag == "th"
         elif tag == "code":
             self._code = []
 
     def handle_data(self, data):
         self.texts.append(data)
-        for buf in (self._link, self._cell, self._code):
+        for buf in (self._cell, self._code):
             if buf is not None:
                 buf.append(data)
 
     def handle_endtag(self, tag):
-        if tag == "a" and self._link is not None:
-            self.links[self._href] = " ".join("".join(self._link).split())
-            self._link = None
-        elif tag in ("td", "th") and self._cell is not None and self._row is not None:
+        if tag in ("td", "th") and self._cell is not None and self._row is not None:
             self._row.append(" ".join("".join(self._cell).split()))
             self._cell = None
         elif tag == "tr" and self._row is not None:
-            self.rows.append(self._row)
+            (self.headers if self._header else self.rows).append(self._row)
             self._row = None
         elif tag == "code" and self._code is not None:
             self.codes.append("".join(self._code))
@@ -73,20 +70,12 @@ def _text(client, url):
 
 
 def _tushare(client):
-    home = Document(_text(client, TS_DOC + "25"))
-    entries = {}
-    for link, title in home.links.items():
-        parsed = urlsplit(link)
-        ids = parse_qs(parsed.query).get("doc_id", [])
-        if parsed.path.rstrip("/") == "/document/2" and ids and ids[0].isdigit() and title:
-            entries["doc:" + ids[0]] = {"name": title, "url": TS_DOC + ids[0]}
-    if "doc:27" not in entries:
-        raise ValueError("Tushare interface index not recognized")
+    entries = Directory(_text(client, DIRECTORY_URL)).entries
     for doc_id in TS_PRODUCTS:
         entry = entries.get("doc:" + str(doc_id))
         if not entry:
             continue
-        doc = home if doc_id == 25 else Document(_text(client, entry["url"]))
+        doc = Document(_text(client, entry["url"]))
         body = "\n".join(doc.texts)
         endpoint = re.search(r"接口\s*[：:]\s*(\w+)", body, re.ASCII)
         if endpoint:
@@ -101,16 +90,13 @@ def _tushare(client):
             if re.match(r"^(权限|积分|限量|数据范围|数据起始|更新频率)[：:]", s)
         ]
     access = Document(_text(client, TS_ACCESS))
-    if not any("每分钟频次" in cell for row in access.rows for cell in row):
+    headers = {cell for row in access.headers for cell in row}
+    if not {"每分钟频次", "包含数据"}.issubset(headers):
         raise ValueError("Tushare entitlement table not recognized")
     for row in access.rows:
-        if (
-            len(row) >= 3
-            and row[0]
-            and row[0] not in ("积分数", "接口名称", "接口", "数据名称", "数据分类")
-        ):
+        if len(row) >= 3 and row[0]:
             entries["access:" + row[0]] = {"conditions": row[1:], "url": TS_ACCESS}
-    return entries, TS_ACCESS
+    return entries, DIRECTORY_URL
 
 
 def _akshare(client):

@@ -9,7 +9,17 @@
 
 ## 查询来源与月度变更
 
-`doridata catalog` 的 `installed` 来自已安装版本的注册表。0.4.0 包含 10 个来源、16 个数据集、34 个来源与数据集组合。`upstream` 单独列出供应商公开能力。随包月度基线覆盖 Tushare 官方目录及权限表、AKShare 发行包的公开导出和 QMT 文档中的方法。BaoStock、新浪、腾讯、东方财富、Yahoo、通达信和 Nasdaq 的 `registered_only` 表示当前只登记了适配器覆盖的范围。[Tushare 数据目录](https://tushare.pro/document/2?doc_id=25) · [AKShare 发行包](https://pypi.org/project/akshare/) · [迅投行情文档](https://dict.thinktrader.net/nativeApi/xtdata.html)
+三个来源共用一份 [DoriData 上游清单](../src/doridata/data/upstream.json)。按下面的命令可单独查看一个来源，`upstream.entries` 列出该来源的条目，`installed` 列出当前版本提供的适配器。每次月度核对的原始清单和差异在运行页的 **Artifacts → provider-catalog-review** 中。[月度核对记录](https://github.com/DorisLab/DoriData/actions/workflows/catalog.yml)
+
+| 来源 | 核对范围和官方入口 | 查看已安装版本的清单 |
+| --- | --- | --- |
+| Tushare | 按数据接口总目录左侧树采集各级分类和文档页。查看积分、频次和单独授权时再查权限表。[官方品类目录](https://tushare.pro/document/2) · [权限表](https://tushare.pro/document/1?doc_id=290) | `doridata catalog --source tushare` |
+| AKShare | 随包快照记录 1.20.73 发行包的 967 个公开导出名。按业务品类浏览可看官方数据字典。[数据字典](https://akshare.akfamily.xyz/data/index.html) · [对应发行包](https://pypi.org/project/akshare/1.20.73/) | `doridata catalog --source akshare` |
+| QMT | 随包快照记录迅投 XtData 行情文档中识别出的 50 个方法。可读取的证券、频率和历史区间取决于终端。[XtData 行情文档](https://dict.thinktrader.net/nativeApi/xtdata.html) | `doridata catalog --source qmt` |
+
+2026-12-04 核对的 Tushare 总目录有 15 个一级分类，共 316 个导航节点，其中 38 个带子项，278 个为末级文档。记录按 `doc:` 编号，用 `parents` 保留所属分类。12 个重点文档另有字段明细，覆盖现有适配器使用的 9 个接口。权限表的 28 条记录以 `access:` 开头。已发布的 0.4.0 保存的是上一份快照，其中 313 条为文档链接，29 条来自权限表，含一行误收的表头。[0.4.0 随包清单](https://github.com/DorisLab/DoriData/blob/v0.4.0/src/doridata/data/upstream.json)
+
+0.4.0 的适配器注册表包含 10 个来源、16 个数据集、34 个来源与数据集组合。BaoStock、新浪、腾讯、东方财富、Yahoo、通达信和 Nasdaq 的 `registered_only` 表示目前只登记了适配器覆盖的范围。
 
 查询自己的账号或终端时，用 `doridata doctor` 指定来源、产品、证券和日期。预检检查本地配置，实际请求的回执记录该样本取到了什么。Tushare 将 A 股历史分钟列为单独授权。0.4.0 的 A 股一分钟适配器使用 QMT，终端能提供多早的数据，要按所需证券和区间实测。[Tushare 独立权限表](https://tushare.pro/document/1?doc_id=290)
 
