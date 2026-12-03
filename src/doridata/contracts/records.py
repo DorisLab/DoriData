@@ -21,7 +21,8 @@ class DataQuery:
     as_of: datetime | None = None
 
     def __post_init__(self):
-        if not self.dataset.startswith(f"cn.{self.instrument.asset}."):
+        region = "us" if self.instrument.market == "US" else "cn"
+        if not self.dataset.startswith(f"{region}.{self.instrument.asset}."):
             raise ValueError("Dataset does not apply to this asset")
         if self.as_of is not None and self.as_of.utcoffset() is None:
             raise ValueError("as_of must include a UTC offset")

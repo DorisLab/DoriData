@@ -123,7 +123,10 @@ class ArchiveTests(unittest.TestCase):
                 doribt_records(result, invalid)
 
     def test_capabilities_entitlements_and_cooldown(self):
-        self.assertEqual(len(capabilities()), 18)
+        self.assertEqual(len([c for c in capabilities() if "US" not in c.markets]), 18)
+        self.assertEqual(
+            [(c.channel, c.asset) for c in capabilities() if "US" in c.markets], [("nasdaq", "etf")]
+        )
         channels = {c.channel: c for c in capabilities(Q)}
         self.assertEqual(channels["sina"].upstream, channels["akshare"].upstream)
         self.assertNotIn("yahoo", channels)

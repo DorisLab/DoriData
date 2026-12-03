@@ -1,8 +1,15 @@
 # 来源、额度与实采结果
 
+## Nasdaq 指数与 ETF
+
+用 `doridata describe --source nasdaq` 查看字段和单位。`us.etf.quote_history` 的四价单位为美元，成交量单位为 ETF 份。`us.index.quote_history` 的四价单位为指数点，成交量保留上游口径。`us.index.giw_history` 提供纽约交易日的最高、最低和收盘点位。两个指数产品具有各自的字段清单。服务端拒绝访问时，调用方可从 `attempts` 查看 HTTP 状态。
+
+同一境外标的使用带 `.US` 的代码，例如 `NDX.US`。报价接口核验返回代码与分页计数，GIW 接口通过请求参数指定指数，响应通过记录数和日期标签核查范围。端点的自选区间统一含首尾。原件重放调用 `HistoryQuery(product, symbol, start, end).parse(body)`，这里的 `symbol` 是供应商原代码，例如 `NDX`。
+
+
 ## 查询来源与月度变更
 
-`doridata catalog` 输出九个来源在本版登记的标准数据集。上游目录按接口标识独立列出，未适配的接口可用作开发候选。Tushare 提取官方目录、已登记重点接口的字段与权限、积分和独立权限表。AKShare 校验 PyPI 发行包摘要后读取公开导出。QMT 提取迅投文档中可识别的方法。其余六源展示安装包的登记范围。实测权益、历史起点和本地预算由账号或终端决定。[Tushare 数据目录](https://tushare.pro/document/2?doc_id=25) · [AKShare 发行包](https://pypi.org/project/akshare/) · [迅投数据接口](https://dict.thinktrader.net/nativeApi/xtdata.html)
+`doridata catalog` 输出九个来源在本版登记的标准数据集。上游目录按接口标识独立列出，未适配的接口可用作开发候选。Tushare 提取官方目录、已登记重点接口的字段与权限、积分和独立权限表。AKShare 校验 PyPI 发行包摘要后读取公开导出。QMT 提取迅投文档中可识别的方法。其余来源展示安装包的登记范围。实测权益、历史起点和本地预算由账号或终端决定。[Tushare 数据目录](https://tushare.pro/document/2?doc_id=25) · [AKShare 发行包](https://pypi.org/project/akshare/) · [迅投数据接口](https://dict.thinktrader.net/nativeApi/xtdata.html)
 
 每月 GitHub Actions 对最近随包基线执行契约测试并生成两个审阅文件。也可运行 `python -m doridata.discovery --output upstream.json --diff changes.json`，用 `--previous` 指定最近已复核快照。差异列出来源、接口标识和前后值。抓取失败的来源保留最近成功记录并标为待核实。维护者审核报告、发布带修订时间的快照，再决定需要增补的适配器。账号实测和原始私有响应留在调用方。
 

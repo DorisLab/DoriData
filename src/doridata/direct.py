@@ -45,6 +45,10 @@ class NativePage:
             return tuple(dict(zip(table["fields"], row, strict=True)) for row in table.get("items", ()))
         if source == "sina":
             return tuple(data or ())
+        if source == "nasdaq":
+            if "aaData" in data:
+                return tuple(data["aaData"])
+            return tuple(data["data"]["tradesTable"]["rows"])
         if source == "tencent":
             code, market = self.artifact.symbol.lower().split(".")
             series = (data.get("data") or {}).get(market + code) or {}
@@ -126,8 +130,10 @@ def _read(
     **client_options,
 ):
     parts = dataset.split(".")
-    if len(parts) != 3 or parts[0] != "cn" or parts[1] not in ("stock", "etf"):
-        raise ValueError("Expected a registered stock or ETF dataset")
+    if len(parts) != 3 or parts[1] not in {"cn": ("stock", "etf"), "us": ("etf", "index")}.get(
+        parts[0], ()
+    ):
+        raise ValueError("Expected a registered stock, ETF or index dataset")
     if isinstance(fields, str) or isinstance(expected_sessions, str):
         raise ValueError("Fields and expected sessions must be sequences")
     if report_period is not None:

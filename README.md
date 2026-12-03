@@ -20,12 +20,25 @@ factors = read("cn.stock.adjustment", source="tushare", symbol="600519.SH",
 
 `rows` 含标准字段和来源，`attempts` 说明空表、权限、限额或解析问题。默认交付实际返回的交易日，传入 `expected_sessions` 可检查完整窗口。`include_raw=True` 保留同次响应的原始记录和分页正文。分钟例子按上海时间筛选标准行，原始页保留终端返回的整页。用 `doridata describe --source tushare` 查本版实现的字段和单位，用 `doridata catalog --source tushare` 查随包发布的上游目录、权限依据和核对日期。[来源与目录更新](docs/sources.md)
 
+## 美国指数与 ETF 历史
+
+同一入口可直接选择 Nasdaq 报价历史或 Global Index Watch。查询首尾均为市场日期。报价历史返回供应商四价和可用成交量。GIW 指数历史返回最高、最低、收盘，原件没有开盘和成交量。查阅供应商能力可运行 `doridata describe --source nasdaq`。
+
+```python
+from doridata import read
+
+ndx = read("us.index.giw_history", source="nasdaq", symbol="NDX.US",
+           start="2025-06-17", end="2025-06-20", include_raw=True)
+etf = read("us.etf.quote_history", source="nasdaq", symbol="KWEB.US",
+           start="2025-06-17", end="2025-06-20")
+```
+
 ## 从免费日线开始
 
 需要 Python 3.11 或以上版本。基础包包括 HTTPX、AnyIO、Pydantic、Tenacity 与 Tomli-W。以下安装方式额外启用 BaoStock。
 
 ```bash
-python -m pip install "doridata[baostock]==0.3.0"
+python -m pip install "doridata[baostock]==0.4.0"
 ```
 
 ```python

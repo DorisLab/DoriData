@@ -197,6 +197,8 @@ class Client:
         capture = self._capture(query, source, capture)
         rows, failure = (), None
         try:
+            if query.market == "US" and not any(c.channel == source for c in self.capabilities(query)):
+                raise SourceError("unsupported", "No US daily-bar product for this source and asset")
             if query.basis != provider.basis:
                 raise SourceError("unsupported", f"Channel supplies {provider.basis} prices")
             with capture.http.session():
@@ -230,6 +232,8 @@ class Client:
         capture = self._capture(query, source, capture)
         rows, failure = (), None
         try:
+            if query.market == "US" and not any(c.channel == source for c in self.capabilities(query)):
+                raise SourceError("unsupported", "No US daily-bar product for this source and asset")
             if query.basis != provider.basis:
                 raise SourceError("unsupported", f"Channel supplies {provider.basis} prices")
             async with capture.http.asession():

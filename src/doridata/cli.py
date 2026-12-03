@@ -30,7 +30,7 @@ def main(argv=None):
         if command != "validate":
             p.add_argument("--source", required=command == "doctor")
             p.add_argument("--symbol", required=True)
-            p.add_argument("--asset", choices=("stock", "etf"), required=True)
+            p.add_argument("--asset", choices=("stock", "etf", "index"), required=True)
             p.add_argument("--start", required=True)
             p.add_argument("--end", required=True)
             p.add_argument("--dataset")
@@ -61,9 +61,10 @@ def main(argv=None):
                 out = {"status": "ok", "revision": profile.revision}
             else:
                 q = Query.daily(args.symbol, args.start, args.end, asset=args.asset)
-                request = DataQuery(
-                    q, args.dataset or "cn." + args.asset + ".daily", tuple(args.fields or ())
+                default_dataset = (
+                    f"us.{q.asset}.quote_history" if q.market == "US" else f"cn.{q.asset}.daily"
                 )
+                request = DataQuery(q, args.dataset or default_dataset, tuple(args.fields or ()))
                 if args.command == "doctor":
                     # Vendor SDKs may print session banners. Preserve JSON-only stdout for CLI consumers.
                     with redirect_stdout(sys.stderr):

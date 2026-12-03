@@ -8,7 +8,7 @@ from datetime import date
 from decimal import Decimal, InvalidOperation
 from typing import Literal
 
-Asset = Literal["stock", "etf"]
+Asset = Literal["stock", "etf", "index"]
 Basis = Literal["unadjusted", "yahoo_native"]
 State = Literal["trading", "suspended", "unknown"]
 
@@ -38,9 +38,14 @@ class Query:
     expected_sessions: tuple[date, ...] | None = None
 
     def __post_init__(self) -> None:
-        if not re.fullmatch(r"[0-9]{6}\.(SH|SZ|BJ)", self.symbol):
+        if self.market == "US":
+            if self.asset not in ("etf", "index") or not re.fullmatch(
+                r"[A-Z][A-Z0-9.-]{0,14}\.US", self.symbol
+            ):
+                raise ValueError("Use a US ETF or index symbol such as KWEB.US or NDX.US")
+        elif not re.fullmatch(r"[0-9]{6}\.(SH|SZ|BJ)", self.symbol):
             raise ValueError("Use an explicit symbol such as 600519.SH or 510300.SH")
-        if self.asset not in ("stock", "etf") or self.basis not in ("unadjusted", "yahoo_native"):
+        if self.basis not in ("unadjusted", "yahoo_native"):
             raise ValueError("Unknown asset or price basis")
         prefixes = {
             ("SH", "stock"): ("60", "68"),
@@ -49,7 +54,7 @@ class Query:
             ("SH", "etf"): ("5",),
             ("SZ", "etf"): ("15",),
         }
-        if not self.code.startswith(prefixes.get((self.market, self.asset), ())):
+        if self.market != "US" and not self.code.startswith(prefixes.get((self.market, self.asset), ())):
             raise ValueError("Symbol is outside the supported stock/ETF code families for this market")
         if type(self.start) is not date or type(self.end) is not date or self.end < self.start:
             raise ValueError("Expected an inclusive, ordered date range")
@@ -77,7 +82,7 @@ class Query:
 
     @property
     def code(self) -> str:
-        return self.symbol[:6]
+        return self.symbol.rsplit(".", 1)[0]
 
     @property
     def market(self) -> str:

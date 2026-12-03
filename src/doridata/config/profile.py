@@ -85,6 +85,7 @@ class Providers(Settings):
     eastmoney: ProviderSettings = Field(default_factory=ProviderSettings)
     akshare: ProviderSettings = Field(default_factory=ProviderSettings)
     yahoo: ProviderSettings = Field(default_factory=ProviderSettings)
+    nasdaq: ProviderSettings = Field(default_factory=ProviderSettings)
 
 
 class WindowRule(Settings):
@@ -132,7 +133,7 @@ class DatasetRules(Settings):
 
 class Scope(Settings):
     dataset: str
-    market: Literal["SH", "SZ", "BJ"] | None = None
+    market: Literal["SH", "SZ", "BJ", "US"] | None = None
     start: date | None = None
     end: date | None = None
     rule: WindowRule
@@ -184,7 +185,11 @@ class Profile(Settings):
 
     @property
     def revision(self) -> str:
-        raw = json.dumps(self.model_dump(mode="json"), sort_keys=True, separators=(",", ":")).encode()
+        values = self.model_dump(mode="json")
+        # Preserve persisted 0.3 configuration IDs when the new provider has no override.
+        if self.providers.nasdaq.enabled is None:
+            del values["providers"]["nasdaq"]
+        raw = json.dumps(values, sort_keys=True, separators=(",", ":")).encode()
         return hashlib.sha256(raw).hexdigest()
 
     def window_rule(self, dataset: str, query: Query) -> WindowRule | None:

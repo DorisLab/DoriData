@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from decimal import Decimal
 from email.utils import parsedate_to_datetime
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Literal
 
 import httpx
 from tenacity import AsyncRetrying, Retrying, retry_if_exception_type, stop_after_attempt, wait_fixed
@@ -36,15 +36,23 @@ class TemporaryFailure(SourceError):
 @dataclass(frozen=True)
 class Request:
     url: str
-    params: dict[str, str] = field(default_factory=dict)
+    params: dict[str, str | int] = field(default_factory=dict)
     post: bytes | None = field(default=None, repr=False)
     secret: str = field(default="", repr=False)
     before_send: Callable[[], None] | None = field(default=None, repr=False)
     idempotent: bool | None = None
+    form: dict[str, str] | None = None
+    headers: dict[str, str] = field(default_factory=dict)
+
+    @property
+    def method(self) -> Literal["GET", "POST"]:
+        return "POST" if self.post is not None or self.form is not None else "GET"
 
     def __post_init__(self):
+        if self.post is not None and self.form is not None:
+            raise ValueError("Specify either a JSON body or form fields")
         if self.idempotent is None:
-            object.__setattr__(self, "idempotent", self.post is None)
+            object.__setattr__(self, "idempotent", self.method == "GET")
 
 
 def retry_after(value: str) -> float | None:
@@ -192,11 +200,13 @@ class HttpTransport:
         if request.before_send is not None:
             request.before_send()
         return dict(
-            method="GET" if request.post is None else "POST",
+            method=request.method,
             url=request.url,
             params=request.params,
-            headers={"Content-Type": "application/json"} if request.post is not None else {},
+            headers=({"Content-Type": "application/json"} if request.post is not None else {})
+            | request.headers,
             content=request.post,
+            data=request.form,
             timeout=self.remaining(),
         )
 
