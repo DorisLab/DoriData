@@ -14,6 +14,7 @@ from .access_observations import observed_bounds
 from .client import Client, run_context
 from .config.profile import ConfigurationError, Profile
 from .contracts.records import DataResult
+from .provider_catalog import provider_catalog
 from .providers.registry import ProviderRegistry
 from .providers.tushare.account import TushareAccount
 from .quota import PROCESS_LIMITER
@@ -96,6 +97,12 @@ class ConfiguredClient:
         if _async_worker.get() and hasattr(self.providers[source], "aread"):
             return anyio.from_thread.run(partial(self._client.aobserve, query, source, **kwargs))
         return self._client.observe(query, source, **kwargs)
+
+    def catalog(self, source=None, *, dataset=None, search=None):
+        """Describe the exact registry used by this client, including its optional local observations."""
+        return provider_catalog(
+            source, dataset=dataset, search=search, registry=self.registry, observations=self.observations
+        )
 
     def describe(self, source=None):
         return describe(self.registry, source)

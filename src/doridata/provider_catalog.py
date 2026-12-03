@@ -6,7 +6,8 @@ import json
 from collections import defaultdict
 
 from .access_observations import ObservationStore
-from .discovery import baseline, implemented, public_scope, source_declarations
+from .discovery import baseline, implemented, public_scope, reviewed_entries, source_declarations
+from .providers.registry import ProviderRegistry
 from .version import __version__
 
 
@@ -16,16 +17,30 @@ def provider_catalog(
     dataset: str | None = None,
     search: str | None = None,
     observations: ObservationStore | None = None,
+    registry: ProviderRegistry | None = None,
 ) -> dict:
     """Query bundled public metadata and, optionally, private samples from one named environment."""
-    snapshot, installed, scopes = baseline(), implemented(), source_declarations()
+    registry = registry if registry is not None else ProviderRegistry.builtin()
+    snapshot, installed, scopes = baseline(), implemented(registry), source_declarations(registry)
     samples = observations.latest() if observations else {}
     needle = (search or "").strip().casefold()
     providers = {}
     for name in [source] if source else sorted(installed):
         products = installed[name]
         spec = scopes[name]
-        upstream = snapshot["sources"].get(name, {"state": "registered_only", "entries": {}})
+        definition = registry.get(name)
+        if definition.catalog_package:
+            entries = reviewed_entries(spec)
+            upstream = {
+                "state": "reviewed" if entries else "registered_only",
+                "origin": spec.get("origin"),
+                "last_success": spec.get("reviewed_on"),
+                "entries": entries,
+            }
+        elif spec.get("maintenance") == "not_declared":
+            upstream = {"state": "registered_only", "entries": {}}
+        else:
+            upstream = snapshot["sources"].get(name, {"state": "registered_only", "entries": {}})
         matches = defaultdict(list)
         entries = {}
         endpoints = {v.get("endpoint", key): key for key, v in upstream["entries"].items()}

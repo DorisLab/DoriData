@@ -56,13 +56,28 @@ def main(argv=None):
             p.add_argument("--dataset")
             p.add_argument("--basis", choices=("unadjusted", "yahoo_native"))
             p.add_argument("--fields", nargs="+")
+    for subcommand in commands.choices.values():
+        subcommand.add_argument(
+            "--plugin",
+            action="append",
+            default=[],
+            metavar="NAME",
+            help="Explicitly enable an installed provider entry point (repeatable)",
+        )
     args = parser.parse_args(argv)
     try:
+        registry = ProviderRegistry.builtin()
+        for name in args.plugin:
+            registry.enable_plugin(name)
         if args.command == "describe":
-            out = describe(ProviderRegistry.builtin(), args.source)
+            out = describe(registry, args.source)
         elif args.command == "catalog":
             out = provider_catalog(
-                args.source, dataset=args.dataset, search=args.search, observations=_observation_store(args)
+                args.source,
+                dataset=args.dataset,
+                search=args.search,
+                observations=_observation_store(args),
+                registry=registry,
             )
         else:
             if args.config:
@@ -72,7 +87,9 @@ def main(argv=None):
             else:
                 profile = Profile()
             client = ConfiguredClient(
-                profile, observations=_observation_store(args) if args.command == "doctor" else None
+                profile,
+                registry=registry,
+                observations=_observation_store(args) if args.command == "doctor" else None,
             )
             if args.command == "validate":
                 out = {"status": "ok", "revision": profile.revision}

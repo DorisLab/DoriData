@@ -165,10 +165,18 @@ COLLECTORS = {
 }
 
 
-def source_declarations():
+def source_declarations(registry=None):
+    builtin = ProviderRegistry.builtin()
+    declared = {definition.name: definition for definition in builtin.definitions}
     result = {}
-    for definition in ProviderRegistry.builtin().definitions:
-        path = files("doridata.providers").joinpath(definition.name, "upstream.toml")
+    for definition in (registry if registry is not None else builtin).definitions:
+        if definition.catalog_package:
+            path = files(definition.catalog_package).joinpath("upstream.toml")
+        elif definition is declared.get(definition.name):
+            path = files("doridata.providers").joinpath(definition.name, "upstream.toml")
+        else:
+            result[definition.name] = {"maintenance": "not_declared"}
+            continue
         with path.open("rb") as stream:
             result[definition.name] = tomllib.load(stream)
     return result
@@ -178,7 +186,7 @@ def baseline():
     return json.loads(files("doridata").joinpath("data", "upstream.json").read_text(encoding="utf-8"))
 
 
-def implemented():
+def implemented(registry=None):
     return {
         d.name: {
             p.dataset: {
@@ -189,7 +197,7 @@ def implemented():
             }
             for p in d.products
         }
-        for d in ProviderRegistry.builtin().definitions
+        for d in (registry if registry is not None else ProviderRegistry.builtin()).definitions
     }
 
 
@@ -256,7 +264,7 @@ def refresh(before, client, *, collectors=None, checked_at=None):
             "checked_at": now,
             "last_success": spec["reviewed_on"],
             "state": "reviewed" if spec["reviewed_on"][:7] == now[:7] else "review_due",
-            "entries": _reviewed_entries(spec),
+            "entries": reviewed_entries(spec),
         }
     for source, collect in (COLLECTORS if collectors is None else collectors).items():
         previous = sources.get(source, {"entries": {}, "last_success": None})
@@ -267,7 +275,7 @@ def refresh(before, client, *, collectors=None, checked_at=None):
         except (httpx.HTTPError, ValueError, KeyError, StopIteration, BadZipFile, SyntaxError) as exc:
             sources[source] = {**previous, "checked_at": now, "state": "stale", "error": type(exc).__name__}
         else:
-            entries.update(_reviewed_entries(declarations.get(source, {})))
+            entries.update(reviewed_entries(declarations.get(source, {})))
             sources[source] = {
                 "origin": origin,
                 "checked_at": now,
@@ -280,7 +288,7 @@ def refresh(before, client, *, collectors=None, checked_at=None):
     return {"schema": SCHEMA, "revision": now, "sources": sources}
 
 
-def _reviewed_entries(spec):
+def reviewed_entries(spec):
     return {
         product["id"]: {k: v for k, v in product.items() if k != "id"}
         | {

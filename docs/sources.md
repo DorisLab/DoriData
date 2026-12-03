@@ -7,6 +7,12 @@
 同一境外标的使用带 `.US` 的代码，例如 `NDX.US`。报价接口核验返回代码与分页计数，GIW 接口通过请求参数指定指数，响应通过记录数和日期标签核查范围。端点的自选区间统一含首尾。原件重放调用 `HistoryQuery(product, symbol, start, end).parse(body)`，这里的 `symbol` 是供应商原代码，例如 `NDX`。
 
 
+## 外部插件的能力目录
+
+安装扩展包后，用 `doridata catalog --plugin NAME` 显式加载注册在 `doridata.providers` 的入口。同样的参数适用于 `describe`、`plan` 和 `doctor`。Python 宿主调用 `registry.enable_plugin(name)` 后，把同一个注册表传给 `ConfiguredClient(profile, registry=registry)`，通过 `client.catalog()` 和 `client.collect(...)` 查询与采集。调用方按需附加本地观察库。
+
+插件可以在 `ProviderDefinition.catalog_package` 中指定含 `upstream.toml` 的可导入资源包。声明中写明 `origin`、`evidence`、`scope`、`access`、`history`、`maintenance` 和 `reviewed_on`（带引号的日期字符串）。用 `[[products]]` 的 `id` 对应已登记的 endpoint，或在 `[bindings]` 中显式映射。只有适配器登记时展示 `registered_only`。公开月报以随包内建注册表为输入。
+
 ## 查询来源与月度变更
 
 0.5.0 收录的十个来源共用一份 [DoriData 上游清单](../src/doridata/data/upstream.json)。按下面的命令可单独查看一个来源，`upstream.entries` 列出该来源的条目，`installed` 列出当前版本提供的适配器。每次月度核对的原始清单和差异在运行页的 **Artifacts → provider-catalog-review** 中。[月度核对记录](https://github.com/DorisLab/DoriData/actions/workflows/catalog.yml)

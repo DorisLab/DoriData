@@ -67,6 +67,7 @@ class ProviderDefinition:
     products: tuple[Product, ...] = ()
     parser_version: str = "1"
     protocol_version: int = 1
+    catalog_package: str | None = None
 
 
 def daily_products(capabilities: tuple[Capability, ...], native: Mapping[str, str]) -> tuple[Product, ...]:
