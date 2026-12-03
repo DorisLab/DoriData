@@ -2,16 +2,31 @@
 
 import argparse
 import json
+import os
 import sys
 from contextlib import redirect_stdout
 from dataclasses import asdict, is_dataclass
 
+from .access_observations import ObservationStore
 from .config.profile import Configuration, ConfigurationError, Profile
 from .contracts.records import DataQuery
+from .direct import single_source_profile
 from .model import Query
+from .provider_catalog import provider_catalog
 from .providers.registry import ProviderRegistry
 from .routing.plan import describe
 from .runtime import ConfiguredClient
+
+
+def _observation_store(args):
+    if args.environment and not args.observations:
+        raise ValueError("--environment requires --observations PATH")
+    return ObservationStore(args.observations, args.environment or "local") if args.observations else None
+
+
+def _store_options(parser):
+    parser.add_argument("--observations", metavar="PATH", help="Host-local SQLite access observations")
+    parser.add_argument("--environment", help="Nonsecret account or terminal label, default: local")
 
 
 def main(argv=None):
@@ -23,8 +38,13 @@ def main(argv=None):
         "catalog", help="Read the bundled upstream and installed capability catalog"
     )
     catalog.add_argument("--source")
+    catalog.add_argument("--dataset")
+    catalog.add_argument("--search")
+    _store_options(catalog)
     for command in ("validate", "plan", "doctor"):
         p = commands.add_parser(command)
+        if command == "doctor":
+            _store_options(p)
         p.add_argument("--config", required=command == "validate")
         p.add_argument("--profile", default="free")
         if command != "validate":
@@ -34,33 +54,36 @@ def main(argv=None):
             p.add_argument("--start", required=True)
             p.add_argument("--end", required=True)
             p.add_argument("--dataset")
+            p.add_argument("--basis", choices=("unadjusted", "yahoo_native"))
             p.add_argument("--fields", nargs="+")
     args = parser.parse_args(argv)
     try:
         if args.command == "describe":
             out = describe(ProviderRegistry.builtin(), args.source)
         elif args.command == "catalog":
-            from .discovery import baseline, implemented
-
-            snapshot, installed = baseline(), implemented()
-            names = (args.source,) if args.source else sorted(installed)
-            out = {
-                "revision": snapshot["revision"],
-                "providers": {
-                    name: {
-                        "installed": installed[name],
-                        "upstream": snapshot["sources"].get(name, {"state": "registered_only"}),
-                    }
-                    for name in names
-                },
-            }
+            out = provider_catalog(
+                args.source, dataset=args.dataset, search=args.search, observations=_observation_store(args)
+            )
         else:
-            profile = Configuration.load(args.config).profiles[args.profile] if args.config else Profile()
-            client = ConfiguredClient(profile)
+            if args.config:
+                profile = Configuration.load(args.config).profiles[args.profile]
+            elif args.command == "doctor":
+                profile = single_source_profile(args.source, os.environ)
+            else:
+                profile = Profile()
+            client = ConfiguredClient(
+                profile, observations=_observation_store(args) if args.command == "doctor" else None
+            )
             if args.command == "validate":
                 out = {"status": "ok", "revision": profile.revision}
             else:
-                q = Query.daily(args.symbol, args.start, args.end, asset=args.asset)
+                q = Query.daily(
+                    args.symbol,
+                    args.start,
+                    args.end,
+                    asset=args.asset,
+                    basis=args.basis or ("yahoo_native" if args.source == "yahoo" else "unadjusted"),
+                )
                 default_dataset = (
                     f"us.{q.asset}.quote_history" if q.market == "US" else f"cn.{q.asset}.daily"
                 )

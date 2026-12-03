@@ -1,9 +1,9 @@
 {
- "revision": "2026-12-03T17:10:35+00:00",
+ "revision": "2026-12-03T17:40:33+00:00",
  "schema": "doridata.upstream-catalog.v1",
  "sources": {
   "akshare": {
-   "checked_at": "2026-12-02T18:12:12+00:00",
+   "checked_at": "2026-12-03T17:40:33+00:00",
    "entries": {
     "APIError": {
      "module": "exceptions"
@@ -2907,12 +2907,466 @@
      "module": "akshare.stock.finance.stock_zyjs_ths"
     }
    },
-   "last_success": "2026-12-02T18:12:12+00:00",
+   "last_success": "2026-12-03T17:40:33+00:00",
    "origin": "https://pypi.org/project/akshare/1.20.73/",
+   "scope": {
+    "access": "安装 SDK，访问条件取决于实际数据上游。",
+    "evidence": "发行 SDK 的公开导出",
+    "history": "各导出对应不同上游，未公布统一起点。",
+    "maintenance": "automatic",
+    "origin": "https://akshare.akfamily.xyz/data/index.html",
+    "scope": "按已校验的发行包列出导出名。数据字典另按业务品类组织。"
+   },
    "state": "observed"
   },
+  "baostock": {
+   "checked_at": "2026-12-03T17:40:33+00:00",
+   "entries": {
+    "query_adjust_factor": {
+     "module": "baostock.evaluation.season_index"
+    },
+    "query_all_stock": {
+     "module": "baostock.metadata.stock_metadata"
+    },
+    "query_balance_data": {
+     "module": "baostock.evaluation.season_index"
+    },
+    "query_cash_flow_data": {
+     "module": "baostock.evaluation.season_index"
+    },
+    "query_daily_adjust_factor": {
+     "module": "baostock.evaluation.season_index"
+    },
+    "query_daily_history_k_AStock": {
+     "module": "baostock.security.history"
+    },
+    "query_daily_history_k_ETF": {
+     "module": "baostock.security.history"
+    },
+    "query_deposit_rate_data": {
+     "module": "baostock.macroscopic.economic_data"
+    },
+    "query_dividend_data": {
+     "module": "baostock.evaluation.season_index"
+    },
+    "query_dupont_data": {
+     "module": "baostock.evaluation.season_index"
+    },
+    "query_forecast_report": {
+     "module": "baostock.corpreport.corp_performance"
+    },
+    "query_growth_data": {
+     "module": "baostock.evaluation.season_index"
+    },
+    "query_history_k_data_plus": {
+     "module": "baostock.security.history"
+    },
+    "query_hs300_stocks": {
+     "module": "baostock.security.sectorinfo"
+    },
+    "query_loan_rate_data": {
+     "module": "baostock.macroscopic.economic_data"
+    },
+    "query_money_supply_data_month": {
+     "module": "baostock.macroscopic.economic_data"
+    },
+    "query_money_supply_data_year": {
+     "module": "baostock.macroscopic.economic_data"
+    },
+    "query_operation_data": {
+     "module": "baostock.evaluation.season_index"
+    },
+    "query_performance_express_report": {
+     "module": "baostock.corpreport.corp_performance"
+    },
+    "query_profit_data": {
+     "module": "baostock.evaluation.season_index"
+    },
+    "query_required_reserve_ratio_data": {
+     "module": "baostock.macroscopic.economic_data"
+    },
+    "query_stock_basic": {
+     "module": "baostock.metadata.stock_metadata"
+    },
+    "query_stock_industry": {
+     "module": "baostock.security.sectorinfo"
+    },
+    "query_sz50_stocks": {
+     "module": "baostock.security.sectorinfo"
+    },
+    "query_trade_dates": {
+     "module": "baostock.metadata.stock_metadata"
+    },
+    "query_zz500_stocks": {
+     "module": "baostock.security.sectorinfo"
+    }
+   },
+   "last_success": "2026-12-03T17:40:33+00:00",
+   "origin": "https://pypi.org/project/baostock/0.9.4/",
+   "scope": {
+    "access": "SDK 会话及供应商访问规则适用。",
+    "evidence": "发行 SDK 的查询函数",
+    "history": "按接口、证券和频率核实。",
+    "maintenance": "automatic",
+    "origin": "https://baostock.com/api/",
+    "scope": "读取官方发行包中的 query_ 导出，包含行情、证券名录、财务、公司行动与宏观数据。"
+   },
+   "state": "observed"
+  },
+  "eastmoney": {
+   "checked_at": "2026-12-03T17:40:33+00:00",
+   "entries": {
+    "kline:101:fqt=0": {
+     "detail": "已接入日线参数；交易日、返回标识和成交量单位由适配器核对。",
+     "frequency": "1d",
+     "kind": "reviewed_product",
+     "market": "SH,SZ",
+     "name": "沪深股票、ETF 不复权日 K 线",
+     "reviewed_on": "2026-12-04",
+     "url": "https://quote.eastmoney.com/sh600519.html"
+    },
+    "nav:data:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_03_01_01_0": {
+     "group": "data",
+     "kind": "published_navigation",
+     "name": "资金流向",
+     "url": "https://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_03_01_01_0"
+    },
+    "nav:data:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_03_01_02_0": {
+     "group": "data",
+     "kind": "published_navigation",
+     "name": "主力排名",
+     "url": "https://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_03_01_02_0"
+    },
+    "nav:data:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_03_01_03_0": {
+     "group": "data",
+     "kind": "published_navigation",
+     "name": "板块资金",
+     "url": "https://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_03_01_03_0"
+    },
+    "nav:data:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_03_01_04_0": {
+     "group": "data",
+     "kind": "published_navigation",
+     "name": "个股研报",
+     "url": "https://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_03_01_04_0"
+    },
+    "nav:data:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_03_01_05_0": {
+     "group": "data",
+     "kind": "published_navigation",
+     "name": "新股申购",
+     "url": "https://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_03_01_05_0"
+    },
+    "nav:data:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_03_01_06_0": {
+     "group": "data",
+     "kind": "published_navigation",
+     "name": "转债申购",
+     "url": "https://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_03_01_06_0"
+    },
+    "nav:data:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_03_01_07_0": {
+     "group": "data",
+     "kind": "published_navigation",
+     "name": "北交所申购",
+     "url": "https://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_03_01_07_0"
+    },
+    "nav:data:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_03_01_08_0": {
+     "group": "data",
+     "kind": "published_navigation",
+     "name": "AH股比价",
+     "url": "http://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_03_01_08_0"
+    },
+    "nav:data:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_03_01_10_0": {
+     "group": "data",
+     "kind": "published_navigation",
+     "name": "融资融券",
+     "url": "https://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_03_01_10_0"
+    },
+    "nav:data:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_03_01_11_0": {
+     "group": "data",
+     "kind": "published_navigation",
+     "name": "龙虎榜",
+     "url": "https://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_03_01_11_0"
+    },
+    "nav:data:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_03_01_12_0": {
+     "group": "data",
+     "kind": "published_navigation",
+     "name": "限售解禁",
+     "url": "https://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_03_01_12_0"
+    },
+    "nav:data:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_03_01_13_0": {
+     "group": "data",
+     "kind": "published_navigation",
+     "name": "IPO审核",
+     "url": "https://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_03_01_13_0"
+    },
+    "nav:data:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_03_01_14_0": {
+     "group": "data",
+     "kind": "published_navigation",
+     "name": "大宗交易",
+     "url": "https://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_03_01_14_0"
+    },
+    "nav:data:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_03_01_15_0": {
+     "group": "data",
+     "kind": "published_navigation",
+     "name": "估值分析",
+     "url": "https://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_03_01_15_0"
+    },
+    "nav:data:data.eastmoney.com/bbsj/": {
+     "group": "data",
+     "kind": "published_navigation",
+     "name": "年报大全",
+     "url": "https://data.eastmoney.com/bbsj/"
+    },
+    "nav:quotes:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_01_0": {
+     "group": "quotes",
+     "kind": "published_navigation",
+     "name": "指数",
+     "url": "http://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_01_0"
+    },
+    "nav:quotes:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_02_0": {
+     "group": "quotes",
+     "kind": "published_navigation",
+     "name": "期指",
+     "url": "http://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_02_0"
+    },
+    "nav:quotes:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_03_0": {
+     "group": "quotes",
+     "kind": "published_navigation",
+     "name": "期权",
+     "url": "http://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_03_0"
+    },
+    "nav:quotes:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_04_0": {
+     "group": "quotes",
+     "kind": "published_navigation",
+     "name": "个股",
+     "url": "http://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_04_0"
+    },
+    "nav:quotes:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_05_0": {
+     "group": "quotes",
+     "kind": "published_navigation",
+     "name": "板块",
+     "url": "http://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_05_0"
+    },
+    "nav:quotes:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_06_0": {
+     "group": "quotes",
+     "kind": "published_navigation",
+     "name": "行业",
+     "url": "http://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_06_0"
+    },
+    "nav:quotes:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_07_0": {
+     "group": "quotes",
+     "kind": "published_navigation",
+     "name": "概念",
+     "url": "http://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_07_0"
+    },
+    "nav:quotes:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_08_0": {
+     "group": "quotes",
+     "kind": "published_navigation",
+     "name": "排行",
+     "url": "http://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_08_0"
+    },
+    "nav:quotes:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_09_0": {
+     "group": "quotes",
+     "kind": "published_navigation",
+     "name": "新股",
+     "url": "http://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_09_0"
+    },
+    "nav:quotes:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_10_0": {
+     "group": "quotes",
+     "kind": "published_navigation",
+     "name": "北交所",
+     "url": "http://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_10_0"
+    },
+    "nav:quotes:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_11_0": {
+     "group": "quotes",
+     "kind": "published_navigation",
+     "name": "创业板",
+     "url": "http://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_11_0"
+    },
+    "nav:quotes:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_12_0": {
+     "group": "quotes",
+     "kind": "published_navigation",
+     "name": "科创板",
+     "url": "http://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_12_0"
+    },
+    "nav:quotes:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_13_0": {
+     "group": "quotes",
+     "kind": "published_navigation",
+     "name": "港股",
+     "url": "http://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_13_0"
+    },
+    "nav:quotes:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_14_0": {
+     "group": "quotes",
+     "kind": "published_navigation",
+     "name": "基金",
+     "url": "http://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_14_0"
+    },
+    "nav:quotes:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_15_0": {
+     "group": "quotes",
+     "kind": "published_navigation",
+     "name": "沪深港",
+     "url": "http://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_15_0"
+    },
+    "nav:quotes:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_16_0": {
+     "group": "quotes",
+     "kind": "published_navigation",
+     "name": "美股",
+     "url": "http://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_16_0"
+    },
+    "nav:quotes:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_17_0": {
+     "group": "quotes",
+     "kind": "published_navigation",
+     "name": "期货",
+     "url": "http://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_17_0"
+    },
+    "nav:quotes:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_18_0": {
+     "group": "quotes",
+     "kind": "published_navigation",
+     "name": "黄金",
+     "url": "http://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_18_0"
+    },
+    "nav:quotes:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_19_0": {
+     "group": "quotes",
+     "kind": "published_navigation",
+     "name": "外汇",
+     "url": "http://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_19_0"
+    },
+    "nav:quotes:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_20_0": {
+     "group": "quotes",
+     "kind": "published_navigation",
+     "name": "自选股",
+     "url": "http://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_20_0"
+    },
+    "nav:quotes:acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_21_0": {
+     "group": "quotes",
+     "kind": "published_navigation",
+     "name": "自选基金",
+     "url": "https://acttg.eastmoney.com/pub/web_dfcfsy_wzl_dhl_02_01_21_0"
+    },
+    "nav:quotes:quote.eastmoney.com/stockhotmap/": {
+     "group": "quotes",
+     "kind": "published_navigation",
+     "name": "大盘星图",
+     "url": "https://quote.eastmoney.com/stockhotmap/"
+    },
+    "nav:quotes:xuangu.eastmoney.com/": {
+     "group": "quotes",
+     "kind": "published_navigation",
+     "name": "条件选股",
+     "url": "https://xuangu.eastmoney.com/"
+    }
+   },
+   "last_success": "2026-12-03T17:40:33+00:00",
+   "origin": "https://quote.eastmoney.com/center/",
+   "scope": {
+    "access": "公开网页与付费终端有不同访问条件，网页接口配额未核实。",
+    "evidence": "行情中心与数据中心的门户导航",
+    "history": "按证券与品类核实。",
+    "maintenance": "automatic",
+    "origin": "https://quote.eastmoney.com/center/",
+    "reviewed_on": "2026-12-04",
+    "scope": "提取行情和数据导航中的栏目，另列已接入的历史日线。"
+   },
+   "state": "observed"
+  },
+  "nasdaq": {
+   "checked_at": "2026-12-03T17:40:33+00:00",
+   "entries": {
+    "giw": {
+     "detail": "本产品交付最高、最低和收盘。",
+     "frequency": "1d",
+     "kind": "reviewed_product",
+     "market": "per index",
+     "name": "Global Index Watch 指数历史",
+     "reviewed_on": "2026-12-04",
+     "url": "https://indexes.nasdaqomx.com/Index/History/NDX"
+    },
+    "quote_etf": {
+     "detail": "ETF 报价历史含成交量，实际可读窗口以请求回执为准。",
+     "frequency": "1d",
+     "kind": "reviewed_product",
+     "market": "US",
+     "name": "美国 ETF 历史报价",
+     "reviewed_on": "2026-12-04",
+     "url": "https://www.nasdaq.com/market-activity/etf/kweb/historical"
+    },
+    "quote_index": {
+     "detail": "按指数与纽约交易日查询。",
+     "frequency": "1d",
+     "kind": "reviewed_product",
+     "market": "US",
+     "name": "美国指数历史报价",
+     "reviewed_on": "2026-12-04",
+     "url": "https://www.nasdaq.com/market-activity/index/ndx/historical"
+    },
+    "web:dividends": {
+     "detail": "美国市场活动导航中的品类，按具体产品另查历史及访问条件。",
+     "frequency": "unspecified",
+     "kind": "reviewed_product",
+     "market": "US",
+     "name": "分红日历",
+     "reviewed_on": "2026-12-04",
+     "url": "https://www.nasdaq.com/market-activity"
+    },
+    "web:earnings": {
+     "detail": "美国市场活动导航中的品类，按具体产品另查历史及访问条件。",
+     "frequency": "unspecified",
+     "kind": "reviewed_product",
+     "market": "US",
+     "name": "财报日历",
+     "reviewed_on": "2026-12-04",
+     "url": "https://www.nasdaq.com/market-activity"
+    },
+    "web:funds": {
+     "detail": "美国市场活动导航中的品类，按具体产品另查历史及访问条件。",
+     "frequency": "unspecified",
+     "kind": "reviewed_product",
+     "market": "US",
+     "name": "共同基金",
+     "reviewed_on": "2026-12-04",
+     "url": "https://www.nasdaq.com/market-activity"
+    },
+    "web:ipo": {
+     "detail": "美国市场活动导航中的品类，按具体产品另查历史及访问条件。",
+     "frequency": "unspecified",
+     "kind": "reviewed_product",
+     "market": "US",
+     "name": "IPO 日历",
+     "reviewed_on": "2026-12-04",
+     "url": "https://www.nasdaq.com/market-activity"
+    },
+    "web:options": {
+     "detail": "美国市场活动导航中的品类，按具体产品另查历史及访问条件。",
+     "frequency": "unspecified",
+     "kind": "reviewed_product",
+     "market": "US",
+     "name": "期权",
+     "reviewed_on": "2026-12-04",
+     "url": "https://www.nasdaq.com/market-activity"
+    },
+    "web:stocks": {
+     "detail": "美国市场活动导航中的品类，按具体产品另查历史及访问条件。",
+     "frequency": "unspecified",
+     "kind": "reviewed_product",
+     "market": "US",
+     "name": "股票报价",
+     "reviewed_on": "2026-12-04",
+     "url": "https://www.nasdaq.com/market-activity"
+    }
+   },
+   "last_success": "2026-12-04",
+   "origin": "https://www.nasdaq.com/market-activity",
+   "scope": {
+    "access": "公开页面、报价服务与指数服务分别核实，拒绝访问需保留实际回执。",
+    "evidence": "Nasdaq Market Activity 与 Global Index Watch",
+    "history": "按证券或指数、产品及请求区间核实。",
+    "maintenance": "manual",
+    "origin": "https://www.nasdaq.com/market-activity",
+    "reviewed_on": "2026-12-04",
+    "scope": "人工核对美国市场产品导航和已接入的三种历史行情。"
+   },
+   "state": "reviewed"
+  },
   "qmt": {
-   "checked_at": "2026-12-02T18:12:12+00:00",
+   "checked_at": "2026-12-03T17:40:33+00:00",
    "entries": {
     "add_sector": {
      "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
@@ -3065,12 +3519,380 @@
      "url": "https://dict.thinktrader.net/nativeApi/xtdata.html"
     }
    },
-   "last_success": "2026-12-02T18:12:12+00:00",
+   "last_success": "2026-12-03T17:40:33+00:00",
    "origin": "https://dict.thinktrader.net/nativeApi/xtdata.html",
+   "scope": {
+    "access": "本机 SDK、终端连接、行情权限及下载状态共同决定可用范围。",
+    "evidence": "XtData 行情文档",
+    "history": "由终端和本地数据决定。",
+    "maintenance": "automatic",
+    "origin": "https://dict.thinktrader.net/nativeApi/xtdata.html",
+    "scope": "提取可识别的方法。终端的行情、财务和元数据方法共享此目录。"
+   },
    "state": "observed"
   },
+  "sina": {
+   "checked_at": "2026-12-03T17:40:33+00:00",
+   "entries": {
+    "CN_MarketDataService.getKLineData": {
+     "detail": "现有适配器按最近 1023 根请求。门户未给出完整历史起点。",
+     "frequency": "1d",
+     "kind": "reviewed_product",
+     "market": "SH,SZ",
+     "name": "沪深股票、ETF 未复权日 K 线",
+     "reviewed_on": "2026-12-04",
+     "url": "https://finance.sina.com.cn/realstock/company/sh600519/nc.shtml"
+    },
+    "nav:markets:finance.sina.com.cn/": {
+     "group": "markets",
+     "kind": "published_navigation",
+     "name": "财经首页",
+     "url": "http://finance.sina.com.cn/"
+    },
+    "nav:markets:finance.sina.com.cn/bond/": {
+     "group": "markets",
+     "kind": "published_navigation",
+     "name": "债券",
+     "url": "http://finance.sina.com.cn/bond/"
+    },
+    "nav:markets:finance.sina.com.cn/forex/": {
+     "group": "markets",
+     "kind": "published_navigation",
+     "name": "外汇",
+     "url": "http://finance.sina.com.cn/forex/"
+    },
+    "nav:markets:finance.sina.com.cn/fund/": {
+     "group": "markets",
+     "kind": "published_navigation",
+     "name": "基金",
+     "url": "http://finance.sina.com.cn/fund/"
+    },
+    "nav:markets:finance.sina.com.cn/futuremarket/": {
+     "group": "markets",
+     "kind": "published_navigation",
+     "name": "期货",
+     "url": "http://finance.sina.com.cn/futuremarket/"
+    },
+    "nav:markets:finance.sina.com.cn/money/": {
+     "group": "markets",
+     "kind": "published_navigation",
+     "name": "理财",
+     "url": "http://finance.sina.com.cn/money/"
+    },
+    "nav:markets:finance.sina.com.cn/nmetal/": {
+     "group": "markets",
+     "kind": "published_navigation",
+     "name": "贵金属",
+     "url": "http://finance.sina.com.cn/nmetal/"
+    },
+    "nav:markets:finance.sina.com.cn/stock/": {
+     "group": "markets",
+     "kind": "published_navigation",
+     "name": "股票",
+     "url": "http://finance.sina.com.cn/stock/"
+    },
+    "nav:markets:finance.sina.com.cn/stock/hkstock/": {
+     "group": "markets",
+     "kind": "published_navigation",
+     "name": "港股",
+     "url": "http://finance.sina.com.cn/stock/hkstock/"
+    },
+    "nav:markets:finance.sina.com.cn/stock/indexfuture": {
+     "group": "markets",
+     "kind": "published_navigation",
+     "name": "期指",
+     "url": "http://finance.sina.com.cn/stock/indexfuture"
+    },
+    "nav:markets:finance.sina.com.cn/stock/usstock/": {
+     "group": "markets",
+     "kind": "published_navigation",
+     "name": "美股",
+     "url": "http://finance.sina.com.cn/stock/usstock/"
+    },
+    "nav:markets:finance.sina.com.cn/stock/usstock/sector.shtml": {
+     "group": "markets",
+     "kind": "published_navigation",
+     "name": "美股实时行情",
+     "url": "http://finance.sina.com.cn/stock/usstock/sector.shtml"
+    },
+    "nav:markets:i.finance.sina.com.cn/zixuan,all": {
+     "group": "markets",
+     "kind": "published_navigation",
+     "name": "我的自选",
+     "url": "http://i.finance.sina.com.cn/zixuan,all"
+    }
+   },
+   "last_success": "2026-12-03T17:40:33+00:00",
+   "origin": "https://vip.stock.finance.sina.com.cn/mkt/",
+   "scope": {
+    "access": "公开网页按实际响应可用，程序化调用额度未核实。",
+    "evidence": "行情中心导航",
+    "history": "全市场统一起点未知。",
+    "maintenance": "automatic",
+    "origin": "https://vip.stock.finance.sina.com.cn/mkt/",
+    "reviewed_on": "2026-12-04",
+    "scope": "登记新浪行情中心的市场导航和已核对的历史 K 线产品。门户栏目只说明网页覆盖范围。"
+   },
+   "state": "observed"
+  },
+  "tdx": {
+   "checked_at": "2026-12-03T17:40:33+00:00",
+   "entries": {
+    "file:financial": {
+     "detail": "本地下载与终端 SDK 的财务查询分别登记。",
+     "frequency": "by report",
+     "kind": "reviewed_product",
+     "market": "CN",
+     "name": "专业财务数据包",
+     "reviewed_on": "2026-12-04",
+     "url": "https://www.tdx.com.cn/article/stockfin.html"
+    },
+    "nav:financial:help.tdx.com.cn/quant/docs/markdown/TdxQuant.md/mindoc-1h10m001ic888.html": {
+     "group": "financial",
+     "kind": "published_navigation",
+     "name": "获取专业财务数据get_financial_data*",
+     "url": "https://help.tdx.com.cn/quant/docs/markdown/TdxQuant.md/mindoc-1h10m001ic888.html"
+    },
+    "nav:financial:help.tdx.com.cn/quant/docs/markdown/TdxQuant.md/mindoc-1h10mdt617qss.html": {
+     "group": "financial",
+     "kind": "published_navigation",
+     "name": "获取指定日期财务数据get_financial_data_by_date*",
+     "url": "https://help.tdx.com.cn/quant/docs/markdown/TdxQuant.md/mindoc-1h10mdt617qss.html"
+    },
+    "nav:financial:help.tdx.com.cn/quant/docs/markdown/TdxQuant.md/mindoc-1h10muc82r55k.html": {
+     "group": "financial",
+     "kind": "published_navigation",
+     "name": "获取股票交易数据get_gpjy_value*",
+     "url": "https://help.tdx.com.cn/quant/docs/markdown/TdxQuant.md/mindoc-1h10muc82r55k.html"
+    },
+    "nav:financial:help.tdx.com.cn/quant/docs/markdown/TdxQuant.md/mindoc-1h10p0ncmp5mc.html": {
+     "group": "financial",
+     "kind": "published_navigation",
+     "name": "获取板块交易数据get_bkjy_value*",
+     "url": "https://help.tdx.com.cn/quant/docs/markdown/TdxQuant.md/mindoc-1h10p0ncmp5mc.html"
+    },
+    "nav:financial:help.tdx.com.cn/quant/docs/markdown/TdxQuant.md/mindoc-1h10p3d31736g.html": {
+     "group": "financial",
+     "kind": "published_navigation",
+     "name": "获取指定日期板块交易数据get_bkjy_value_by_date*",
+     "url": "https://help.tdx.com.cn/quant/docs/markdown/TdxQuant.md/mindoc-1h10p3d31736g.html"
+    },
+    "nav:financial:help.tdx.com.cn/quant/docs/markdown/TdxQuant.md/mindoc-1h10p8op6ia9g.html": {
+     "group": "financial",
+     "kind": "published_navigation",
+     "name": "获取市场交易数据get_scjy_value*",
+     "url": "https://help.tdx.com.cn/quant/docs/markdown/TdxQuant.md/mindoc-1h10p8op6ia9g.html"
+    },
+    "nav:financial:help.tdx.com.cn/quant/docs/markdown/TdxQuant.md/mindoc-1h10pe678ta04.html": {
+     "group": "financial",
+     "kind": "published_navigation",
+     "name": "获取指定日期市场交易数据get_scjy_value_by_date*",
+     "url": "https://help.tdx.com.cn/quant/docs/markdown/TdxQuant.md/mindoc-1h10pe678ta04.html"
+    },
+    "nav:financial:help.tdx.com.cn/quant/docs/markdown/TdxQuant.md/mindoc-1h10pk3rsg044.html": {
+     "group": "financial",
+     "kind": "published_navigation",
+     "name": "获取股票的单个数据(非序列)get_gp_one_data*",
+     "url": "https://help.tdx.com.cn/quant/docs/markdown/TdxQuant.md/mindoc-1h10pk3rsg044.html"
+    },
+    "nav:financial:help.tdx.com.cn/quant/docs/markdown/TdxQuant.md/mindoc-1h2pci5gh6h7k.html": {
+     "group": "financial",
+     "kind": "published_navigation",
+     "name": "获取指定日期股票交易数据get_gpjy_value_by_date*",
+     "url": "https://help.tdx.com.cn/quant/docs/markdown/TdxQuant.md/mindoc-1h2pci5gh6h7k.html"
+    },
+    "nav:market:help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1h10g60jt68sc.html": {
+     "group": "market",
+     "kind": "published_navigation",
+     "name": "获取K线数据get_market_data*",
+     "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1h10g60jt68sc.html"
+    },
+    "nav:market:help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1h10hsiat36k4.html": {
+     "group": "market",
+     "kind": "published_navigation",
+     "name": "获取分红送配数据get_divid_factors*",
+     "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1h10hsiat36k4.html"
+    },
+    "nav:market:help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1h10iig4pb6e0.html": {
+     "group": "market",
+     "kind": "published_navigation",
+     "name": "获取快照数据get_market_snapshot*",
+     "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1h10iig4pb6e0.html"
+    },
+    "nav:market:help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1h10jj7r7jol4.html": {
+     "group": "market",
+     "kind": "published_navigation",
+     "name": "获取证券基本信息get_stock_info*",
+     "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1h10jj7r7jol4.html"
+    },
+    "nav:market:help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1h10q7i3702rk.html": {
+     "group": "market",
+     "kind": "published_navigation",
+     "name": "获取交易日列表get_trading_dates*",
+     "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1h10q7i3702rk.html"
+    },
+    "nav:market:help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1h137jr3khrqo.html": {
+     "group": "market",
+     "kind": "published_navigation",
+     "name": "获取新股申购信息get_ipo_info*",
+     "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1h137jr3khrqo.html"
+    },
+    "nav:market:help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1h3rtq1hij0ac.html": {
+     "group": "market",
+     "kind": "published_navigation",
+     "name": "获取股票更多信息get_more_info*",
+     "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1h3rtq1hij0ac.html"
+    },
+    "nav:market:help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1h3ru0b1tssrc.html": {
+     "group": "market",
+     "kind": "published_navigation",
+     "name": "获取每天的股本数据get_gb_info*",
+     "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1h3ru0b1tssrc.html"
+    },
+    "nav:market:help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1h84ec4p26qus.html": {
+     "group": "market",
+     "kind": "published_navigation",
+     "name": "获取股票所属板块get_relation*",
+     "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1h84ec4p26qus.html"
+    },
+    "nav:market:help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1hc4303vsv1fk.html": {
+     "group": "market",
+     "kind": "published_navigation",
+     "name": "根据时间段获取股本数据get_gb_info_by_date*",
+     "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1hc4303vsv1fk.html"
+    },
+    "nav:market:help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1hce2o96aktmk.html": {
+     "group": "market",
+     "kind": "published_navigation",
+     "name": "批量获取价格和成交量get_pricevol*",
+     "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1hce2o96aktmk.html"
+    },
+    "nav:market:help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1hh9gktmqsv5c.html": {
+     "group": "market",
+     "kind": "published_navigation",
+     "name": "获取日线统计数据get_exday_data*",
+     "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1hh9gktmqsv5c.html"
+    },
+    "nav:market:help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1hh9i0av0gtok.html": {
+     "group": "market",
+     "kind": "published_navigation",
+     "name": "获取股票涨跌停数据get_zdt_data*",
+     "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1hh9i0av0gtok.html"
+    },
+    "nav:market:help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1hlnpjm512efk.html": {
+     "group": "market",
+     "kind": "published_navigation",
+     "name": "批量获取快照数据get_market_snapshot_batch*",
+     "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1hlnpjm512efk.html"
+    },
+    "nav:market:help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1hlnuonsp0amo.html": {
+     "group": "market",
+     "kind": "published_navigation",
+     "name": "批量获取证券基本信息get_stock_info_batch*",
+     "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1hlnuonsp0amo.html"
+    },
+    "nav:market:help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1hlnup4o0ei68.html": {
+     "group": "market",
+     "kind": "published_navigation",
+     "name": "批量获取股票更多信息get_more_info_batch*",
+     "url": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1hlnup4o0ei68.html"
+    },
+    "vipdoc:lday": {
+     "detail": "个人盘后下载包包括股票、可交易基金、指数、回购及可转债。标准读取仅覆盖注册表中的股票和 ETF。",
+     "frequency": "1d",
+     "kind": "reviewed_product",
+     "market": "SH,SZ,BJ",
+     "name": "沪深京日线完整包",
+     "reviewed_on": "2026-12-04",
+     "url": "https://www.tdx.com.cn/article/vipdata.html"
+    }
+   },
+   "last_success": "2026-12-03T17:40:33+00:00",
+   "origin": "https://help.tdx.com.cn/quant/docs/markdown/mindoc-1ctuhthaq5qmg/mindoc-1h10g60jt68sc.html",
+   "scope": {
+    "access": "本地文件需自行下载。SDK 市场和分钟权限依终端及产品而定。",
+    "evidence": "盘后文件与 TdxQuant 文档",
+    "history": "本地文件以内容为准，SDK 历史另看相应文档。",
+    "maintenance": "automatic",
+    "origin": "https://www.tdx.com.cn/article/vipdata.html",
+    "reviewed_on": "2026-12-04",
+    "scope": "登记个人日线包、财务数据下载及行情类、财务类文档导航。量化 SDK 与本地文件是两类入口。"
+   },
+   "state": "observed"
+  },
+  "tencent": {
+   "checked_at": "2026-12-03T17:40:33+00:00",
+   "entries": {
+    "fqkline:day": {
+     "detail": "已接入 day 序列；完整历史起点和接口额度未知。",
+     "frequency": "1d",
+     "kind": "reviewed_product",
+     "market": "SH,SZ",
+     "name": "沪深股票、ETF 日 K 线",
+     "reviewed_on": "2026-12-04",
+     "url": "https://gu.qq.com/sh600519"
+    },
+    "web:futures": {
+     "detail": "腾讯自选股产品范围；具体品种、历史窗口与程序化接口未核实。",
+     "frequency": "unspecified",
+     "kind": "reviewed_product",
+     "market": "global",
+     "name": "期货指数",
+     "reviewed_on": "2026-12-04",
+     "url": "https://www.fitgroup.com/business?module=invest-finance&title=securitiesInvest&type=inPage"
+    },
+    "web:fx": {
+     "detail": "腾讯自选股产品范围；具体品种、历史窗口与程序化接口未核实。",
+     "frequency": "unspecified",
+     "kind": "reviewed_product",
+     "market": "global",
+     "name": "外汇行情",
+     "reviewed_on": "2026-12-04",
+     "url": "https://www.fitgroup.com/business?module=invest-finance&title=securitiesInvest&type=inPage"
+    },
+    "web:hk": {
+     "detail": "腾讯自选股产品范围；具体品种、历史窗口与程序化接口未核实。",
+     "frequency": "unspecified",
+     "kind": "reviewed_product",
+     "market": "HK",
+     "name": "港股",
+     "reviewed_on": "2026-12-04",
+     "url": "https://www.fitgroup.com/business?module=invest-finance&title=securitiesInvest&type=inPage"
+    },
+    "web:indices": {
+     "detail": "腾讯自选股产品范围；具体品种、历史窗口与程序化接口未核实。",
+     "frequency": "unspecified",
+     "kind": "reviewed_product",
+     "market": "global",
+     "name": "全球重要股指",
+     "reviewed_on": "2026-12-04",
+     "url": "https://www.fitgroup.com/business?module=invest-finance&title=securitiesInvest&type=inPage"
+    },
+    "web:us": {
+     "detail": "腾讯自选股产品范围；具体品种、历史窗口与程序化接口未核实。",
+     "frequency": "unspecified",
+     "kind": "reviewed_product",
+     "market": "US",
+     "name": "美股",
+     "reviewed_on": "2026-12-04",
+     "url": "https://www.fitgroup.com/business?module=invest-finance&title=securitiesInvest&type=inPage"
+    }
+   },
+   "last_success": "2026-12-04",
+   "origin": "https://www.fitgroup.com/business?module=invest-finance&title=securitiesInvest&type=inPage",
+   "scope": {
+    "access": "产品说明覆盖客户端行情，接口配额及账号权益需另核。",
+    "evidence": "腾讯金融科技产品说明",
+    "history": "统一历史起点未知。",
+    "maintenance": "manual",
+    "origin": "https://www.fitgroup.com/business?module=invest-finance&title=securitiesInvest&type=inPage",
+    "reviewed_on": "2026-12-04",
+    "scope": "人工核对腾讯自选股公开披露的市场范围及已登记的日线产品。"
+   },
+   "state": "reviewed"
+  },
   "tushare": {
-   "checked_at": "2026-12-03T17:10:35+00:00",
+   "checked_at": "2026-12-03T17:40:33+00:00",
    "entries": {
     "access:10000以上": {
      "conditions": [
@@ -6291,9 +7113,97 @@
      "url": "https://tushare.pro/document/2?doc_id=96"
     }
    },
-   "last_success": "2026-12-03T17:10:35+00:00",
+   "last_success": "2026-12-03T17:40:33+00:00",
    "origin": "https://tushare.pro/document/2",
+   "scope": {
+    "access": "Pro 接口按积分档或独立产品授权，额度以该接口文档及账号声明为准。",
+    "evidence": "官方数据目录和权限表",
+    "history": "各接口分别声明，历史分钟数据按证券与市场有不同起点。",
+    "maintenance": "automatic",
+    "origin": "https://tushare.pro/document/2",
+    "scope": "按官方各级目录列出文档。已适配和重点产品另有字段说明。"
+   },
    "state": "observed"
+  },
+  "yahoo": {
+   "checked_at": "2026-12-03T17:40:33+00:00",
+   "entries": {
+    "finance/chart:quote": {
+     "detail": "历史价格口径见官方帮助，适配器保留 Yahoo 自身的拆股调整口径。",
+     "frequency": "1d (installed)",
+     "kind": "reviewed_product",
+     "market": "per symbol",
+     "name": "历史价格",
+     "reviewed_on": "2026-12-04",
+     "url": "https://help.yahoo.com/kb/SLN2311.html"
+    },
+    "web:analysis": {
+     "detail": "官方报价页或历史表列示的品类，具体证券、字段和访问资格另核。",
+     "frequency": "unspecified",
+     "kind": "reviewed_product",
+     "market": "per symbol",
+     "name": "盈利预估与分析",
+     "reviewed_on": "2026-12-04",
+     "url": "https://help.yahoo.com/kb/finance/research-stocks-mutual-funds-etfs-yahoo-finance-quote-pages-sln28277.html"
+    },
+    "web:dividends": {
+     "detail": "官方报价页或历史表列示的品类，具体证券、字段和访问资格另核。",
+     "frequency": "unspecified",
+     "kind": "reviewed_product",
+     "market": "per symbol",
+     "name": "历史分红",
+     "reviewed_on": "2026-12-04",
+     "url": "https://help.yahoo.com/kb/SLN2311.html"
+    },
+    "web:financials": {
+     "detail": "官方报价页或历史表列示的品类，具体证券、字段和访问资格另核。",
+     "frequency": "unspecified",
+     "kind": "reviewed_product",
+     "market": "per symbol",
+     "name": "公司财务",
+     "reviewed_on": "2026-12-04",
+     "url": "https://help.yahoo.com/kb/finance/research-stocks-mutual-funds-etfs-yahoo-finance-quote-pages-sln28277.html"
+    },
+    "web:holders": {
+     "detail": "官方报价页或历史表列示的品类，具体证券、字段和访问资格另核。",
+     "frequency": "unspecified",
+     "kind": "reviewed_product",
+     "market": "per symbol",
+     "name": "持有人",
+     "reviewed_on": "2026-12-04",
+     "url": "https://help.yahoo.com/kb/finance/research-stocks-mutual-funds-etfs-yahoo-finance-quote-pages-sln28277.html"
+    },
+    "web:options": {
+     "detail": "官方报价页或历史表列示的品类，具体证券、字段和访问资格另核。",
+     "frequency": "unspecified",
+     "kind": "reviewed_product",
+     "market": "per symbol",
+     "name": "期权",
+     "reviewed_on": "2026-12-04",
+     "url": "https://help.yahoo.com/kb/finance/research-stocks-mutual-funds-etfs-yahoo-finance-quote-pages-sln28277.html"
+    },
+    "web:splits": {
+     "detail": "官方报价页或历史表列示的品类，具体证券、字段和访问资格另核。",
+     "frequency": "unspecified",
+     "kind": "reviewed_product",
+     "market": "per symbol",
+     "name": "历史拆分",
+     "reviewed_on": "2026-12-04",
+     "url": "https://help.yahoo.com/kb/SLN2311.html"
+    }
+   },
+   "last_success": "2026-12-04",
+   "origin": "https://help.yahoo.com/kb/finance/research-stocks-mutual-funds-etfs-yahoo-finance-quote-pages-sln28277.html",
+   "scope": {
+    "access": "网页查看、文件下载、程序化读取有各自条件，按产品和地区核对。",
+    "evidence": "Yahoo Finance 官方产品帮助",
+    "history": "历史区间因证券而异。",
+    "maintenance": "manual",
+    "origin": "https://help.yahoo.com/kb/finance/research-stocks-mutual-funds-etfs-yahoo-finance-quote-pages-sln28277.html",
+    "reviewed_on": "2026-12-04",
+    "scope": "人工核对报价页和历史数据帮助中公布的产品。仅 Chart 日线适配器参与标准读取。"
+   },
+   "state": "reviewed"
   }
  }
 }

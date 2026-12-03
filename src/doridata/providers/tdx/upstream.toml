@@ -1,0 +1,23 @@
+# Public scope of this source. Account and terminal observations stay with the caller.
+origin = "https://www.tdx.com.cn/article/vipdata.html"
+evidence = "盘后文件与 TdxQuant 文档"
+scope = "登记个人日线包、财务数据下载及行情类、财务类文档导航。量化 SDK 与本地文件是两类入口。"
+access = "本地文件需自行下载。SDK 市场和分钟权限依终端及产品而定。"
+history = "本地文件以内容为准，SDK 历史另看相应文档。"
+reviewed_on = "2026-12-04"
+
+[[products]]
+id = "vipdoc:lday"
+name = "沪深京日线完整包"
+url = "https://www.tdx.com.cn/article/vipdata.html"
+market = "SH,SZ,BJ"
+frequency = "1d"
+detail = "个人盘后下载包包括股票、可交易基金、指数、回购及可转债。标准读取仅覆盖注册表中的股票和 ETF。"
+
+[[products]]
+id = "file:financial"
+name = "专业财务数据包"
+url = "https://www.tdx.com.cn/article/stockfin.html"
+market = "CN"
+frequency = "by report"
+detail = "本地下载与终端 SDK 的财务查询分别登记。"

@@ -1,0 +1,10 @@
+# Public scope of this source. Account and terminal observations stay with the caller.
+origin = "https://tushare.pro/document/2"
+evidence = "官方数据目录和权限表"
+scope = "按官方各级目录列出文档。已适配和重点产品另有字段说明。"
+access = "Pro 接口按积分档或独立产品授权，额度以该接口文档及账号声明为准。"
+history = "各接口分别声明，历史分钟数据按证券与市场有不同起点。"
+
+[topics]
+"cn.stock.minute" = ["doc:370","access:历史分钟"]
+"cn.etf.minute" = ["doc:387"]

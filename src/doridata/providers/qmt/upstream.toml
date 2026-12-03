@@ -1,0 +1,10 @@
+# Public scope of this source. Account and terminal observations stay with the caller.
+origin = "https://dict.thinktrader.net/nativeApi/xtdata.html"
+evidence = "XtData 行情文档"
+scope = "提取可识别的方法。终端的行情、财务和元数据方法共享此目录。"
+access = "本机 SDK、终端连接、行情权限及下载状态共同决定可用范围。"
+history = "由终端和本地数据决定。"
+
+[bindings]
+"XtData:1m:none" = "get_market_data_ex"
+"XtData:1d:none" = "get_market_data_ex"

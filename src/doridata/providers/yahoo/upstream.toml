@@ -1,0 +1,64 @@
+# Public scope of this source. Account and terminal observations stay with the caller.
+origin = "https://help.yahoo.com/kb/finance/research-stocks-mutual-funds-etfs-yahoo-finance-quote-pages-sln28277.html"
+evidence = "Yahoo Finance 官方产品帮助"
+scope = "人工核对报价页和历史数据帮助中公布的产品。仅 Chart 日线适配器参与标准读取。"
+access = "网页查看、文件下载、程序化读取有各自条件，按产品和地区核对。"
+history = "历史区间因证券而异。"
+reviewed_on = "2026-12-04"
+maintenance = "manual"
+
+[[products]]
+id = "finance/chart:quote"
+name = "历史价格"
+url = "https://help.yahoo.com/kb/SLN2311.html"
+market = "per symbol"
+frequency = "1d (installed)"
+detail = "历史价格口径见官方帮助，适配器保留 Yahoo 自身的拆股调整口径。"
+
+[[products]]
+id = "web:dividends"
+name = "历史分红"
+url = "https://help.yahoo.com/kb/SLN2311.html"
+market = "per symbol"
+frequency = "unspecified"
+detail = "官方报价页或历史表列示的品类，具体证券、字段和访问资格另核。"
+
+[[products]]
+id = "web:splits"
+name = "历史拆分"
+url = "https://help.yahoo.com/kb/SLN2311.html"
+market = "per symbol"
+frequency = "unspecified"
+detail = "官方报价页或历史表列示的品类，具体证券、字段和访问资格另核。"
+
+[[products]]
+id = "web:financials"
+name = "公司财务"
+url = "https://help.yahoo.com/kb/finance/research-stocks-mutual-funds-etfs-yahoo-finance-quote-pages-sln28277.html"
+market = "per symbol"
+frequency = "unspecified"
+detail = "官方报价页或历史表列示的品类，具体证券、字段和访问资格另核。"
+
+[[products]]
+id = "web:holders"
+name = "持有人"
+url = "https://help.yahoo.com/kb/finance/research-stocks-mutual-funds-etfs-yahoo-finance-quote-pages-sln28277.html"
+market = "per symbol"
+frequency = "unspecified"
+detail = "官方报价页或历史表列示的品类，具体证券、字段和访问资格另核。"
+
+[[products]]
+id = "web:options"
+name = "期权"
+url = "https://help.yahoo.com/kb/finance/research-stocks-mutual-funds-etfs-yahoo-finance-quote-pages-sln28277.html"
+market = "per symbol"
+frequency = "unspecified"
+detail = "官方报价页或历史表列示的品类，具体证券、字段和访问资格另核。"
+
+[[products]]
+id = "web:analysis"
+name = "盈利预估与分析"
+url = "https://help.yahoo.com/kb/finance/research-stocks-mutual-funds-etfs-yahoo-finance-quote-pages-sln28277.html"
+market = "per symbol"
+frequency = "unspecified"
+detail = "官方报价页或历史表列示的品类，具体证券、字段和访问资格另核。"

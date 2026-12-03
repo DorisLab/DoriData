@@ -8,6 +8,8 @@ import hashlib
 import io
 import json
 import re
+import tomllib
+from dataclasses import asdict
 from datetime import UTC, datetime
 from html.parser import HTMLParser
 from importlib.resources import files
@@ -18,10 +20,10 @@ import httpx
 
 from .providers.registry import ProviderRegistry
 from .providers.tushare.directory import DIRECTORY_URL, Directory
+from .upstream_pages import eastmoney, sina, tdx
 
 TS_ACCESS = "https://tushare.pro/document/1?doc_id=290"
 QMT_DOC = "https://dict.thinktrader.net/nativeApi/xtdata.html"
-AK_RELEASE = "https://pypi.org/pypi/akshare/json"
 # Fetch field definitions for installed products and previously tracked reference products.
 TS_PRODUCTS = (25, 27, 28, 32, 33, 79, 103, 119, 120, 127, 183, 199)
 SCHEMA = "doridata.upstream-catalog.v1"
@@ -99,17 +101,17 @@ def _tushare(client):
     return entries, DIRECTORY_URL
 
 
-def _akshare(client):
-    response = client.get(AK_RELEASE)
+def _sdk_exports(client, package):
+    response = client.get(f"https://pypi.org/pypi/{package}/json")
     response.raise_for_status()
     release = response.json()
     wheel = next(f for f in release["urls"] if f["packagetype"] == "bdist_wheel")
     asset = client.get(wheel["url"])
     asset.raise_for_status()
     if hashlib.sha256(asset.content).hexdigest() != wheel["digests"]["sha256"]:
-        raise ValueError("AKShare wheel digest mismatch")
+        raise ValueError(f"{package} wheel digest mismatch")
     with ZipFile(io.BytesIO(asset.content)) as archive:
-        tree = ast.parse(archive.read("akshare/__init__.py"))
+        tree = ast.parse(archive.read(f"{package}/__init__.py"))
     exports = {
         alias.asname or alias.name: {"module": node.module}
         for node in tree.body
@@ -123,9 +125,21 @@ def _akshare(client):
         ):
             names = ast.literal_eval(node.value)
             exports = {name: exports.get(name, {}) for name in names}
-    if "fund_etf_hist_sina" not in exports or "stock_zh_a_hist_sina" not in exports:
+    return exports, f"https://pypi.org/project/{package}/{release['info']['version']}/"
+
+
+def _akshare(client):
+    exports, origin = _sdk_exports(client, "akshare")
+    if not {"fund_etf_hist_sina", "stock_zh_a_hist_sina"}.issubset(exports):
         raise ValueError("AKShare public SDK interface not recognized")
-    return exports, "https://pypi.org/project/akshare/" + release["info"]["version"] + "/"
+    return exports, origin
+
+
+def _baostock(client):
+    exports, origin = _sdk_exports(client, "baostock")
+    if not {"query_history_k_data_plus", "query_dividend_data", "query_adjust_factor"}.issubset(exports):
+        raise ValueError("BaoStock public SDK interface not recognized")
+    return {key: value for key, value in exports.items() if key.startswith("query_")}, origin
 
 
 def _qmt(client):
@@ -140,7 +154,24 @@ def _qmt(client):
     return {n: {"url": QMT_DOC} for n in sorted(methods)}, QMT_DOC
 
 
-COLLECTORS = {"tushare": _tushare, "akshare": _akshare, "qmt": _qmt}
+COLLECTORS = {
+    "tushare": _tushare,
+    "akshare": _akshare,
+    "qmt": _qmt,
+    "baostock": _baostock,
+    "sina": sina,
+    "eastmoney": eastmoney,
+    "tdx": tdx,
+}
+
+
+def source_declarations():
+    result = {}
+    for definition in ProviderRegistry.builtin().definitions:
+        path = files("doridata.providers").joinpath(definition.name, "upstream.toml")
+        with path.open("rb") as stream:
+            result[definition.name] = tomllib.load(stream)
+    return result
 
 
 def baseline():
@@ -150,11 +181,33 @@ def baseline():
 def implemented():
     return {
         d.name: {
-            p.dataset: {"endpoint": p.endpoint, "upstream": d.origin, "access": "standard_and_native"}
+            p.dataset: {
+                **asdict(p),
+                "upstream": d.origin,
+                "access": "standard_and_native",
+                "parser_version": d.parser_version,
+            }
             for p in d.products
         }
         for d in ProviderRegistry.builtin().definitions
     }
+
+
+def public_scope(spec):
+    return {
+        "maintenance": spec.get("maintenance", "automatic"),
+        **{
+            key: spec[key]
+            for key in ("origin", "evidence", "scope", "access", "history", "reviewed_on")
+            if key in spec
+        },
+    }
+
+
+def _definition(value):
+    if value is None:
+        return None
+    return {k: v for k, v in value.items() if k != "reviewed_on"}
 
 
 def changes(before, after):
@@ -162,9 +215,30 @@ def changes(before, after):
     for source in sorted(before["sources"].keys() | after["sources"].keys()):
         old = before["sources"].get(source, {}).get("entries", {})
         new = after["sources"].get(source, {}).get("entries", {})
+        prior = before["sources"].get(source, {}).get("scope")
+        current = after["sources"].get(source, {}).get("scope")
+        if _definition(prior) != _definition(current):
+            result.append(
+                {
+                    "source": source,
+                    "id": "@scope",
+                    "kind": "changed" if prior and current else ("added" if current else "removed"),
+                    "before": prior,
+                    "after": current,
+                }
+            )
         for key in sorted(old.keys() | new.keys()):
-            if old.get(key) != new.get(key):
-                result.append({"source": source, "id": key, "before": old.get(key), "after": new.get(key)})
+            if _definition(old.get(key)) != _definition(new.get(key)):
+                kind = "added" if key not in old else "removed" if key not in new else "changed"
+                result.append(
+                    {
+                        "source": source,
+                        "id": key,
+                        "kind": kind,
+                        "before": old.get(key),
+                        "after": new.get(key),
+                    }
+                )
     return result
 
 
@@ -173,6 +247,17 @@ def refresh(before, client, *, collectors=None, checked_at=None):
         raise ValueError("Unsupported catalog snapshot")
     now = checked_at or datetime.now(UTC).isoformat(timespec="seconds")
     sources = before["sources"].copy()
+    declarations = source_declarations() if collectors is None else {}
+    for source, spec in declarations.items():
+        if not spec.get("products") or spec.get("maintenance") != "manual":
+            continue
+        sources[source] = {
+            "origin": spec["origin"],
+            "checked_at": now,
+            "last_success": spec["reviewed_on"],
+            "state": "reviewed" if spec["reviewed_on"][:7] == now[:7] else "review_due",
+            "entries": _reviewed_entries(spec),
+        }
     for source, collect in (COLLECTORS if collectors is None else collectors).items():
         previous = sources.get(source, {"entries": {}, "last_success": None})
         try:
@@ -182,6 +267,7 @@ def refresh(before, client, *, collectors=None, checked_at=None):
         except (httpx.HTTPError, ValueError, KeyError, StopIteration, BadZipFile, SyntaxError) as exc:
             sources[source] = {**previous, "checked_at": now, "state": "stale", "error": type(exc).__name__}
         else:
+            entries.update(_reviewed_entries(declarations.get(source, {})))
             sources[source] = {
                 "origin": origin,
                 "checked_at": now,
@@ -189,7 +275,20 @@ def refresh(before, client, *, collectors=None, checked_at=None):
                 "state": "observed",
                 "entries": entries,
             }
+    for name, spec in declarations.items():
+        sources[name] = {**sources[name], "scope": public_scope(spec)}
     return {"schema": SCHEMA, "revision": now, "sources": sources}
+
+
+def _reviewed_entries(spec):
+    return {
+        product["id"]: {k: v for k, v in product.items() if k != "id"}
+        | {
+            "kind": "reviewed_product",
+            "reviewed_on": spec["reviewed_on"],
+        }
+        for product in spec.get("products", ())
+    }
 
 
 def main(argv=None):
@@ -205,6 +304,11 @@ def main(argv=None):
         "revision": after["revision"],
         "changes": changes(before, after),
         "unverified": [s for s, v in after["sources"].items() if v["state"] == "stale"],
+        "manual_review_due": [
+            {"source": source, "reviewed_on": spec["reviewed_on"], "origin": spec["origin"]}
+            for source, spec in source_declarations().items()
+            if spec.get("reviewed_on") and spec["reviewed_on"][:7] != after["revision"][:7]
+        ],
         "installed": implemented(),
     }
     for path, value in ((args.output, after), (args.diff, report)):

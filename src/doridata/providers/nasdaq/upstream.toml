@@ -1,0 +1,80 @@
+# Public scope of this source. Account and terminal observations stay with the caller.
+origin = "https://www.nasdaq.com/market-activity"
+evidence = "Nasdaq Market Activity 与 Global Index Watch"
+scope = "人工核对美国市场产品导航和已接入的三种历史行情。"
+access = "公开页面、报价服务与指数服务分别核实，拒绝访问需保留实际回执。"
+history = "按证券或指数、产品及请求区间核实。"
+reviewed_on = "2026-12-04"
+maintenance = "manual"
+
+[[products]]
+id = "quote_etf"
+name = "美国 ETF 历史报价"
+url = "https://www.nasdaq.com/market-activity/etf/kweb/historical"
+market = "US"
+frequency = "1d"
+detail = "ETF 报价历史含成交量，实际可读窗口以请求回执为准。"
+
+[[products]]
+id = "quote_index"
+name = "美国指数历史报价"
+url = "https://www.nasdaq.com/market-activity/index/ndx/historical"
+market = "US"
+frequency = "1d"
+detail = "按指数与纽约交易日查询。"
+
+[[products]]
+id = "giw"
+name = "Global Index Watch 指数历史"
+url = "https://indexes.nasdaqomx.com/Index/History/NDX"
+market = "per index"
+frequency = "1d"
+detail = "本产品交付最高、最低和收盘。"
+
+[[products]]
+id = "web:stocks"
+name = "股票报价"
+url = "https://www.nasdaq.com/market-activity"
+market = "US"
+frequency = "unspecified"
+detail = "美国市场活动导航中的品类，按具体产品另查历史及访问条件。"
+
+[[products]]
+id = "web:options"
+name = "期权"
+url = "https://www.nasdaq.com/market-activity"
+market = "US"
+frequency = "unspecified"
+detail = "美国市场活动导航中的品类，按具体产品另查历史及访问条件。"
+
+[[products]]
+id = "web:funds"
+name = "共同基金"
+url = "https://www.nasdaq.com/market-activity"
+market = "US"
+frequency = "unspecified"
+detail = "美国市场活动导航中的品类，按具体产品另查历史及访问条件。"
+
+[[products]]
+id = "web:ipo"
+name = "IPO 日历"
+url = "https://www.nasdaq.com/market-activity"
+market = "US"
+frequency = "unspecified"
+detail = "美国市场活动导航中的品类，按具体产品另查历史及访问条件。"
+
+[[products]]
+id = "web:earnings"
+name = "财报日历"
+url = "https://www.nasdaq.com/market-activity"
+market = "US"
+frequency = "unspecified"
+detail = "美国市场活动导航中的品类，按具体产品另查历史及访问条件。"
+
+[[products]]
+id = "web:dividends"
+name = "分红日历"
+url = "https://www.nasdaq.com/market-activity"
+market = "US"
+frequency = "unspecified"
+detail = "美国市场活动导航中的品类，按具体产品另查历史及访问条件。"

@@ -1,0 +1,6 @@
+# Public scope of this source. Account and terminal observations stay with the caller.
+origin = "https://akshare.akfamily.xyz/data/index.html"
+evidence = "发行 SDK 的公开导出"
+scope = "按已校验的发行包列出导出名。数据字典另按业务品类组织。"
+access = "安装 SDK，访问条件取决于实际数据上游。"
+history = "各导出对应不同上游，未公布统一起点。"

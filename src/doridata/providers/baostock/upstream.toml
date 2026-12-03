@@ -1,0 +1,9 @@
+# Public scope of this source. Account and terminal observations stay with the caller.
+origin = "https://baostock.com/api/"
+evidence = "发行 SDK 的查询函数"
+scope = "读取官方发行包中的 query_ 导出，包含行情、证券名录、财务、公司行动与宏观数据。"
+access = "SDK 会话及供应商访问规则适用。"
+history = "按接口、证券和频率核实。"
+
+[bindings]
+"query_history_k_data_plus:3" = "query_history_k_data_plus"

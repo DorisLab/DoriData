@@ -1,0 +1,15 @@
+# Public scope of this source. Account and terminal observations stay with the caller.
+origin = "https://quote.eastmoney.com/center/"
+evidence = "行情中心与数据中心的门户导航"
+scope = "提取行情和数据导航中的栏目，另列已接入的历史日线。"
+access = "公开网页与付费终端有不同访问条件，网页接口配额未核实。"
+history = "按证券与品类核实。"
+reviewed_on = "2026-12-04"
+
+[[products]]
+id = "kline:101:fqt=0"
+name = "沪深股票、ETF 不复权日 K 线"
+url = "https://quote.eastmoney.com/sh600519.html"
+market = "SH,SZ"
+frequency = "1d"
+detail = "已接入日线参数；交易日、返回标识和成交量单位由适配器核对。"

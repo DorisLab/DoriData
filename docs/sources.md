@@ -9,21 +9,37 @@
 
 ## 查询来源与月度变更
 
-三个来源共用一份 [DoriData 上游清单](../src/doridata/data/upstream.json)。按下面的命令可单独查看一个来源，`upstream.entries` 列出该来源的条目，`installed` 列出当前版本提供的适配器。每次月度核对的原始清单和差异在运行页的 **Artifacts → provider-catalog-review** 中。[月度核对记录](https://github.com/DorisLab/DoriData/actions/workflows/catalog.yml)
+0.5.0 收录的十个来源共用一份 [DoriData 上游清单](../src/doridata/data/upstream.json)。按下面的命令可单独查看一个来源，`upstream.entries` 列出该来源的条目，`installed` 列出当前版本提供的适配器。每次月度核对的原始清单和差异在运行页的 **Artifacts → provider-catalog-review** 中。[月度核对记录](https://github.com/DorisLab/DoriData/actions/workflows/catalog.yml)
 
 | 来源 | 核对范围和官方入口 | 查看已安装版本的清单 |
 | --- | --- | --- |
 | Tushare | 按数据接口总目录左侧树采集各级分类和文档页。查看积分、频次和单独授权时再查权限表。[官方品类目录](https://tushare.pro/document/2) · [权限表](https://tushare.pro/document/1?doc_id=290) | `doridata catalog --source tushare` |
 | AKShare | 随包快照记录 1.20.73 发行包的 967 个公开导出名。按业务品类浏览可看官方数据字典。[数据字典](https://akshare.akfamily.xyz/data/index.html) · [对应发行包](https://pypi.org/project/akshare/1.20.73/) | `doridata catalog --source akshare` |
 | QMT | 随包快照记录迅投 XtData 行情文档中识别出的 50 个方法。可读取的证券、频率和历史区间取决于终端。[XtData 行情文档](https://dict.thinktrader.net/nativeApi/xtdata.html) | `doridata catalog --source qmt` |
+| BaoStock | 从校验 SHA-256 的官方发行包读取 26 个查询函数。[发行包](https://pypi.org/project/baostock/0.9.4/) | `doridata catalog --source baostock --search profit` |
+| 新浪财经 | 核对行情导航和已适配的沪深日线入口。[行情中心](https://vip.stock.finance.sina.com.cn/mkt/) | `doridata catalog --source sina` |
+| 东方财富 | 核对行情、数据两组导航和已适配的 K 线入口。[行情中心](https://quote.eastmoney.com/center/) | `doridata catalog --source eastmoney` |
+| 通达信 | 核对 TdxQuant 行情及财务方法，并登记盘后下载和本地日线文件范围。[数据下载](https://www.tdx.com.cn/article/vipdata.html) | `doridata catalog --source tdx` |
+| 腾讯自选股 | 按月人工核对官网公开的市场范围和已适配的日线产品。[产品说明](https://www.fitgroup.com/business?module=invest-finance&title=securitiesInvest&type=inPage) | `doridata catalog --source tencent` |
+| Yahoo Finance | 按月人工核对历史价格、分红、拆分和标的研究等官网产品。[历史行情帮助](https://help.yahoo.com/kb/SLN2311.html) | `doridata catalog --source yahoo` |
+| Nasdaq | 按月人工核对美国市场产品导航、ETF 和指数报价历史及 GIW 指数历史。[Market Activity](https://www.nasdaq.com/market-activity) · [Global Index Watch](https://indexes.nasdaqomx.com/Index/History/NDX) | `doridata catalog --source nasdaq` |
 
 2026-12-04 核对的 Tushare 总目录有 15 个一级分类，共 316 个导航节点，其中 38 个带子项，278 个为末级文档。记录按 `doc:` 编号，用 `parents` 保留所属分类。12 个重点文档另有字段明细，覆盖现有适配器使用的 9 个接口。权限表的 28 条记录以 `access:` 开头。已发布的 0.4.0 保存的是上一份快照，其中 313 条为文档链接，29 条来自权限表，含一行误收的表头。[0.4.0 随包清单](https://github.com/DorisLab/DoriData/blob/v0.4.0/src/doridata/data/upstream.json)
 
-0.4.0 的适配器注册表包含 10 个来源、16 个数据集、34 个来源与数据集组合。BaoStock、新浪、腾讯、东方财富、Yahoo、通达信和 Nasdaq 的 `registered_only` 表示目前只登记了适配器覆盖的范围。
+0.5.0 提供 16 个标准数据集、34 个来源与数据集组合。查询结果的 `scope` 给出核对方法、官方依据、权限和历史覆盖边界，`upstream.entries` 给出供应商已公布的内容。每条的 `installed_datasets` 列出本版可直接读取的数据集，空列表表示该条目尚无对应适配器。`installed` 含实际接口、市场、频率、标准字段、原始单位和版本。`local.products` 给出指定环境最近一次结果以及最近一次成功样本，两者都含业务区间和观察时间。
 
-查询自己的账号或终端时，用 `doridata doctor` 指定来源、产品、证券和日期。预检检查本地配置，实际请求的回执记录该样本取到了什么。Tushare 将 A 股历史分钟列为单独授权。0.4.0 的 A 股一分钟适配器使用 QMT，终端能提供多早的数据，要按所需证券和区间实测。[Tushare 独立权限表](https://tushare.pro/document/1?doc_id=290)
+例如，要查 A 股历史分钟，可以先离线查两个来源，再在自己的 QMT 上主动读取一个交易日。默认仅查询公开清单；指定本地 SQLite 路径后才会保存实测，`--environment` 填自定的非敏感环境名。
 
-每月 GitHub Actions 对最近随包基线执行契约测试并生成两个审阅文件。也可运行 `python -m doridata.discovery --output upstream.json --diff changes.json`，用 `--previous` 指定最近已复核快照。差异列出来源、接口标识和前后值。抓取失败的来源保留最近成功记录并标为待核实。维护者审核报告、发布带修订时间的快照，再决定需要增补的适配器。账号实测和原始私有响应留在调用方。
+```console
+doridata catalog --dataset cn.stock.minute
+doridata catalog --source tushare --search 历史分钟
+doridata doctor --source qmt --dataset cn.stock.minute --symbol 600519.SH --asset stock --start 2026-12-02 --end 2026-12-02 --observations access.sqlite --environment terminal-a
+doridata catalog --dataset cn.stock.minute --observations access.sqlite --environment terminal-a
+```
+
+Tushare 对 A 股历史分钟单列授权，当前一分钟适配来自 QMT。成功样本只证明所列证券、日期及返回时段。缺凭据或本地已声明权限不足属于预检，供应商拒绝、限流、空表和传输故障分别记录。未测试的环境显示 `untested`。调用方可以通过 `ConfiguredClient(profile, observations=store)` 记录正常采集，也可以对已有的 `DataResult` 调用 `store.remember_result(result)`。存储按“环境＋来源＋数据集＋接口”只保留最近一次尝试和最近一次成功，账号凭据、报价正文及请求明细均由调用方另行管理。[历史分钟授权](https://tushare.pro/document/1?doc_id=290)
+
+每月 GitHub Actions 从最近随包基线生成 `upstream.json` 和 `changes.json`。本地运行 `python -m doridata.discovery --output upstream.json --diff changes.json`，可用 `--previous` 指定已复核快照。七个来源自动核对，三个人工来源及自动来源中的手工补充条目由维护者依据各来源的 `upstream.toml` 复核、更新日期。抓取失败列入 `unverified` 并保留上次成功内容。跨月到期的手工部分列入 `manual_review_due`。差异区分新增、撤下和内容变更，单纯复核日期更新不计作接口变化。[月度核对及下载](https://github.com/DorisLab/DoriData/actions/workflows/catalog.yml)
 
 精确证券日补采可用 `doridata.providers.tushare.exact.collect_daily_keys`。传入证券日集合及 `DailyFeed(Tushare(account))`，通过 `on_page` 保存原始页回执，按每个证券日的状态检查缺报、额度等待、重复和解析失败。调用方可独立核价并决定入库。
 

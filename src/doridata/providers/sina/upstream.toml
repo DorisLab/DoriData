@@ -1,0 +1,15 @@
+# Public scope of this source. Account and terminal observations stay with the caller.
+origin = "https://vip.stock.finance.sina.com.cn/mkt/"
+evidence = "行情中心导航"
+scope = "登记新浪行情中心的市场导航和已核对的历史 K 线产品。门户栏目只说明网页覆盖范围。"
+access = "公开网页按实际响应可用，程序化调用额度未核实。"
+history = "全市场统一起点未知。"
+reviewed_on = "2026-12-04"
+
+[[products]]
+id = "CN_MarketDataService.getKLineData"
+name = "沪深股票、ETF 未复权日 K 线"
+url = "https://finance.sina.com.cn/realstock/company/sh600519/nc.shtml"
+market = "SH,SZ"
+frequency = "1d"
+detail = "现有适配器按最近 1023 根请求。门户未给出完整历史起点。"

@@ -10,6 +10,7 @@ from functools import partial
 
 import anyio
 
+from .access_observations import observed_bounds
 from .client import Client, run_context
 from .config.profile import ConfigurationError, Profile
 from .contracts.records import DataResult
@@ -39,6 +40,7 @@ class ConfiguredClient:
         http=None,
         evidence=None,
         journal=None,
+        observations=None,
         provider_options=None,
     ):
         self._profile = profile.model_copy(deep=True)
@@ -82,6 +84,7 @@ class ConfiguredClient:
         )
         self._client = Client(providers, evidence=evidence, registry=self.registry, http=self.http)
         self.providers = self._client.providers
+        self.observations = observations
         self.evidence, self.journal = evidence, journal
         self.planner = Planner(profile, self.registry, self.providers)
 
@@ -135,6 +138,8 @@ class ConfiguredClient:
         )
         if self.journal is not None:
             self.journal.remember(result, restriction)
+        if self.observations is not None:
+            self.observations.remember_result(result)
         return result
 
     async def acollect(self, request, *, sources=None):
@@ -188,38 +193,52 @@ class ConfiguredClient:
         if product is None:
             raise ValueError("No such product")
         eligibility = self.planner.eligibility(name, product, request.instrument)
-        if eligibility != "eligible":
-            return {"preflight": eligibility, "attempts": (), "rows": 0, "status": eligibility}
         with run_context() as run_id:
-            if request.dataset.endswith(".daily"):
-                attempt = self.observe(request.instrument, name, require_volume=False).attempt
-                return {
-                    "run_id": run_id,
-                    "preflight": eligibility,
-                    "attempts": (attempt,),
-                    "rows": attempt.rows,
-                    "status": attempt.status,
-                }
-            plan = self.planner.plan(request)
-            plan.update(
-                candidates=[
-                    {
-                        "source": name,
-                        "origin": self.registry.get(name).origin,
-                        "endpoint": product.endpoint,
-                        "eligibility": eligibility,
-                    }
-                ],
-                field_routes={},
-            )
-            result = collect_facts(self, request, plan, run_id)
-            return {
+            attempts, rows, status = (), 0, eligibility
+            first = last = None
+            if eligibility == "eligible":
+                if request.dataset.endswith(".daily"):
+                    attempt = self.observe(request.instrument, name, require_volume=False).attempt
+                    attempts, rows, status = (attempt,), attempt.rows, attempt.status
+                    first = attempt.first_session.isoformat() if attempt.first_session else None
+                    last = attempt.last_session.isoformat() if attempt.last_session else None
+                else:
+                    plan = self.planner.plan(request)
+                    plan.update(
+                        candidates=[
+                            {
+                                "source": name,
+                                "origin": self.registry.get(name).origin,
+                                "endpoint": product.endpoint,
+                                "eligibility": eligibility,
+                            }
+                        ],
+                        field_routes={},
+                    )
+                    result = collect_facts(self, request, plan, run_id)
+                    attempts, rows, status = result.attempts, len(result.rows), result.status
+                    first, last = observed_bounds(result.rows)
+            receipt = {
                 "run_id": run_id,
                 "preflight": eligibility,
-                "attempts": result.attempts,
-                "rows": len(result.rows),
-                "status": result.status,
+                "attempts": attempts,
+                "rows": rows,
+                "status": status,
+                "observed_at": datetime.now(UTC).isoformat(),
+                "observed_from": first,
+                "observed_to": last,
             }
+            if (
+                name == "tushare"
+                and eligibility == "not_entitled"
+                and not self.providers[name].account.token
+            ):
+                receipt["access_reason"] = "missing_credential"
+            if self.observations is not None:
+                self.observations.remember_probe(
+                    request, name, product.endpoint, receipt, self._profile.revision
+                )
+            return receipt
 
     def pro_bar(self, instrument, *, adjustment):
         """Run the vendor SDK's stock daily calculation and return (frame, original-input receipts)."""

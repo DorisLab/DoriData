@@ -1,5 +1,6 @@
 """DoriData public daily-bar API."""
 
+from .access_observations import ObservationStore
 from .archive import RunArchive
 from .backtest import SessionFacts, doribt_records
 from .catalog import Capability, capabilities
@@ -11,6 +12,7 @@ from .contracts.records import DataQuery, DataResult, Fact, FieldOrigin
 from .direct import NativePage, ReadResult, read
 from .journal import FactJournal
 from .model import Bar, Query, SourceError
+from .provider_catalog import provider_catalog
 from .providers.registry import ProviderRegistry
 from .quota import Budget, RateLimiter
 from .runtime import ConfiguredClient
@@ -51,6 +53,7 @@ __all__ = [
     "FieldSpec",
     "NativePage",
     "Observation",
+    "ObservationStore",
     "Policy",
     "Product",
     "Profile",
@@ -76,5 +79,6 @@ __all__ = [
     "capabilities",
     "doribt_records",
     "parse_tushare_daily",
+    "provider_catalog",
     "read",
 ]

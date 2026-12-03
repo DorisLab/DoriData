@@ -113,6 +113,18 @@ def read(
     )
 
 
+def single_source_profile(source, env):
+    provider_settings = {}
+    if source == "tushare":
+        ts = {"points": int(env.get("TUSHARE_POINTS", "120"))}
+        if env.get("TUSHARE_ENDPOINTS"):
+            ts["endpoints"] = tuple(
+                name.strip() for name in env["TUSHARE_ENDPOINTS"].split(",") if name.strip()
+            )
+        provider_settings["tushare"] = ts
+    return Profile.model_validate({"providers": provider_settings})
+
+
 def _read(
     dataset,
     *,
@@ -143,15 +155,7 @@ def _read(
     if start is None or end is None:
         raise ValueError("Supply start and end, or a financial report_period")
     if profile is None:
-        provider_settings = {}
-        if source == "tushare":
-            ts = {"points": int(env.get("TUSHARE_POINTS", "120"))}
-            if env.get("TUSHARE_ENDPOINTS"):
-                ts["endpoints"] = tuple(
-                    name.strip() for name in env["TUSHARE_ENDPOINTS"].split(",") if name.strip()
-                )
-            provider_settings["tushare"] = ts
-        profile = Profile.model_validate({"providers": provider_settings})
+        profile = single_source_profile(source, env)
     elif profile.datasets or profile.scopes:
         raise ValueError(
             "For governed selection use ConfiguredClient.collect; read accepts provider settings only"

@@ -20,6 +20,8 @@ factors = read("cn.stock.adjustment", source="tushare", symbol="600519.SH",
 
 `rows` 含标准字段和来源，`attempts` 说明空表、权限、限额或解析问题。默认交付实际返回的交易日，传入 `expected_sessions` 可检查完整窗口。`include_raw=True` 保留同次响应的原始记录和分页正文。分钟例子按上海时间筛选标准行，原始页保留终端返回的整页。用 `doridata describe --source tushare` 查本版实现的字段和单位，用 `doridata catalog --source tushare` 查随包发布的上游目录、权限依据和核对日期。[上游清单](src/doridata/data/upstream.json) · [分来源入口与月度记录](docs/sources.md#查询来源与月度变更)
 
+想查某个数据品类，可以用 `doridata catalog --dataset cn.stock.minute` 同时看到各来源的公开条目和本版适配。用 `doridata doctor` 在自己的账号或终端试取样本后，还可以查看同一产品的实际返回范围。Python 入口为 `provider_catalog(dataset="cn.stock.minute", observations=ObservationStore("access.sqlite", "terminal-a"))`。[十个来源的范围与实测示例](docs/sources.md#查询来源与月度变更)
+
 ## 美国指数与 ETF 历史
 
 同一入口可直接选择 Nasdaq 报价历史或 Global Index Watch。查询首尾均为市场日期。报价历史返回供应商四价和可用成交量。GIW 指数历史返回最高、最低、收盘，原件没有开盘和成交量。查阅供应商能力可运行 `doridata describe --source nasdaq`。
