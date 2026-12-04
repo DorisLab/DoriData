@@ -21,7 +21,7 @@ DoriData 内置 10 个来源，可直接读取 16 个标准数据集。下表列
 
 用 `doridata describe --source tushare` 查看已接入字段和单位，或用 `doridata catalog --dataset cn.stock.minute` 查某个数据集的来源、上游公开目录与权限说明。利率序列由另行安装的插件提供。[来源、额度与实采记录](https://github.com/DorisLab/DoriData/blob/main/docs/sources.md) · [利率插件示例](#查询利率)
 
-境内指数查询使用 `Query.daily(symbol, start, end, asset="index")`。当前识别上证 `000xxx.SH`、深证 `399xxx.SZ`、`970xxx.SZ`、`980xxx.SZ`、北证 `899xxx.BJ` 和六位数字或 H 加五位数字的 `.CSI` 标识。可用数据品类和来源由已安装的适配器声明。
+境内指数查询使用 `Query.daily(symbol, start, end, asset="index")`。当前识别上证 `000xxx.SH`、深证 `399xxx.SZ`、`970xxx.SZ`、`980xxx.SZ`、北证 `899xxx.BJ` 、六位数字或 H 加五位数字的 `.CSI` 标识，以及六位数字的申万 `.SI` 标识。可用数据品类和来源由已安装的适配器声明。
 
 ## 直接读一个来源
 

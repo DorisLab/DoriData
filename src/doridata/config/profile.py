@@ -149,7 +149,7 @@ class Scope(Settings):
                 if self.market.lower() != region or not product.startswith("index."):
                     raise ValueError("Asian index market must match the dataset region")
             elif self.market not in ("SH", "SZ", "BJ", "US") and not (
-                self.market == "CSI" and region == "cn" and product.startswith("index.")
+                self.market in ("CSI", "SI") and region == "cn" and product.startswith("index.")
             ):
                 raise ValueError("Market does not apply to this dataset")
         if self.start and self.end and self.start > self.end:

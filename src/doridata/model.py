@@ -60,7 +60,7 @@ class Query:
                 raise ValueError("Use a provider index identifier with an Asian market suffix")
         elif self.asset == "index":
             if not re.fullmatch(
-                r"(?:000[0-9]{3}\.SH|(?:399|970|980)[0-9]{3}\.SZ|899[0-9]{3}\.BJ|(?:[0-9]{6}|H[0-9]{5})\.CSI)",
+                r"(?:000[0-9]{3}\.SH|(?:399|970|980)[0-9]{3}\.SZ|899[0-9]{3}\.BJ|(?:[0-9]{6}|H[0-9]{5})\.CSI|[0-9]{6}\.SI)",
                 self.symbol,
             ):
                 raise ValueError("Use a supported domestic index identifier and its registered suffix")

@@ -7,6 +7,8 @@ from dataclasses import replace
 from datetime import date
 from unittest.mock import patch
 
+import pytest
+
 from doridata import (
     ConfiguredClient,
     DataQuery,
@@ -192,3 +194,13 @@ class DirectoryTests(unittest.TestCase):
             Scope(dataset=dataset, market="HK", rule={"primary": "example"})
         with self.assertRaises(ValueError):
             Query.daily("GC", DAY, DAY, asset="future")
+
+
+def test_shenwan_symbols_apply_to_the_domestic_index_product():
+    query = Query.daily("801010.SI", DAY, DAY, asset="index")
+    assert query.market == "SI" and query.region == "cn"
+    Scope(dataset="cn.index.levels", market="SI", rule={"primary": "shenwan"})
+    with pytest.raises(ValueError):
+        Scope(dataset="cn.stock.daily", market="SI", rule={"primary": "shenwan"})
+    with pytest.raises(ValueError):
+        Query.daily("801010.SI", DAY, DAY, asset="stock")
