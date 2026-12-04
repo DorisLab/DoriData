@@ -4,7 +4,7 @@ DoriData 是 Python 多源金融数据连接器，覆盖境内股票和场内 ET
 
 ## 数据源与覆盖范围
 
-0.5.2 内置 10 个来源，可直接读取 16 个标准数据集。下表列出各适配器已接入的数据和取数条件。
+DoriData 内置 10 个来源，可直接读取 16 个标准数据集。下表列出各来源能获取的数据和取数条件。
 
 | 数据源（`source`） | 可读取的数据 | 使用条件与覆盖 |
 | --- | --- | --- |
@@ -57,7 +57,7 @@ etf = read("us.etf.quote_history", source="nasdaq", symbol="KWEB.US",
 需要 Python 3.11 或以上版本。基础包包括 HTTPX、AnyIO、Pydantic、Tenacity 与 Tomli-W。以下安装方式额外启用 BaoStock。
 
 ```bash
-python -m pip install "doridata[baostock]==0.5.2"
+python -m pip install "doridata[baostock]"
 ```
 
 ```python
