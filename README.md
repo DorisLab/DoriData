@@ -123,3 +123,23 @@ python -m unittest discover -s tests -v
 ```
 
 离线测试使用合成输入。实采结果及每个渠道的限制见[验收记录](docs/sources.md#首轮样本)。连接器代码采用 [Apache-2.0](LICENSE)。各来源的访问条件和行情使用权按各自约定执行。
+
+
+## 查询利率
+
+利率按发布方的观察日期查询。安装并启用相应插件后，可以像读取其他数据集一样单源取数。下面的 `example_rates`、`CURVE.GB` 和字段 `overnight` 是接入示例，实际名称可用 `doridata catalog --plugin 插件名` 查到。
+
+```python
+from doridata import ProviderRegistry, read
+
+providers = ProviderRegistry.builtin()
+providers.enable_plugin("example_rates")
+result = read("gb.rate.daily", source="example_rates", symbol="CURVE.GB",
+              start="2024-01-02", end="2024-01-05", fields=("overnight",), registry=providers)
+for row in result.rows:
+    print(row.session, row.values["overnight"], row.origins["overnight"].unit)
+```
+
+同一查询可通过 `doridata read --plugin example_rates --source example_rates --asset rate --symbol CURVE.GB --start 2024-01-02 --end 2024-01-05 --fields overnight` 执行。目录声明每个字段的原始单位和交付单位。百分数单位下，`4.25` 表示 4.25%。零和负数都是有效观测，缺报由空值和字段原因表示。
+
+配置路由或归档时可构造 `DataQuery(Query.rate("CURVE.GB", start, end), "gb.rate.daily")`。默认按来源原值交付。调用 `read(..., include_raw=True)` 可访问插件声明的原始页及解码记录，`RunArchive.reparse_product` 可从保存的原件离线复算。公共包提供查询协议，实际序列、期限和来源由安装的提供方声明。

@@ -46,7 +46,7 @@ def collect_facts(client, request, plan, run_id):
             datetime.now(UTC),
         )
 
-    # Non-daily products carry their own keys (report/version, event, or minute).
+    # Observation products declare their own keys (report, event, minute or rate).
     # Join only within the same declared native product and retain every native key.
     entries = plan["candidates"]
     field_routes = plan["field_routes"]
@@ -121,7 +121,7 @@ def collect_facts(client, request, plan, run_id):
                 ("ok", "") if rows else ("observed_empty", "No events returned for this scope")
             )
             if any(row.missing for row in rows):
-                status, message = "partial", "Native event rows could not establish all requested fields"
+                status, message = "partial", "Source observations could not establish all requested fields"
         except EvidenceError:
             raise
         except SourceError as exc:

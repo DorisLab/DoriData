@@ -8,6 +8,7 @@ from pathlib import Path
 
 from ..client import Policy
 from ..config.profile import ConfigIssue, Configuration, ConfigurationError, DatasetRules, WindowRule
+from ..contracts.records import is_price_bar_dataset
 from ..model import SourceError
 from ..version import __version__
 
@@ -63,20 +64,20 @@ class Planner:
             for ref in (rule.primary, *rule.fallback, *rule.compare):
                 if self.resolve(ref, dataset) is None:
                     issue(path, "product_mismatch")
-            if not dataset.endswith(".daily") and (rule.compare or rule.selection == "per_session"):
+            if not is_price_bar_dataset(dataset) and (rule.compare or rule.selection == "per_session"):
                 issue(path, "unsupported_comparison_or_granularity")
 
         for ds, rules in self.profile.datasets.items():
             path = ("datasets", ds)
             if not any(dataset == ds for _, dataset in self.products):
                 issue(path, "unknown_dataset")
-            if rules.groups and not ds.endswith(".daily"):
+            if rules.groups and not is_price_bar_dataset(ds):
                 issue((*path, "groups"), "unsupported_group")
             route(ds, rules.route, (*path, "route"))
             for group, r in rules.groups.items():
                 route(ds, r, (*path, "groups", group))
             for field, r in rules.fields.items():
-                if ds.endswith(".daily") and field in (*PRICES, "session"):
+                if is_price_bar_dataset(ds) and field in (*PRICES, "session"):
                     issue((*path, "fields", field), "atomic_price_group")
                 for ref in r.sources:
                     product = self.resolve(ref, ds)
@@ -112,7 +113,7 @@ class Planner:
 
     def plan(self, request, *, sources=None):
         ds, q = request.dataset, request.instrument
-        is_daily = ds.endswith(".daily")
+        is_daily = is_price_bar_dataset(ds)
         products = {n: p for (n, d), p in self.products.items() if d == ds}
         if not products:
             raise ValueError(f"Unknown dataset {ds}")

@@ -13,6 +13,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from .client import Attempt, Client, Observation, Policy, Result, run_context, select
+from .contracts.records import is_price_bar_dataset
 from .model import Bar, Query
 from .providers.registry import ProviderRegistry
 from .source import Artifact, Capture, EvidenceError
@@ -117,7 +118,7 @@ class RunArchive:
 
         if (
             result.source is None
-            or result.query.dataset.endswith(".daily")
+            or is_price_bar_dataset(result.query.dataset)
             or result.query.as_of is not None
         ):
             raise EvidenceError("Expected a selected live minute, fundamental or event result")

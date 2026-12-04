@@ -133,13 +133,20 @@ class DatasetRules(Settings):
 
 class Scope(Settings):
     dataset: str
-    market: Literal["SH", "SZ", "BJ", "US"] | None = None
+    market: str | None = Field(None, pattern=r"^[A-Z]{2}$")
     start: date | None = None
     end: date | None = None
     rule: WindowRule
 
     @model_validator(mode="after")
     def ordered(self) -> Self:
+        if self.market:
+            region, _, product = self.dataset.partition(".")
+            if product.startswith("rate."):
+                if region != self.market.lower():
+                    raise ValueError("Rate series market must match the dataset region")
+            elif self.market not in ("SH", "SZ", "BJ", "US"):
+                raise ValueError("Market does not apply to this dataset")
         if self.start and self.end and self.start > self.end:
             raise ValueError("Inverted range")
         return self

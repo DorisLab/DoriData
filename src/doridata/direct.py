@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 import os
-from collections.abc import Sequence
+from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from decimal import Decimal
@@ -13,6 +13,7 @@ from .config.profile import Profile
 from .contracts.records import DataAttempt, DataQuery, Fact
 from .model import Basis, Query
 from .providers.qmt.minute import timestamp
+from .providers.registry import ProviderRegistry
 from .providers.tdx.daily import native_day_records
 from .runtime import ConfiguredClient
 from .source import Artifact
@@ -25,10 +26,13 @@ class NativePage:
     page: int
     artifact: Artifact
     body: bytes = field(repr=False)
+    decoder: Callable[[bytes], Iterable[object]] | None = field(default=None, repr=False, compare=False)
 
     @property
     def records(self) -> tuple:
         """Expose source rows in original units. The body also survives malformed schemas."""
+        if self.decoder is not None:
+            return tuple(self.decoder(self.body))
         source, kind = self.artifact.provider, self.artifact.kind
         if kind == "tdx-day-file":
             return tuple(native_day_records(self.body))
@@ -95,8 +99,9 @@ def read(
     expected_sessions: Sequence[str | date] | None = None,
     basis: Basis | None = None,
     profile: Profile | None = None,
+    registry: ProviderRegistry | None = None,
 ) -> ReadResult:
-    """Read a registered stock/ETF product from exactly one channel, with optional same-call native pages."""
+    """Read a registered product from exactly one channel, with optional same-call native pages."""
     return _read(
         dataset,
         source=source,
@@ -110,6 +115,7 @@ def read(
         basis=basis,
         profile=profile,
         env=os.environ,
+        registry=registry,
     )
 
 
@@ -142,10 +148,15 @@ def _read(
     **client_options,
 ):
     parts = dataset.split(".")
-    if len(parts) != 3 or parts[1] not in {"cn": ("stock", "etf"), "us": ("etf", "index")}.get(
-        parts[0], ()
+    if (
+        len(parts) != 3
+        or not parts[2]
+        or (
+            parts[1] != "rate"
+            and parts[1] not in {"cn": ("stock", "etf"), "us": ("etf", "index")}.get(parts[0], ())
+        )
     ):
-        raise ValueError("Expected a registered stock, ETF or index dataset")
+        raise ValueError("Expected a registered stock, ETF, index or rate dataset")
     if isinstance(fields, str) or isinstance(expected_sessions, str):
         raise ValueError("Fields and expected sessions must be sequences")
     if report_period is not None:
@@ -163,7 +174,7 @@ def _read(
     raw = []
 
     def keep(artifact, body):
-        if artifact.kind in {
+        if artifact.kind in decoders or artifact.kind in {
             "http-response",
             "redacted-http-response",
             "sdk-frame",
@@ -172,12 +183,13 @@ def _read(
             "sdk-event-rows",
             "tdx-day-file",
         }:
-            raw.append(NativePage(len(raw) + 1, artifact, body))
+            raw.append(NativePage(len(raw) + 1, artifact, body, decoders.get(artifact.kind)))
 
     client = ConfiguredClient(profile, env=env, evidence=keep if include_raw else None, **client_options)
     spec = client.planner.resolve(source, dataset)
     if spec is None or source != spec[0]:
         raise ValueError(f"No registered {dataset} product for {source}")
+    decoders = client.registry.get(source).native_decoders
     first = last = None
     if parts[2] == "minute":
         first = (
@@ -197,7 +209,7 @@ def _read(
         end,
         asset=parts[1],
         expected_sessions=expected_sessions,
-        basis=basis or ("yahoo_native" if source == "yahoo" else "unadjusted"),
+        basis=basis or ("yahoo_native" if source == "yahoo" and parts[1] != "rate" else "unadjusted"),
     )
     if report_period is not None and (query.start.month, query.start.day) not in (
         (3, 31),

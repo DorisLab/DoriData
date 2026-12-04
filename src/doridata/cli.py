@@ -10,7 +10,7 @@ from dataclasses import asdict, is_dataclass
 from .access_observations import ObservationStore
 from .config.profile import Configuration, ConfigurationError, Profile
 from .contracts.records import DataQuery
-from .direct import single_source_profile
+from .direct import read, single_source_profile
 from .model import Query
 from .provider_catalog import provider_catalog
 from .providers.registry import ProviderRegistry
@@ -41,16 +41,16 @@ def main(argv=None):
     catalog.add_argument("--dataset")
     catalog.add_argument("--search")
     _store_options(catalog)
-    for command in ("validate", "plan", "doctor"):
+    for command in ("validate", "plan", "doctor", "read"):
         p = commands.add_parser(command)
         if command == "doctor":
             _store_options(p)
         p.add_argument("--config", required=command == "validate")
         p.add_argument("--profile", default="free")
         if command != "validate":
-            p.add_argument("--source", required=command == "doctor")
+            p.add_argument("--source", required=command in ("doctor", "read"))
             p.add_argument("--symbol", required=True)
-            p.add_argument("--asset", choices=("stock", "etf", "index"), required=True)
+            p.add_argument("--asset", choices=("stock", "etf", "index", "rate"), required=True)
             p.add_argument("--start", required=True)
             p.add_argument("--end", required=True)
             p.add_argument("--dataset")
@@ -82,15 +82,16 @@ def main(argv=None):
         else:
             if args.config:
                 profile = Configuration.load(args.config).profiles[args.profile]
-            elif args.command == "doctor":
+            elif args.command in ("doctor", "read"):
                 profile = single_source_profile(args.source, os.environ)
             else:
                 profile = Profile()
-            client = ConfiguredClient(
-                profile,
-                registry=registry,
-                observations=_observation_store(args) if args.command == "doctor" else None,
-            )
+            if args.command != "read":
+                client = ConfiguredClient(
+                    profile,
+                    registry=registry,
+                    observations=_observation_store(args) if args.command == "doctor" else None,
+                )
             if args.command == "validate":
                 out = {"status": "ok", "revision": profile.revision}
             else:
@@ -99,13 +100,39 @@ def main(argv=None):
                     args.start,
                     args.end,
                     asset=args.asset,
-                    basis=args.basis or ("yahoo_native" if args.source == "yahoo" else "unadjusted"),
+                    basis=args.basis
+                    or (
+                        "yahoo_native" if args.source == "yahoo" and args.asset != "rate" else "unadjusted"
+                    ),
                 )
                 default_dataset = (
-                    f"us.{q.asset}.quote_history" if q.market == "US" else f"cn.{q.asset}.daily"
+                    f"us.{q.asset}.quote_history"
+                    if q.market == "US" and q.asset != "rate"
+                    else f"{q.region}.{q.asset}.daily"
                 )
                 request = DataQuery(q, args.dataset or default_dataset, tuple(args.fields or ()))
-                if args.command == "doctor":
+                if args.command == "read":
+                    with redirect_stdout(sys.stderr):
+                        result = read(
+                            request.dataset,
+                            source=args.source,
+                            symbol=q.symbol,
+                            start=q.start,
+                            end=q.end,
+                            basis=q.basis,
+                            fields=request.fields,
+                            registry=registry,
+                            profile=profile,
+                        )
+                    out = {
+                        "status": result.status,
+                        "source": result.source,
+                        "dataset": result.dataset,
+                        "run_id": result.run_id,
+                        "rows": result.rows,
+                        "attempts": result.attempts,
+                    }
+                elif args.command == "doctor":
                     # Vendor SDKs may print session banners. Preserve JSON-only stdout for CLI consumers.
                     with redirect_stdout(sys.stderr):
                         out = client.doctor(request, args.source)
@@ -118,7 +145,7 @@ def main(argv=None):
         print(json.dumps({"status": "invalid", "message": str(exc)}), file=sys.stderr)
         return 2
     print(json.dumps(out, ensure_ascii=True, default=lambda v: asdict(v) if is_dataclass(v) else str(v)))
-    return 0 if args.command != "doctor" or out["status"] in ("ok", "observed_empty") else 1
+    return 0 if args.command not in ("doctor", "read") or out["status"] in ("ok", "observed_empty") else 1
 
 
 if __name__ == "__main__":

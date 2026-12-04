@@ -13,7 +13,7 @@ import anyio
 from .access_observations import observed_bounds
 from .client import Client, run_context
 from .config.profile import ConfigurationError, Profile
-from .contracts.records import DataResult
+from .contracts.records import DataResult, is_price_bar_dataset
 from .provider_catalog import provider_catalog
 from .providers.registry import ProviderRegistry
 from .providers.tushare.account import TushareAccount
@@ -128,7 +128,7 @@ class ConfiguredClient:
                 result = DataResult(
                     request, (), (), "no_candidate", plan["revision"], run_id, observed_at=datetime.now(UTC)
                 )
-            elif request.dataset.endswith(".daily"):
+            elif is_price_bar_dataset(request.dataset):
                 result = collect_bars(self, request, plan, run_id, allow_missing_volume=single_source_read)
             else:
                 result = collect_facts(self, request, plan, run_id)
@@ -204,7 +204,7 @@ class ConfiguredClient:
             attempts, rows, status = (), 0, eligibility
             first = last = None
             if eligibility == "eligible":
-                if request.dataset.endswith(".daily"):
+                if is_price_bar_dataset(request.dataset):
                     attempt = self.observe(request.instrument, name, require_volume=False).attempt
                     attempts, rows, status = (attempt,), attempt.rows, attempt.status
                     first = attempt.first_session.isoformat() if attempt.first_session else None

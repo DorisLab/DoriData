@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, field
 
 from ..model import Asset, Basis, Query
@@ -68,6 +68,9 @@ class ProviderDefinition:
     parser_version: str = "1"
     protocol_version: int = 1
     catalog_package: str | None = None
+    native_decoders: Mapping[str, Callable[[bytes], Iterable[object]]] = field(
+        default_factory=dict, repr=False, compare=False
+    )
 
 
 def daily_products(capabilities: tuple[Capability, ...], native: Mapping[str, str]) -> tuple[Product, ...]:

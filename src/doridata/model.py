@@ -1,4 +1,4 @@
-"""Daily-bar contracts. Volume is expressed in shares or ETF units, amount in CNY."""
+"""Instrument queries, numeric values and daily price bars."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from datetime import date
 from decimal import Decimal, InvalidOperation
 from typing import Literal
 
-Asset = Literal["stock", "etf", "index"]
+Asset = Literal["stock", "etf", "index", "rate"]
 Basis = Literal["unadjusted", "yahoo_native"]
 State = Literal["trading", "suspended", "unknown"]
 
@@ -38,7 +38,12 @@ class Query:
     expected_sessions: tuple[date, ...] | None = None
 
     def __post_init__(self) -> None:
-        if self.market == "US":
+        if self.asset == "rate":
+            if not re.fullmatch(r"[A-Z0-9][A-Z0-9._-]{0,31}\.[A-Z]{2}", self.symbol):
+                raise ValueError("Use a series identifier and two-letter market such as CURVE.GB")
+            if self.basis != "unadjusted":
+                raise ValueError("Rates use source-reported values")
+        elif self.market == "US":
             if self.asset not in ("etf", "index") or not re.fullmatch(
                 r"[A-Z][A-Z0-9.-]{0,14}\.US", self.symbol
             ):
@@ -54,7 +59,11 @@ class Query:
             ("SH", "etf"): ("5",),
             ("SZ", "etf"): ("15",),
         }
-        if self.market != "US" and not self.code.startswith(prefixes.get((self.market, self.asset), ())):
+        if (
+            self.asset != "rate"
+            and self.market != "US"
+            and not self.code.startswith(prefixes.get((self.market, self.asset), ()))
+        ):
             raise ValueError("Symbol is outside the supported stock/ETF code families for this market")
         if type(self.start) is not date or type(self.end) is not date or self.end < self.start:
             raise ValueError("Expected an inclusive, ordered date range")
@@ -79,6 +88,22 @@ class Query:
     ) -> Query:
         sessions = None if expected_sessions is None else tuple(day(d) for d in expected_sessions)
         return cls(symbol.upper(), asset, day(start), day(end), basis, sessions)
+
+    @classmethod
+    def rate(
+        cls,
+        symbol: str,
+        start: str | date,
+        end: str | date,
+        *,
+        expected_sessions: tuple[str | date, ...] | None = None,
+    ) -> Query:
+        """Query a source-defined rate series by its inclusive observation dates."""
+        return cls.daily(symbol, start, end, asset="rate", expected_sessions=expected_sessions)
+
+    @property
+    def region(self) -> str:
+        return self.market.lower() if self.asset == "rate" or self.market == "US" else "cn"
 
     @property
     def code(self) -> str:

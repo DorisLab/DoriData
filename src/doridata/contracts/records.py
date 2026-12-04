@@ -1,4 +1,4 @@
-"""Typed requests and observations for minute prices, fundamentals and corporate actions."""
+"""Typed dataset requests, observations and field provenance."""
 
 from __future__ import annotations
 
@@ -13,6 +13,11 @@ from ..source import Artifact
 Scalar: TypeAlias = str | int | Decimal | date | datetime | None
 
 
+def is_price_bar_dataset(dataset: str) -> bool:
+    """Only daily security prices use OHLC routing and bar validation."""
+    return dataset.endswith((".stock.daily", ".etf.daily", ".index.daily"))
+
+
 @dataclass(frozen=True)
 class DataQuery:
     instrument: Query
@@ -21,8 +26,7 @@ class DataQuery:
     as_of: datetime | None = None
 
     def __post_init__(self):
-        region = "us" if self.instrument.market == "US" else "cn"
-        if not self.dataset.startswith(f"{region}.{self.instrument.asset}."):
+        if not self.dataset.startswith(f"{self.instrument.region}.{self.instrument.asset}."):
             raise ValueError("Dataset does not apply to this asset")
         if self.as_of is not None and self.as_of.utcoffset() is None:
             raise ValueError("as_of must include a UTC offset")
