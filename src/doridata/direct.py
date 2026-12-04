@@ -8,10 +8,11 @@ from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, field
 from datetime import date, datetime
 from decimal import Decimal
+from typing import get_args
 
 from .config.profile import Profile
 from .contracts.records import DataAttempt, DataQuery, Fact
-from .model import Basis, Query
+from .model import Asset, Basis, Query
 from .providers.qmt.minute import timestamp
 from .providers.registry import ProviderRegistry
 from .providers.tdx.daily import native_day_records
@@ -90,7 +91,7 @@ def read(
     dataset: str,
     *,
     source: str,
-    symbol: str,
+    symbol: str | None = None,
     start: str | date | None = None,
     end: str | date | None = None,
     report_period: str | date | None = None,
@@ -148,15 +149,12 @@ def _read(
     **client_options,
 ):
     parts = dataset.split(".")
-    if (
-        len(parts) != 3
-        or not parts[2]
-        or (
-            parts[1] != "rate"
-            and parts[1] not in {"cn": ("stock", "etf"), "us": ("etf", "index")}.get(parts[0], ())
-        )
-    ):
-        raise ValueError("Expected a registered stock, ETF, index or rate dataset")
+    if len(parts) != 3 or not parts[2] or parts[1] not in get_args(Asset):
+        raise ValueError("Expected a registered dataset with region, asset and product")
+    if symbol is None:
+        if parts[1] != "directory":
+            raise ValueError("Supply the instrument symbol")
+        symbol = parts[0].upper()
     if isinstance(fields, str) or isinstance(expected_sessions, str):
         raise ValueError("Fields and expected sessions must be sequences")
     if report_period is not None:
@@ -209,7 +207,10 @@ def _read(
         end,
         asset=parts[1],
         expected_sessions=expected_sessions,
-        basis=basis or ("yahoo_native" if source == "yahoo" and parts[1] != "rate" else "unadjusted"),
+        basis=basis
+        or (
+            "yahoo_native" if source == "yahoo" and parts[1] not in ("rate", "directory") else "unadjusted"
+        ),
     )
     if report_period is not None and (query.start.month, query.start.day) not in (
         (3, 31),

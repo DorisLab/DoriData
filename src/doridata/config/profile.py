@@ -133,7 +133,7 @@ class DatasetRules(Settings):
 
 class Scope(Settings):
     dataset: str
-    market: str | None = Field(None, pattern=r"^[A-Z]{2}$")
+    market: str | None = Field(None, pattern=r"^(?:[A-Z]{2}|CSI)$")
     start: date | None = None
     end: date | None = None
     rule: WindowRule
@@ -142,10 +142,12 @@ class Scope(Settings):
     def ordered(self) -> Self:
         if self.market:
             region, _, product = self.dataset.partition(".")
-            if product.startswith("rate."):
-                if region != self.market.lower():
-                    raise ValueError("Rate series market must match the dataset region")
-            elif self.market not in ("SH", "SZ", "BJ", "US"):
+            if product.startswith(("rate.", "directory.")):
+                if region != self.market.lower() or len(self.market) != 2:
+                    raise ValueError("Observation market must match the two-letter dataset region")
+            elif self.market not in ("SH", "SZ", "BJ", "US") and not (
+                self.market == "CSI" and region == "cn" and product.startswith("index.")
+            ):
                 raise ValueError("Market does not apply to this dataset")
         if self.start and self.end and self.start > self.end:
             raise ValueError("Inverted range")

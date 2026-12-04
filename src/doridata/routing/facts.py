@@ -82,6 +82,10 @@ def collect_facts(client, request, plan, run_id):
             keys = set()
             if request.dataset.endswith(".dividends") and name in ("baostock", "tushare"):
                 native = event_versions(native, spec)
+            lineage = {
+                f: provenance(client.registry.get(name), spec, meta[f], started, cap.artifacts)
+                for f in requested
+            }
             for fact in sorted(native, key=lambda f: (f.session, f.key)):
                 if (
                     not fact.key
@@ -93,15 +97,11 @@ def collect_facts(client, request, plan, run_id):
                 keys.add(fact.key)
                 dates.add(fact.session)
                 fields = {f: fact.values[f] for f in requested}
-                lineage = {
-                    f: provenance(client.registry.get(name), spec, meta[f], started, cap.artifacts)
-                    for f in fields
-                }
                 rows.append(
                     replace(
                         fact,
                         values=fields,
-                        origins=lineage,
+                        origins=lineage.copy(),
                         missing={k: v for k, v in fact.missing.items() if k in fields},
                     )
                 )

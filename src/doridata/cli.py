@@ -6,12 +6,13 @@ import os
 import sys
 from contextlib import redirect_stdout
 from dataclasses import asdict, is_dataclass
+from typing import get_args
 
 from .access_observations import ObservationStore
 from .config.profile import Configuration, ConfigurationError, Profile
 from .contracts.records import DataQuery
 from .direct import read, single_source_profile
-from .model import Query
+from .model import Asset, Query
 from .provider_catalog import provider_catalog
 from .providers.registry import ProviderRegistry
 from .routing.plan import describe
@@ -49,8 +50,8 @@ def main(argv=None):
         p.add_argument("--profile", default="free")
         if command != "validate":
             p.add_argument("--source", required=command in ("doctor", "read"))
-            p.add_argument("--symbol", required=True)
-            p.add_argument("--asset", choices=("stock", "etf", "index", "rate"), required=True)
+            p.add_argument("--symbol", help="Instrument identifier, optional for a directory dataset")
+            p.add_argument("--asset", choices=get_args(Asset), required=True)
             p.add_argument("--start", required=True)
             p.add_argument("--end", required=True)
             p.add_argument("--dataset")
@@ -95,19 +96,28 @@ def main(argv=None):
             if args.command == "validate":
                 out = {"status": "ok", "revision": profile.revision}
             else:
+                symbol = args.symbol
+                if args.asset == "directory":
+                    if not args.dataset:
+                        raise ValueError("Supply the directory dataset")
+                    symbol = symbol or args.dataset.split(".", 1)[0]
+                elif not symbol:
+                    raise ValueError("Supply the instrument symbol")
                 q = Query.daily(
-                    args.symbol,
+                    symbol,
                     args.start,
                     args.end,
                     asset=args.asset,
                     basis=args.basis
                     or (
-                        "yahoo_native" if args.source == "yahoo" and args.asset != "rate" else "unadjusted"
+                        "yahoo_native"
+                        if args.source == "yahoo" and args.asset not in ("rate", "directory")
+                        else "unadjusted"
                     ),
                 )
                 default_dataset = (
                     f"us.{q.asset}.quote_history"
-                    if q.market == "US" and q.asset != "rate"
+                    if q.market == "US" and q.asset in ("etf", "index")
                     else f"{q.region}.{q.asset}.daily"
                 )
                 request = DataQuery(q, args.dataset or default_dataset, tuple(args.fields or ()))

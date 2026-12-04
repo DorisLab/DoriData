@@ -146,6 +146,21 @@ python -m unittest discover -s tests -v
 离线测试使用合成输入。实采结果及每个渠道的限制见[验收记录](https://github.com/DorisLab/DoriData/blob/main/docs/sources.md#首轮样本)。连接器代码采用 [Apache-2.0](https://github.com/DorisLab/DoriData/blob/main/LICENSE)。各来源的访问条件和行情使用权按各自约定执行。
 
 
+## 查询整张市场目录
+
+安装并启用提供方插件后，先用 `doridata catalog --plugin 插件名` 查到目录产品名。对形如 `cn.directory.members` 的目录，`read` 从产品名识别地区，只需传入来源和观察日期。返回的每行带成员身份、观察日及字段来源。用 `include_raw=True` 可取得同批原件。以下为插件接入示例。
+
+```python
+from doridata import ProviderRegistry, read
+
+providers = ProviderRegistry.builtin()
+providers.enable_plugin("example_directory")
+result = read("cn.directory.members", source="example_directory",
+              start="2026-01-05", end="2026-01-05", registry=providers)
+```
+
+路由及归档可用 `DataQuery(Query.directory("CN", day), dataset)`。只提供当前目录的来源以实际取得快照的日期为准，查询历史时需有对应观察日的原件。
+
 ## 查询利率
 
 利率按发布方的观察日期查询。安装并启用相应插件后，可以像读取其他数据集一样单源取数。下面的 `example_rates`、`CURVE.GB` 和字段 `overnight` 是接入示例，实际名称可用 `doridata catalog --plugin 插件名` 查到。

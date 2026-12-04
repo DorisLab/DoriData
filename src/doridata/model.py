@@ -8,7 +8,7 @@ from datetime import date
 from decimal import Decimal, InvalidOperation
 from typing import Literal
 
-Asset = Literal["stock", "etf", "index", "rate"]
+Asset = Literal["stock", "etf", "index", "rate", "directory"]
 Basis = Literal["unadjusted", "yahoo_native"]
 State = Literal["trading", "suspended", "unknown"]
 
@@ -38,7 +38,10 @@ class Query:
     expected_sessions: tuple[date, ...] | None = None
 
     def __post_init__(self) -> None:
-        if self.asset == "rate":
+        if self.asset == "directory":
+            if not re.fullmatch(r"[A-Z]{2}", self.symbol) or self.basis != "unadjusted":
+                raise ValueError("Use a two-letter directory region and source-reported values")
+        elif self.asset == "rate":
             if not re.fullmatch(r"[A-Z0-9][A-Z0-9._-]{0,31}\.[A-Z]{2}", self.symbol):
                 raise ValueError("Use a series identifier and two-letter market such as CURVE.GB")
             if self.basis != "unadjusted":
@@ -66,7 +69,7 @@ class Query:
             ("SZ", "etf"): ("15",),
         }
         if (
-            self.asset not in ("rate", "index")
+            self.asset not in ("rate", "index", "directory")
             and self.market != "US"
             and not self.code.startswith(prefixes.get((self.market, self.asset), ()))
         ):
@@ -107,9 +110,14 @@ class Query:
         """Query a source-defined rate series by its inclusive observation dates."""
         return cls.daily(symbol, start, end, asset="rate", expected_sessions=expected_sessions)
 
+    @classmethod
+    def directory(cls, region: str, start: str | date, end: str | date | None = None) -> Query:
+        """Query a whole region's reference observations, optionally over a date range."""
+        return cls(region.upper(), "directory", day(start), day(start if end is None else end))
+
     @property
     def region(self) -> str:
-        return self.market.lower() if self.asset == "rate" or self.market == "US" else "cn"
+        return self.market.lower() if self.asset in ("rate", "directory") or self.market == "US" else "cn"
 
     @property
     def code(self) -> str:
