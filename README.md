@@ -1,5 +1,7 @@
 # DoriData
 
+已安装相应行情产品时，指数查询支持 `.HK`、`.JP`、`.KR`、`.TW` 市场后缀，例如 `KOSPI.KR`。`read()` 的数据集地区须与代码后缀相符。可用产品请查所装版本的来源目录。
+
 DoriData 是 Python 多源金融数据连接器，覆盖境内股票和场内 ETF，以及美国指数和 ETF 的历史行情。可以从免费日线、分红和除权事件开始，按需接入本机终端或持有权限的账号。每次请求保留实际来源和返回范围，日线还可指定独立来源交叉核验。[配置、字段与运行回执](https://github.com/DorisLab/DoriData/blob/main/docs/configuration.md)
 
 ## 数据源与覆盖范围

@@ -11,6 +11,7 @@ from typing import Literal
 Asset = Literal["stock", "etf", "index", "rate", "directory"]
 Basis = Literal["unadjusted", "yahoo_native"]
 State = Literal["trading", "suspended", "unknown"]
+ASIAN_INDEX_MARKETS = ("HK", "JP", "KR", "TW")
 
 
 class SourceError(Exception):
@@ -51,6 +52,9 @@ class Query:
                 r"[A-Z][A-Z0-9.-]{0,14}\.US", self.symbol
             ):
                 raise ValueError("Use a US ETF or index symbol such as KWEB.US or NDX.US")
+        elif self.asset == "index" and self.market in ASIAN_INDEX_MARKETS:
+            if not re.fullmatch(r"[A-Z0-9][A-Z0-9-]{0,14}\.(?:HK|JP|KR|TW)", self.symbol):
+                raise ValueError("Use a provider index identifier with an Asian market suffix")
         elif self.asset == "index":
             if not re.fullmatch(
                 r"(?:000[0-9]{3}\.SH|(?:399|970|980)[0-9]{3}\.SZ|899[0-9]{3}\.BJ|(?:[0-9]{6}|H[0-9]{5})\.CSI)",
@@ -117,7 +121,9 @@ class Query:
 
     @property
     def region(self) -> str:
-        return self.market.lower() if self.asset in ("rate", "directory") or self.market == "US" else "cn"
+        if self.asset in ("rate", "directory") or self.market in ("US", *ASIAN_INDEX_MARKETS):
+            return self.market.lower()
+        return "cn"
 
     @property
     def code(self) -> str:

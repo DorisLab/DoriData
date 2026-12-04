@@ -3,6 +3,7 @@ import json
 import tempfile
 import unittest
 from contextlib import redirect_stdout
+from dataclasses import replace
 from datetime import date
 from unittest.mock import patch
 
@@ -49,7 +50,7 @@ class Example:
 
     def read_facts(self, request, spec, capture):
         data = capture.payload("table", lambda: b'["A","B"]')
-        if spec == INDEX:
+        if request.instrument.asset == "index":
             yield Fact((request.instrument.symbol, str(DAY)), DAY, {"member": "A"})
             return
         for member in json.loads(data):
@@ -127,3 +128,37 @@ class DirectoryTests(unittest.TestCase):
             Query.directory("600519.SH", DAY)
         with self.assertRaises(ValueError):
             read(INDEX.dataset, source="example", start=DAY, end=DAY, registry=self.registry)
+
+    def test_asian_index_direct_queries_and_scopes(self):
+        for symbol, region in (
+            ("HSCEI.HK", "hk"),
+            ("N225.JP", "jp"),
+            ("KOSPI.KR", "kr"),
+            ("TWII.TW", "tw"),
+        ):
+            with self.subTest(symbol=symbol):
+                dataset = f"{region}.index.levels"
+                market = region.upper()
+                registry = ProviderRegistry(
+                    (
+                        ProviderDefinition(
+                            Example.name,
+                            Example.origin,
+                            Example,
+                            products=(replace(INDEX, dataset=dataset, markets=(market,)),),
+                            native_decoders={"table": json.loads},
+                        ),
+                    )
+                )
+                result = read(
+                    dataset, source="example", symbol=symbol, start=DAY, end=DAY, registry=registry
+                )
+                self.assertEqual(result.status, "ok")
+                self.assertEqual(result.rows[0].key, (symbol, str(DAY)))
+                Scope(dataset=dataset, market=market, rule={"primary": "example"})
+        with self.assertRaises(ValueError):
+            Scope(dataset="jp.index.levels", market="HK", rule={"primary": "example"})
+        with self.assertRaises(ValueError):
+            Query.daily("000001.HK", DAY, DAY, asset="stock")
+        with self.assertRaises(ValueError):
+            DataQuery(Query.daily("KOSPI.KR", DAY, DAY, asset="index"), "jp.index.levels")

@@ -16,7 +16,7 @@ from typing import Annotated, Literal, Self
 import tomli_w
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
-from ..model import Query
+from ..model import ASIAN_INDEX_MARKETS, Query
 from ..quota import Budget
 
 EnvRef = Annotated[
@@ -145,6 +145,9 @@ class Scope(Settings):
             if product.startswith(("rate.", "directory.")):
                 if region != self.market.lower() or len(self.market) != 2:
                     raise ValueError("Observation market must match the two-letter dataset region")
+            elif self.market in ASIAN_INDEX_MARKETS:
+                if self.market.lower() != region or not product.startswith("index."):
+                    raise ValueError("Asian index market must match the dataset region")
             elif self.market not in ("SH", "SZ", "BJ", "US") and not (
                 self.market == "CSI" and region == "cn" and product.startswith("index.")
             ):
