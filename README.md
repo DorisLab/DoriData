@@ -1,6 +1,23 @@
 # DoriData
 
-DoriData 是面向 A 股和场内 ETF 的 Python 多源行情连接器。个人可以从免费日线和分红开始。有终端或账号的用户可在同一批请求中读取分钟、估值、因子和财报，按字段追溯来源。[配置、字段与运行回执](docs/configuration.md)
+DoriData 是 Python 多源金融数据连接器，覆盖境内股票和场内 ETF，以及美国指数和 ETF 的历史行情。可以从免费日线、分红和除权事件开始，按需接入本机终端或持有权限的账号。每次请求保留实际来源和返回范围，日线还可指定独立来源交叉核验。[配置、字段与运行回执](https://github.com/DorisLab/DoriData/blob/main/docs/configuration.md)
+
+## 数据源与覆盖范围
+
+DoriData 内置 10 个来源，可直接读取 16 个标准数据集。下表列出各来源能获取的数据和取数条件。
+
+| 数据源（`source`） | 可读取的数据 | 使用条件与覆盖 |
+| --- | --- | --- |
+| 新浪财经 `sina`、腾讯自选股 `tencent`、东方财富 `eastmoney` | 沪深股票、ETF 的未复权日线，含开高低收与成交量。东方财富另有成交额。 | 基础包可直接访问公开接口。新浪最多取最近 1,023 根日线。 |
+| BaoStock `baostock` | 沪深股票、ETF 的未复权日线、交易状态、分红送转与除权因子事件。 | 免费 SDK，安装 `doridata[baostock]`。 |
+| AKShare `akshare` | 沪深股票、ETF 的新浪日线。 | 安装 `doridata[akshare]`。这两个日线接口与新浪直连共用上游，跨源核价时算作同一来源。 |
+| 迅投 QMT `qmt` | 股票、ETF 的未复权日线与 1 分钟行情。股票覆盖沪深及北交所，ETF 覆盖沪深。 | 需要可连接的本机 XtData 终端，历史区间取决于终端已有数据及下载权限。 |
+| Tushare Pro `tushare` | 股票和 ETF 的日线、分红、日复权因子。股票另有每日估值、涨跌停价，以及 EPS、ROE 等财报指标。 | 自备 Token，各接口按账号积分或单独授权开放。 |
+| 通达信 `tdx` | 从本机日线文件读取沪深北股票、沪深 ETF 的开高低收、成交量和成交额。 | 提供 `vipdoc` 目录。ETF 需确认文件的价格倍率和成交量单位。 |
+| Yahoo Finance `yahoo` | 沪深股票、ETF 的 Yahoo 原生口径日线，历史价格包含拆股调整。 | 使用公开 Chart 接口，显式选择 `basis="yahoo_native"`。 |
+| Nasdaq `nasdaq` | 美国 ETF 和指数的历史报价，以及 Global Index Watch 的指数历史。 | 按标的和日期查询。报价历史含四价及可用成交量，GIW 指数历史提供最高、最低和收盘点位。 |
+
+用 `doridata describe --source tushare` 查看已接入字段和单位，或用 `doridata catalog --dataset cn.stock.minute` 查某个数据集的来源、上游公开目录与权限说明。利率序列由另行安装的插件提供。[来源、额度与实采记录](https://github.com/DorisLab/DoriData/blob/main/docs/sources.md) · [利率插件示例](#查询利率)
 
 ## 直接读一个来源
 
@@ -18,9 +35,9 @@ factors = read("cn.stock.adjustment", source="tushare", symbol="600519.SH",
                start="2025-06-17", end="2025-06-20", fields=["adj_factor"])
 ```
 
-`rows` 含标准字段和来源，`attempts` 说明空表、权限、限额或解析问题。默认交付实际返回的交易日，传入 `expected_sessions` 可检查完整窗口。`include_raw=True` 保留同次响应的原始记录和分页正文。分钟例子按上海时间筛选标准行，原始页保留终端返回的整页。用 `doridata describe --source tushare` 查本版实现的字段和单位，用 `doridata catalog --source tushare` 查随包发布的上游目录、权限依据和核对日期。[上游清单](src/doridata/data/upstream.json) · [分来源入口与月度记录](docs/sources.md#查询来源与月度变更)
+`rows` 含标准字段和来源，`attempts` 说明空表、权限、限额或解析问题。默认交付实际返回的交易日，传入 `expected_sessions` 可检查完整窗口。`include_raw=True` 保留同次响应的原始记录和分页正文。分钟例子按上海时间筛选标准行，原始页保留终端返回的整页。用 `doridata describe --source tushare` 查本版实现的字段和单位，用 `doridata catalog --source tushare` 查随包发布的上游目录、权限依据和核对日期。[上游清单](https://github.com/DorisLab/DoriData/blob/main/src/doridata/data/upstream.json) · [分来源入口与月度记录](https://github.com/DorisLab/DoriData/blob/main/docs/sources.md#查询来源与月度变更)
 
-想查某个数据品类，可以用 `doridata catalog --dataset cn.stock.minute` 同时看到各来源的公开条目和本版适配。用 `doridata doctor` 在自己的账号或终端试取样本后，还可以查看同一产品的实际返回范围。Python 入口为 `provider_catalog(dataset="cn.stock.minute", observations=ObservationStore("access.sqlite", "terminal-a"))`。[十个来源的范围与实测示例](docs/sources.md#查询来源与月度变更)
+想查某个数据品类，可以用 `doridata catalog --dataset cn.stock.minute` 同时看到各来源的公开条目和本版适配。用 `doridata doctor` 在自己的账号或终端试取样本后，还可以查看同一产品的实际返回范围。Python 入口为 `provider_catalog(dataset="cn.stock.minute", observations=ObservationStore("access.sqlite", "terminal-a"))`。[十个来源的范围与实测示例](https://github.com/DorisLab/DoriData/blob/main/docs/sources.md#查询来源与月度变更)
 
 ## 美国指数与 ETF 历史
 
@@ -40,7 +57,7 @@ etf = read("us.etf.quote_history", source="nasdaq", symbol="KWEB.US",
 需要 Python 3.11 或以上版本。基础包包括 HTTPX、AnyIO、Pydantic、Tenacity 与 Tomli-W。以下安装方式额外启用 BaoStock。
 
 ```bash
-python -m pip install "doridata[baostock]==0.4.0"
+python -m pip install "doridata[baostock]"
 ```
 
 ```python
@@ -81,12 +98,14 @@ for diff in result.differences:
 
 实采时，两源在这四天的 OHLC 一致。6 月 18 日 BaoStock 的成交量比腾讯多 10 份。默认记录成交量差异，配置 `volume_tolerance=0` 会要求精确一致。价格比较使用绝对容差，默认每股或每份 `0.000001` 元。若发现超出容差的价格冲突，结果为 `conflict`，行情行为空。AKShare 当前的两个适配接口都使用新浪，选源时会识别这个共同上游。
 
+在 DoriBT 中回测沪深股票和 ETF 时，安装 `doribt[doridata]` 可直接使用 `MarketData.from_doridata`。传入独立交易日历、逐日交易事实和历史规则即可生成回测行情。[获取数据](https://dorislab.github.io/DoriBT/guide/data.html) · [快速回测示例](https://dorislab.github.io/DoriBT/guide/quickstart.html)
+
 ## 给数据服务使用
 
 - `client.observe(query, "tushare")` 单独读取指定来源。可查看该来源实际返回的行、缺失日期和验收结果。
 - `client.fetch(query, policy)` 执行选源与核验。各次尝试记录来源、已知上游、UTC 观察时间、耗时、缺失日期和证据摘要。配置了对照源后，至少需要一个不同上游覆盖相同日期并通过核验。
 - `Client(evidence=save)` 将证据交给调用方的 `save(receipt, payload)` 函数，`payload` 为字节。每份证据带 SHA-256，适合按内容去重。证据存储失败会抛出 `EvidenceError`。未配置回调时只生成摘要。
-- Tushare 根据账号积分和接口分别限流，可覆盖账号总预算、接口预算和最长等待时间。持密钥的适配器和终端 SDK 都按需启用。见[来源、额度与实采结果](docs/sources.md)。
+- Tushare 根据账号积分和接口分别限流，可覆盖账号总预算、接口预算和最长等待时间。持密钥的适配器和终端 SDK 都按需启用。见[来源、额度与实采结果](https://github.com/DorisLab/DoriData/blob/main/docs/sources.md)。
 - 使用固定 Git 提交或内部镜像可以复现实验。数据湖负责维护自己的交易日历、允许来源、原件存储和发布规则。回测程序可把开高低收及成交量接入行情表，交易状态、历史涨跌停价和分红另行取得。
 
 ### 从原始响应重放一次选源
@@ -109,7 +128,7 @@ print(run_id, checked.status, checked.selected)
 
 ### 在 DoriBT 中读取跨除息日的 ETF 行情
 
-安装 `doribt==0.6.2` 和本包的 `baostock` 可选依赖后，在仓库根目录运行以下命令。示例免费获取 510300 的原价和交易状态，按这只 ETF 在样本期适用的规则计算涨跌停价，向 DoriBT 单独传入每份 0.088 元的分红事件。其他证券可以用 `SessionFacts` 传入各自的历史交易状态和涨跌停价。[完整示例](examples/doribt_etf.py) · [基金分红公告](https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-06-11/510300_20250611_ZAU4.pdf) · [基金交易规则](https://www.sse.com.cn/disclosure/fund/announcement/c/new/2022-06-11/510300_20220611_1_i59GRWtC.pdf) · [样本期上交所交易规则](https://www.sse.com.cn/lawandrules/sselawsrules2025/repeal/rules/c/c_20250612_10824490.shtml)
+安装 `doribt` 和 `doridata[baostock]` 后，在仓库根目录运行以下命令。示例免费获取 510300 的原价和交易状态，按这只 ETF 在样本期适用的规则计算涨跌停价，向 DoriBT 单独传入每份 0.088 元的分红事件。其他证券可以用 `SessionFacts` 传入各自的历史交易状态和涨跌停价。[完整示例](https://github.com/DorisLab/DoriData/blob/main/examples/doribt_etf.py) · [基金分红公告](https://www.sse.com.cn/disclosure/fund/announcement/c/new/2025-06-11/510300_20250611_ZAU4.pdf) · [基金交易规则](https://www.sse.com.cn/disclosure/fund/announcement/c/new/2022-06-11/510300_20220611_1_i59GRWtC.pdf) · [样本期上交所交易规则](https://www.sse.com.cn/lawandrules/sselawsrules2025/repeal/rules/c/c_20250612_10824490.shtml)
 
 ```bash
 python examples/doribt_etf.py ./market-evidence
@@ -122,7 +141,7 @@ python -m pip install -e .
 python -m unittest discover -s tests -v
 ```
 
-离线测试使用合成输入。实采结果及每个渠道的限制见[验收记录](docs/sources.md#首轮样本)。连接器代码采用 [Apache-2.0](LICENSE)。各来源的访问条件和行情使用权按各自约定执行。
+离线测试使用合成输入。实采结果及每个渠道的限制见[验收记录](https://github.com/DorisLab/DoriData/blob/main/docs/sources.md#首轮样本)。连接器代码采用 [Apache-2.0](https://github.com/DorisLab/DoriData/blob/main/LICENSE)。各来源的访问条件和行情使用权按各自约定执行。
 
 
 ## 查询利率

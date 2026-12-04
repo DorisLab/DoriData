@@ -1,4 +1,4 @@
-"""Free, reproducible 510300 ex-dividend sample. Install doridata[baostock] and doribt==0.6.2."""
+"""Free, reproducible 510300 ex-dividend sample. Install doridata[baostock] and doribt."""
 
 import argparse
 from datetime import date

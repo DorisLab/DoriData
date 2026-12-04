@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "doridata"
 dynamic = ["version"]
-description = "Auditable multi-source market data for mainland Chinese stocks and ETFs"
+description = "Multi-source Chinese stock and ETF data and historical US index and ETF quotes with source provenance"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"
