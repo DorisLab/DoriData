@@ -1,6 +1,23 @@
 # DoriData
 
-DoriData 是面向 A 股和场内 ETF 的 Python 多源行情连接器。个人可以从免费日线和分红开始。有终端或账号的用户可在同一批请求中读取分钟、估值、因子和财报，按字段追溯来源。[配置、字段与运行回执](docs/configuration.md)
+DoriData 是 Python 多源金融数据连接器，覆盖境内股票和场内 ETF，以及美国指数和 ETF 的历史行情。可以从免费日线、分红和除权事件开始，按需接入本机终端或持有权限的账号。每次请求保留实际来源和返回范围，日线还可指定独立来源交叉核验。[配置、字段与运行回执](docs/configuration.md)
+
+## 数据源与覆盖范围
+
+0.5.2 内置 10 个来源，可直接读取 16 个标准数据集。下表列出各适配器已接入的数据和取数条件。
+
+| 数据源（`source`） | 可读取的数据 | 使用条件与覆盖 |
+| --- | --- | --- |
+| 新浪财经 `sina`、腾讯自选股 `tencent`、东方财富 `eastmoney` | 沪深股票、ETF 的未复权日线，含开高低收与成交量。东方财富另有成交额。 | 基础包可直接访问公开接口。新浪最多取最近 1,023 根日线。 |
+| BaoStock `baostock` | 沪深股票、ETF 的未复权日线、交易状态、分红送转与除权因子事件。 | 免费 SDK，安装 `doridata[baostock]`。 |
+| AKShare `akshare` | 沪深股票、ETF 的新浪日线。 | 安装 `doridata[akshare]`。这两个日线接口与新浪直连共用上游，跨源核价时算作同一来源。 |
+| 迅投 QMT `qmt` | 股票、ETF 的未复权日线与 1 分钟行情。股票覆盖沪深及北交所，ETF 覆盖沪深。 | 需要可连接的本机 XtData 终端，历史区间取决于终端已有数据及下载权限。 |
+| Tushare Pro `tushare` | 股票和 ETF 的日线、分红、日复权因子。股票另有每日估值、涨跌停价，以及 EPS、ROE 等财报指标。 | 自备 Token，各接口按账号积分或单独授权开放。 |
+| 通达信 `tdx` | 从本机日线文件读取沪深北股票、沪深 ETF 的开高低收、成交量和成交额。 | 提供 `vipdoc` 目录。ETF 需确认文件的价格倍率和成交量单位。 |
+| Yahoo Finance `yahoo` | 沪深股票、ETF 的 Yahoo 原生口径日线，历史价格包含拆股调整。 | 使用公开 Chart 接口，显式选择 `basis="yahoo_native"`。 |
+| Nasdaq `nasdaq` | 美国 ETF 和指数的历史报价，以及 Global Index Watch 的指数历史。 | 按标的和日期查询。报价历史含四价及可用成交量，GIW 指数历史提供最高、最低和收盘点位。 |
+
+用 `doridata describe --source tushare` 查看已接入字段和单位，或用 `doridata catalog --dataset cn.stock.minute` 查某个数据集的来源、上游公开目录与权限说明。利率序列由另行安装的插件提供。[来源、额度与实采记录](docs/sources.md) · [利率插件示例](#查询利率)
 
 ## 直接读一个来源
 
@@ -40,7 +57,7 @@ etf = read("us.etf.quote_history", source="nasdaq", symbol="KWEB.US",
 需要 Python 3.11 或以上版本。基础包包括 HTTPX、AnyIO、Pydantic、Tenacity 与 Tomli-W。以下安装方式额外启用 BaoStock。
 
 ```bash
-python -m pip install "doridata[baostock]==0.4.0"
+python -m pip install "doridata[baostock]==0.5.2"
 ```
 
 ```python
