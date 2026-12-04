@@ -155,6 +155,22 @@ class SelectionTests(unittest.TestCase):
 
 
 class ContractTests(unittest.TestCase):
+    def test_domestic_indices_keep_their_registered_market(self):
+        for symbol in ("000001.SH", "399006.SZ", "899050.BJ", "000985.CSI"):
+            query = Query.daily(symbol, D1, D2, asset="index")
+            self.assertEqual(
+                (query.region, query.market, query.code), ("cn", symbol.split(".")[1], symbol.split(".")[0])
+            )
+        for symbol, asset in (
+            ("000985.CSI", "stock"),
+            ("399006.SZ", "etf"),
+            ("000985.CN", "index"),
+            ("DJI.SH", "index"),
+            ("600519.SH", "index"),
+        ):
+            with self.assertRaises(ValueError):
+                Query.daily(symbol, D1, D2, asset=asset)
+
     def test_instrument_and_session_identity(self):
         self.assertEqual(
             (QUERY.symbol, QUERY.prefixed, QUERY.expected_sessions), ("510300.SH", "sh510300", (D1, D2))

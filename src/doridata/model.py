@@ -48,6 +48,11 @@ class Query:
                 r"[A-Z][A-Z0-9.-]{0,14}\.US", self.symbol
             ):
                 raise ValueError("Use a US ETF or index symbol such as KWEB.US or NDX.US")
+        elif self.asset == "index":
+            if not re.fullmatch(
+                r"(?:000[0-9]{3}\.SH|399[0-9]{3}\.SZ|899[0-9]{3}\.BJ|[0-9]{6}\.CSI)", self.symbol
+            ):
+                raise ValueError("Use a six-digit domestic index identifier and its registered suffix")
         elif not re.fullmatch(r"[0-9]{6}\.(SH|SZ|BJ)", self.symbol):
             raise ValueError("Use an explicit symbol such as 600519.SH or 510300.SH")
         if self.basis not in ("unadjusted", "yahoo_native"):
@@ -60,7 +65,7 @@ class Query:
             ("SZ", "etf"): ("15",),
         }
         if (
-            self.asset != "rate"
+            self.asset not in ("rate", "index")
             and self.market != "US"
             and not self.code.startswith(prefixes.get((self.market, self.asset), ()))
         ):
@@ -111,7 +116,7 @@ class Query:
 
     @property
     def market(self) -> str:
-        return self.symbol[-2:]
+        return self.symbol.rsplit(".", 1)[-1]
 
     @property
     def prefixed(self) -> str:

@@ -19,6 +19,8 @@ DoriData 内置 10 个来源，可直接读取 16 个标准数据集。下表列
 
 用 `doridata describe --source tushare` 查看已接入字段和单位，或用 `doridata catalog --dataset cn.stock.minute` 查某个数据集的来源、上游公开目录与权限说明。利率序列由另行安装的插件提供。[来源、额度与实采记录](https://github.com/DorisLab/DoriData/blob/main/docs/sources.md) · [利率插件示例](#查询利率)
 
+境内指数查询使用 `Query.daily(symbol, start, end, asset="index")`。当前识别上证 `000xxx.SH`、深证 `399xxx.SZ`、北证 `899xxx.BJ` 和六位数字的 `.CSI` 标识。可用数据品类和来源由已安装的适配器声明。
+
 ## 直接读一个来源
 
 安装 `pip install doridata` 即可从腾讯读取免费日线。下面四个例子共用一个入口，每次只请求指定来源。QMT 分钟需要安装 `doridata[qmt]` 并连接本机行情终端。Tushare 读取环境变量 `TUSHARE_TOKEN`，按自己的权益设置 `TUSHARE_POINTS` 或以逗号分隔的 `TUSHARE_ENDPOINTS`。
