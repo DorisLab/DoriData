@@ -156,7 +156,15 @@ class SelectionTests(unittest.TestCase):
 
 class ContractTests(unittest.TestCase):
     def test_domestic_indices_keep_their_registered_market(self):
-        for symbol in ("000001.SH", "399006.SZ", "899050.BJ", "000985.CSI"):
+        for symbol in (
+            "000001.SH",
+            "399006.SZ",
+            "899050.BJ",
+            "000985.CSI",
+            "970070.SZ",
+            "980017.SZ",
+            "H11059.CSI",
+        ):
             query = Query.daily(symbol, D1, D2, asset="index")
             self.assertEqual(
                 (query.region, query.market, query.code), ("cn", symbol.split(".")[1], symbol.split(".")[0])

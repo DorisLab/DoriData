@@ -50,9 +50,10 @@ class Query:
                 raise ValueError("Use a US ETF or index symbol such as KWEB.US or NDX.US")
         elif self.asset == "index":
             if not re.fullmatch(
-                r"(?:000[0-9]{3}\.SH|399[0-9]{3}\.SZ|899[0-9]{3}\.BJ|[0-9]{6}\.CSI)", self.symbol
+                r"(?:000[0-9]{3}\.SH|(?:399|970|980)[0-9]{3}\.SZ|899[0-9]{3}\.BJ|(?:[0-9]{6}|H[0-9]{5})\.CSI)",
+                self.symbol,
             ):
-                raise ValueError("Use a six-digit domestic index identifier and its registered suffix")
+                raise ValueError("Use a supported domestic index identifier and its registered suffix")
         elif not re.fullmatch(r"[0-9]{6}\.(SH|SZ|BJ)", self.symbol):
             raise ValueError("Use an explicit symbol such as 600519.SH or 510300.SH")
         if self.basis not in ("unadjusted", "yahoo_native"):
