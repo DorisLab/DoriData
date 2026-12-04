@@ -8,7 +8,7 @@ from datetime import date
 from decimal import Decimal, InvalidOperation
 from typing import Literal
 
-Asset = Literal["stock", "etf", "index", "rate", "directory"]
+Asset = Literal["stock", "etf", "index", "rate", "directory", "future"]
 Basis = Literal["unadjusted", "yahoo_native"]
 State = Literal["trading", "suspended", "unknown"]
 ASIAN_INDEX_MARKETS = ("HK", "JP", "KR", "TW")
@@ -47,6 +47,9 @@ class Query:
                 raise ValueError("Use a series identifier and two-letter market such as CURVE.GB")
             if self.basis != "unadjusted":
                 raise ValueError("Rates use source-reported values")
+        elif self.asset == "future":
+            if not re.fullmatch(r"[A-Z0-9][A-Z0-9=._-]{0,24}\.[A-Z]{2}", self.symbol):
+                raise ValueError("Use a futures identifier with the registered market suffix")
         elif self.market == "US":
             if self.asset not in ("etf", "index") or not re.fullmatch(
                 r"[A-Z][A-Z0-9.-]{0,14}\.US", self.symbol
@@ -73,7 +76,7 @@ class Query:
             ("SZ", "etf"): ("15",),
         }
         if (
-            self.asset not in ("rate", "index", "directory")
+            self.asset not in ("rate", "index", "directory", "future")
             and self.market != "US"
             and not self.code.startswith(prefixes.get((self.market, self.asset), ()))
         ):
@@ -121,7 +124,7 @@ class Query:
 
     @property
     def region(self) -> str:
-        if self.asset in ("rate", "directory") or self.market in ("US", *ASIAN_INDEX_MARKETS):
+        if self.asset in ("rate", "directory", "future") or self.market in ("US", *ASIAN_INDEX_MARKETS):
             return self.market.lower()
         return "cn"
 

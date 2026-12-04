@@ -142,9 +142,9 @@ class Scope(Settings):
     def ordered(self) -> Self:
         if self.market:
             region, _, product = self.dataset.partition(".")
-            if product.startswith(("rate.", "directory.")):
+            if product.startswith(("rate.", "directory.", "future.")):
                 if region != self.market.lower() or len(self.market) != 2:
-                    raise ValueError("Observation market must match the two-letter dataset region")
+                    raise ValueError("Product market must match the two-letter dataset region")
             elif self.market in ASIAN_INDEX_MARKETS:
                 if self.market.lower() != region or not product.startswith("index."):
                     raise ValueError("Asian index market must match the dataset region")

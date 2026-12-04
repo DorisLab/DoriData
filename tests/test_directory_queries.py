@@ -50,7 +50,7 @@ class Example:
 
     def read_facts(self, request, spec, capture):
         data = capture.payload("table", lambda: b'["A","B"]')
-        if request.instrument.asset == "index":
+        if request.instrument.asset in ("index", "future"):
             yield Fact((request.instrument.symbol, str(DAY)), DAY, {"member": "A"})
             return
         for member in json.loads(data):
@@ -162,3 +162,33 @@ class DirectoryTests(unittest.TestCase):
             Query.daily("000001.HK", DAY, DAY, asset="stock")
         with self.assertRaises(ValueError):
             DataQuery(Query.daily("KOSPI.KR", DAY, DAY, asset="index"), "jp.index.levels")
+
+    def test_registered_future_queries_use_contract_market(self):
+        dataset = "us.future.levels"
+        future = replace(INDEX, dataset=dataset, assets=("future",), markets=("US",))
+
+        class ExampleFuture(Example):
+            basis = "yahoo_native"
+
+        registry = ProviderRegistry(
+            (
+                ProviderDefinition(
+                    Example.name,
+                    Example.origin,
+                    ExampleFuture,
+                    products=(future,),
+                    native_decoders={"table": json.loads},
+                ),
+            )
+        )
+        q = Query.daily("gc.us", DAY, DAY, asset="future", basis="yahoo_native")
+        self.assertEqual((q.symbol, q.market, q.region), ("GC.US", "US", "us"))
+        result = read(
+            dataset, source="example", symbol=q.symbol, start=DAY, end=DAY, registry=registry, basis=q.basis
+        )
+        self.assertEqual((result.status, result.rows[0].key), ("ok", (q.symbol, str(DAY))))
+        Scope(dataset=dataset, market="US", rule={"primary": "example"})
+        with self.assertRaises(ValueError):
+            Scope(dataset=dataset, market="HK", rule={"primary": "example"})
+        with self.assertRaises(ValueError):
+            Query.daily("GC", DAY, DAY, asset="future")
