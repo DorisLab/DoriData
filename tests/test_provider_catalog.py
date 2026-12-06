@@ -19,7 +19,7 @@ from doridata.upstream_pages import navigation
 class ProviderCatalogTests(unittest.TestCase):
     def test_upstream_paths_and_every_installed_product(self):
         data = provider_catalog()["providers"]
-        self.assertEqual(len(data), 10)
+        self.assertEqual(len(data), 11)
         for name, source in data.items():
             with self.subTest(source=name):
                 linked = {

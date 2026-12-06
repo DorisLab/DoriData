@@ -42,7 +42,7 @@ class Request:
     before_send: Callable[[], None] | None = field(default=None, repr=False)
     idempotent: bool | None = None
     form: dict[str, str] | None = None
-    headers: dict[str, str] = field(default_factory=dict)
+    headers: dict[str, str] = field(default_factory=dict, repr=False)
 
     @property
     def method(self) -> Literal["GET", "POST"]:

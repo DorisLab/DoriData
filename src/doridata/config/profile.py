@@ -17,6 +17,7 @@ import tomli_w
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
 from ..model import ASIAN_INDEX_MARKETS, Query
+from ..providers.fuyao.api import API_KEY_ENV as FUYAO_API_KEY_ENV
 from ..quota import Budget
 
 EnvRef = Annotated[
@@ -62,6 +63,15 @@ class TushareSettings(ProviderSettings):
     )
 
 
+class FuyaoSettings(ProviderSettings):
+    enabled: bool | None = Field(False, strict=True, description="Enable this opt-in account source.")
+    api_key_env: EnvRef = FUYAO_API_KEY_ENV
+    account_budget: Budget | None = None
+    max_wait: float = Field(
+        0, ge=0, allow_inf_nan=False, description="Maximum local quota wait in seconds."
+    )
+
+
 class QmtSettings(ProviderSettings):
     download: bool = Field(
         False, strict=True, description="Request terminal history before reading local bars."
@@ -77,6 +87,7 @@ class TdxSettings(ProviderSettings):
 
 class Providers(Settings):
     tushare: TushareSettings = Field(default_factory=TushareSettings)
+    fuyao: FuyaoSettings = Field(default_factory=FuyaoSettings)
     qmt: QmtSettings = Field(default_factory=QmtSettings)
     tdx: TdxSettings = Field(default_factory=TdxSettings)
     baostock: ProviderSettings = Field(default_factory=ProviderSettings)
@@ -198,9 +209,11 @@ class Profile(Settings):
     @property
     def revision(self) -> str:
         values = self.model_dump(mode="json")
-        # Preserve persisted 0.3 configuration IDs when the new provider has no override.
+        # Keep older profile IDs when an added provider has no override.
         if self.providers.nasdaq.enabled is None:
             del values["providers"]["nasdaq"]
+        if self.providers.fuyao == FuyaoSettings():
+            del values["providers"]["fuyao"]
         raw = json.dumps(values, sort_keys=True, separators=(",", ":")).encode()
         return hashlib.sha256(raw).hexdigest()
 
@@ -221,6 +234,15 @@ class Profile(Settings):
                     ("providers", "tushare", "token_env"),
                     "missing_credential",
                     "Credential reference is unset",
+                )
+            )
+        fuyao = self.providers.fuyao
+        if fuyao.enabled and not env.get(fuyao.api_key_env, "").strip():
+            issues.append(
+                ConfigIssue(
+                    ("providers", "fuyao", "api_key_env"),
+                    "missing_credential",
+                    "Fuyao credential reference is unset",
                 )
             )
         if tdx.enabled and not (tdx.vipdoc or env.get(tdx.vipdoc_env)):

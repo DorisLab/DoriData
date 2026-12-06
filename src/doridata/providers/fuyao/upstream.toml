@@ -1,0 +1,13 @@
+# Public product documentation. Account access is established only by a local probe.
+origin = "https://fuyao.aicubes.cn/llms.txt"
+evidence = "同花顺扶摇官方 REST API 目录"
+scope = "读取官方 API 文档目录。文档可能含端内能力，已安装产品和本地账号实测另列。"
+access = "用户自带 API Key，动态限流。授权以实际接口响应为准。"
+history = "ETF 日线与净值近五年。ETF 行情为前复权日线。"
+
+[bindings]
+stock_historical = "doc:prices"
+etf_historical = "doc:fund-market"
+corporate_actions = "doc:corporate-actions"
+fund_nav = "doc:fund-performance"
+fund_dividends = "doc:fund-corporate-actions"

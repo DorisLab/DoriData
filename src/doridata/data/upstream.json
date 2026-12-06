@@ -1,5 +1,5 @@
 {
- "revision": "2026-12-03T17:40:33+00:00",
+ "revision": "2026-12-06T18:32:04+00:00",
  "schema": "doridata.upstream-catalog.v1",
  "sources": {
   "akshare": {
@@ -3264,6 +3264,387 @@
     "origin": "https://quote.eastmoney.com/center/",
     "reviewed_on": "2026-12-04",
     "scope": "提取行情和数据导航中的栏目，另列已接入的历史日线。"
+   },
+   "state": "observed"
+  },
+  "fuyao": {
+   "checked_at": "2026-12-06T18:32:04+00:00",
+   "entries": {
+    "doc:a-share-index": {
+     "kind": "api_document",
+     "name": "指数数据",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/a-share-index/"
+    },
+    "doc:a-share-ipo": {
+     "kind": "api_document",
+     "name": "新股发行与申购",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/a-share-ipo/"
+    },
+    "doc:abnormal-monitor": {
+     "kind": "api_document",
+     "name": "异动股票",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/abnormal-monitor/"
+    },
+    "doc:anomaly-analysis": {
+     "kind": "api_document",
+     "name": "异动解读",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/anomaly-analysis/"
+    },
+    "doc:auction": {
+     "kind": "api_document",
+     "name": "集合竞价数据",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/auction/"
+    },
+    "doc:auction-opportunities": {
+     "kind": "api_document",
+     "name": "集合竞价机会",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/auction-opportunities/"
+    },
+    "doc:calendar": {
+     "kind": "api_document",
+     "name": "交易日历",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/calendar/"
+    },
+    "doc:capital-flow": {
+     "kind": "api_document",
+     "name": "主力资金",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/capital-flow/"
+    },
+    "doc:chip-shape": {
+     "kind": "api_document",
+     "name": "同花顺筹码形态",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/chip-shape/"
+    },
+    "doc:corporate-actions": {
+     "kind": "api_document",
+     "name": "除复权数据",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/corporate-actions/"
+    },
+    "doc:dragon-tiger-data": {
+     "kind": "api_document",
+     "name": "龙虎榜数据",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/dragon-tiger-data/"
+    },
+    "doc:dragon-tiger-department": {
+     "kind": "api_document",
+     "name": "营业部数据",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/dragon-tiger-department/"
+    },
+    "doc:dragon-tiger-institution": {
+     "kind": "api_document",
+     "name": "个股机构交易详情",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/dragon-tiger-institution/"
+    },
+    "doc:etf-net-flow": {
+     "kind": "api_document",
+     "name": "宽基ETF申购净流入",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/etf-net-flow/"
+    },
+    "doc:financial-indicators": {
+     "kind": "api_document",
+     "name": "财务指标数据",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/financial-indicators/"
+    },
+    "doc:financials": {
+     "kind": "api_document",
+     "name": "财务报表",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/financials/"
+    },
+    "doc:fund-backtest": {
+     "kind": "api_document",
+     "name": "基金在线回测",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/fund-backtest/"
+    },
+    "doc:fund-company": {
+     "kind": "api_document",
+     "name": "基金公司详情",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/fund-company/"
+    },
+    "doc:fund-corporate-actions": {
+     "kind": "api_document",
+     "name": "基金分红记录",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/fund-corporate-actions/"
+    },
+    "doc:fund-diagnostics": {
+     "kind": "api_document",
+     "name": "基金诊断详情",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/fund-diagnostics/"
+    },
+    "doc:fund-financials": {
+     "kind": "api_document",
+     "name": "基金财务数据",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/fund-financials/"
+    },
+    "doc:fund-holders": {
+     "kind": "api_document",
+     "name": "基金持有人数据",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/fund-holders/"
+    },
+    "doc:fund-holdings": {
+     "kind": "api_document",
+     "name": "基金重仓持仓",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/fund-holdings/"
+    },
+    "doc:fund-managers": {
+     "kind": "api_document",
+     "name": "基金经理数据",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/fund-managers/"
+    },
+    "doc:fund-market": {
+     "kind": "api_document",
+     "name": "基金行情数据",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/fund-market/"
+    },
+    "doc:fund-news": {
+     "kind": "api_document",
+     "name": "基金资讯列表",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/fund-news/"
+    },
+    "doc:fund-offerings": {
+     "kind": "api_document",
+     "name": "基金募集列表",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/fund-offerings/"
+    },
+    "doc:fund-performance": {
+     "kind": "api_document",
+     "name": "基金净值与业绩",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/fund-performance/"
+    },
+    "doc:fund-portfolio": {
+     "kind": "api_document",
+     "name": "基金持仓与资产配置",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/fund-portfolio/"
+    },
+    "doc:fund-profile": {
+     "kind": "api_document",
+     "name": "基金基本资料",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/fund-profile/"
+    },
+    "doc:fund-quota": {
+     "kind": "api_document",
+     "name": "QDII 额度",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/fund-quota/"
+    },
+    "doc:funds": {
+     "kind": "api_document",
+     "name": "基金总览",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/funds/"
+    },
+    "doc:futures-basis": {
+     "kind": "api_document",
+     "name": "期货基差",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/futures-basis/"
+    },
+    "doc:futures-calendar": {
+     "kind": "api_document",
+     "name": "期货交易日",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/futures-calendar/"
+    },
+    "doc:futures-contracts-extended": {
+     "kind": "api_document",
+     "name": "期货主力与指数合约",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/futures-contracts-extended/"
+    },
+    "doc:futures-fundamentals": {
+     "kind": "api_document",
+     "name": "期货F10基本面指标历史数据",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/futures-fundamentals/"
+    },
+    "doc:futures-overview": {
+     "kind": "api_document",
+     "name": "期货总览",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/futures-overview/"
+    },
+    "doc:futures-positions": {
+     "kind": "api_document",
+     "name": "期货持仓",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/futures-positions/"
+    },
+    "doc:futures-prices": {
+     "kind": "api_document",
+     "name": "期货行情",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/futures-prices/"
+    },
+    "doc:futures-reference": {
+     "kind": "api_document",
+     "name": "期货合约基础资料",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/futures-reference/"
+    },
+    "doc:futures-session-timeline": {
+     "kind": "api_document",
+     "name": "期货交易时间轴",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/futures-session-timeline/"
+    },
+    "doc:futures-varieties": {
+     "kind": "api_document",
+     "name": "期货品种资料",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/futures-varieties/"
+    },
+    "doc:futures-variety-plates": {
+     "kind": "api_document",
+     "name": "期货品种板块",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/futures-variety-plates/"
+    },
+    "doc:futures-warehouse-receipts": {
+     "kind": "api_document",
+     "name": "期货历史仓单",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/futures-warehouse-receipts/"
+    },
+    "doc:high-frequency": {
+     "kind": "api_document",
+     "name": "高频动向",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/high-frequency/"
+    },
+    "doc:hk-share-ipo": {
+     "kind": "api_document",
+     "name": "新股发行与认购",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/hk-share-ipo/"
+    },
+    "doc:hot-list-data": {
+     "kind": "api_document",
+     "name": "同花顺热榜",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/hot-list-data/"
+    },
+    "doc:index-capital-flow": {
+     "kind": "api_document",
+     "name": "指数主力资金分时与分钟序列",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/index-capital-flow/"
+    },
+    "doc:index-overview": {
+     "kind": "api_document",
+     "name": "指数概况",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/index-overview/"
+    },
+    "doc:limit-up-data": {
+     "kind": "api_document",
+     "name": "涨跌停与炸板数据",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/limit-up-data/"
+    },
+    "doc:limit-up-statistics": {
+     "kind": "api_document",
+     "name": "涨停强度与晋级统计",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/limit-up-statistics/"
+    },
+    "doc:market-dumps": {
+     "kind": "api_document",
+     "name": "全市场数据导出",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/market-dumps/"
+    },
+    "doc:new-concepts": {
+     "kind": "api_document",
+     "name": "同花顺新增概念",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/new-concepts/"
+    },
+    "doc:news-anomaly-analysis": {
+     "kind": "api_document",
+     "name": "日期范围异动解读",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/news-anomaly-analysis/"
+    },
+    "doc:news-article-detail": {
+     "kind": "api_document",
+     "name": "资讯详情",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/news-article-detail/"
+    },
+    "doc:news-events": {
+     "kind": "api_document",
+     "name": "资讯事件库",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/news-events/"
+    },
+    "doc:news-flash": {
+     "kind": "api_document",
+     "name": "快讯",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/news-flash/"
+    },
+    "doc:news-notice-detail": {
+     "kind": "api_document",
+     "name": "公告详情与解读",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/news-notice-detail/"
+    },
+    "doc:news-stock-timeline": {
+     "kind": "api_document",
+     "name": "个股分时新闻",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/news-stock-timeline/"
+    },
+    "doc:news-topics": {
+     "kind": "api_document",
+     "name": "热门深度专题",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/news-topics/"
+    },
+    "doc:options-overview": {
+     "kind": "api_document",
+     "name": "期权总览",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/options-overview/"
+    },
+    "doc:options-prices": {
+     "kind": "api_document",
+     "name": "期权行情",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/options-prices/"
+    },
+    "doc:options-reference": {
+     "kind": "api_document",
+     "name": "期权合约基础资料",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/options-reference/"
+    },
+    "doc:options-session-timeline": {
+     "kind": "api_document",
+     "name": "期权交易时间轴",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/options-session-timeline/"
+    },
+    "doc:options-varieties": {
+     "kind": "api_document",
+     "name": "期权品种资料",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/options-varieties/"
+    },
+    "doc:overview": {
+     "kind": "api_document",
+     "name": "接口总览",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/overview/"
+    },
+    "doc:prices": {
+     "kind": "api_document",
+     "name": "股票行情数据",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/prices/"
+    },
+    "doc:special-data": {
+     "kind": "api_document",
+     "name": "特色数据",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/special-data/"
+    },
+    "doc:stock-basics": {
+     "kind": "api_document",
+     "name": "股票基础信息",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/stock-basics/"
+    },
+    "doc:ticker-list": {
+     "kind": "api_document",
+     "name": "标的列表获取",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/ticker-list/"
+    },
+    "doc:ticker-search": {
+     "kind": "api_document",
+     "name": "标的检索",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/ticker-search/"
+    },
+    "doc:turnover-prediction": {
+     "kind": "api_document",
+     "name": "市场成交额预测",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/turnover-prediction/"
+    },
+    "doc:valuations": {
+     "kind": "api_document",
+     "name": "估值数据",
+     "url": "https://fuyao.aicubes.cn/docs/api-reference/valuations/"
+    }
+   },
+   "last_success": "2026-12-06T18:32:04+00:00",
+   "origin": "https://fuyao.aicubes.cn/llms.txt",
+   "scope": {
+    "access": "用户自带 API Key，动态限流。授权以实际接口响应为准。",
+    "evidence": "同花顺扶摇官方 REST API 目录",
+    "history": "ETF 日线与净值近五年。ETF 行情为前复权日线。",
+    "maintenance": "automatic",
+    "origin": "https://fuyao.aicubes.cn/llms.txt",
+    "scope": "读取官方 API 文档目录。文档可能含端内能力，已安装产品和本地账号实测另列。"
    },
    "state": "observed"
   },

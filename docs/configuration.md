@@ -1,6 +1,6 @@
 # 配置、采集与回放
 
-本页适用于正式版 0.2.0。最短路径是加载示例里的 free 策略，给出证券、时间和字段。下例拿到沪深 300 ETF 的未复权收盘和成交份数，并说明每个字段来自哪里。
+加载示例里的 free 策略，给出证券、时间和字段。下例拿到沪深 300 ETF 的未复权收盘和成交份数，并说明每个字段来自哪里。
 
 ```python
 from doridata import Client, Configuration, DataQuery, Query
@@ -23,7 +23,7 @@ AKShare 可选组件要求 Python 3.11.5 或更高版本。Python 3.11.0 至 3.1
 
 | 命令 | 可以回答的问题 |
 | --- | --- |
-| `doridata describe --source tushare` | 有哪些接口，原始字段怎样映射，字段的类型、单位、主键和披露日期精度是什么。省略来源可列出全部九个渠道。 |
+| `doridata describe --source tushare` | 有哪些接口，原始字段怎样映射，字段的类型、单位、主键和披露日期精度是什么。省略来源可列出全部渠道。 |
 | `doridata validate --config examples/profiles.toml --profile free` | 这份策略能否构造，显式启用的凭据引用是否可用，字段名和来源接口是否匹配。 |
 | `doridata plan --asset etf --symbol 510300.SH --start 2025-06-17 --end 2025-06-20` | 会先访问谁、用谁对照、哪些源缺 SDK 或配置。预览的上游调用数为零。 |
 | `doridata doctor --source baostock --asset etf --symbol 510300.SH --start 2025-06-17 --end 2025-06-20` | 在当前节点实际读取指定来源，返回状态、实到行数和证据。调用会使用账号额度。 |
@@ -36,6 +36,7 @@ AKShare 可选组件要求 Python 3.11.5 或更高版本。Python 3.11.0 至 3.1
 | --- | --- |
 | cn.stock.daily、cn.etf.daily | 九个渠道的适用市场、原价或 Yahoo 原生价、数量单位和历史边界可按 describe 查询。日线默认返回四价和成交量。 |
 | cn.stock.minute、cn.etf.minute | QMT XtData 的 1 分钟未复权行情，保留交易所当地时间戳和原始返回行。传入应有交易日可按日查漏，校验日内所有分钟须提供市场的具体时段规则。 |
+| cn.stock.corporate_actions、cn.etf.forward_adjusted_daily、cn.etf.nav | 扶摇的股票分红送转事件、ETF 前复权日线、ETF 单位净值和复权净值。 |
 | cn.stock.valuation_daily | Tushare daily_basic 的 pe_ttm、pb、turnover_rate、total_mv。市值换算成人民币元。亏损时的 PE 空值具有业务含义。 |
 | cn.stock.adjustment、cn.etf.adjustment | Tushare adj_factor、fund_adj 的供应商日因子。 |
 | cn.stock.adjustment_events、cn.etf.adjustment_events | BaoStock 除权事件上的前、后复权及调整系数。保留原乘数定义和事件粒度。 |
@@ -78,6 +79,22 @@ fill = "missing_only"
 Tushare 的日线和基本面走带凭据的 HTTPS 原生查询。装有官方 SDK 时，`frame, receipts = client.pro_bar(stock, adjustment="qfq")` 使用供应商的前复权算法。底层日线和因子请求都按同一账号计量，原件可由 evidence 回调保存。OHLC 回测、除权现金和股数变化分别取所需字段。
 
 Tushare 已实施的分红按证券、登记日、除息日、支付日及实施公告区分，股票还核对报告期。同次支付的前期公告日期可以不同。原件保留各行，申请不同值的公告日期会收到 `native_variants_disagree`。同组出现多行且支付身份不完整时，现金及送股字段返回 `incomplete_payment_identity`。不同支付日或实施公告各自保留。股票和基金分红使用产品结构第 2 版。
+
+### 扶摇账号
+
+`read(..., source="fuyao")` 读取环境变量 `HITHINK_FINANCE_API_KEY`。使用配置文件可指定自己的变量名和本地请求预算。下面的预算由调用方设置。
+
+```toml
+[profiles.fuyao.providers.fuyao]
+enabled = true
+api_key_env = "HITHINK_FINANCE_API_KEY"
+account_budget = { per_minute = 30 }
+
+[profiles.fuyao.datasets."cn.stock.daily".route]
+primary = "fuyao"
+```
+
+声明了优先来源的数据集会按该优先级读取。其他数据集也可通过 `collect(request, sources=("fuyao",))` 显式选用。`doridata catalog --source fuyao` 可查接口登记，`doctor` 可验证当前 Key 的实际范围。 [扶摇数据口径](sources.md#同花顺扶摇)
 
 ### 宿主接入
 

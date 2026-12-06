@@ -18,6 +18,7 @@ from zipfile import BadZipFile, ZipFile
 
 import httpx
 
+from .providers.fuyao.catalog import discover as fuyao
 from .providers.registry import ProviderRegistry
 from .providers.tushare.directory import DIRECTORY_URL, Directory
 from .upstream_pages import eastmoney, sina, tdx
@@ -161,6 +162,7 @@ COLLECTORS = {
     "baostock": _baostock,
     "sina": sina,
     "eastmoney": eastmoney,
+    "fuyao": fuyao,
     "tdx": tdx,
 }
 

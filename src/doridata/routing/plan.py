@@ -101,6 +101,8 @@ class Planner:
                 provider.account.budget(product.endpoint)
             except SourceError as exc:
                 return exc.status
+        if name == "fuyao" and not provider.has_credentials:
+            return "missing_credential"
         if name == "tdx":
             if not provider.vipdoc or not Path(provider.vipdoc).is_dir():
                 return "missing_directory"

@@ -51,7 +51,8 @@ class ConfiguredClient:
         issues = profile.missing(env)
         if issues:
             raise ConfigurationError(issues)
-        ts, tdx = profile.providers.tushare, profile.providers.tdx
+        ts, tdx, fuyao = profile.providers.tushare, profile.providers.tdx, profile.providers.fuyao
+        limiter = PROCESS_LIMITER if limiter is None else limiter
         options = {
             "tushare": {
                 "account": TushareAccount(
@@ -62,8 +63,14 @@ class ConfiguredClient:
                     None if ts.endpoints is None else frozenset(ts.endpoints),
                     ts.expires_on,
                 ),
-                "limiter": PROCESS_LIMITER if limiter is None else limiter,
+                "limiter": limiter,
                 "max_wait": ts.max_wait,
+            },
+            "fuyao": {
+                "api_key": env.get(fuyao.api_key_env, ""),
+                "account_budget": fuyao.account_budget,
+                "limiter": limiter,
+                "max_wait": fuyao.max_wait,
             },
             "tdx": {
                 "vipdoc": tdx.vipdoc or env.get(tdx.vipdoc_env),

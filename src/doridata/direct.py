@@ -129,6 +129,9 @@ def single_source_profile(source, env):
                 name.strip() for name in env["TUSHARE_ENDPOINTS"].split(",") if name.strip()
             )
         provider_settings["tushare"] = ts
+    elif source == "fuyao":
+        # This explicit source selection can report a missing credential without a live call.
+        provider_settings["fuyao"] = {"enabled": None}
     return Profile.model_validate({"providers": provider_settings})
 
 

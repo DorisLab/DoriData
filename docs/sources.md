@@ -13,9 +13,28 @@
 
 插件可以在 `ProviderDefinition.catalog_package` 中指定含 `upstream.toml` 的可导入资源包。声明中写明 `origin`、`evidence`、`scope`、`access`、`history`、`maintenance` 和 `reviewed_on`（带引号的日期字符串）。用 `[[products]]` 的 `id` 对应已登记的 endpoint，或在 `[bindings]` 中显式映射。只有适配器登记时展示 `registered_only`。公开月报以随包内建注册表为输入。
 
+## 同花顺扶摇
+
+设置 `HITHINK_FINANCE_API_KEY` 后可用 `read(..., source="fuyao")` 或命令行直接取数。使用配置路由时，在 `providers.fuyao` 声明启用状态和凭据变量名。 [扶摇鉴权](https://fuyao.aicubes.cn/docs/quickstart/) · [配置示例](configuration.md#扶摇账号)
+
+| 数据集 | 口径 |
+| --- | --- |
+| `cn.stock.daily` | 沪深北股票未复权日线，成交量为股，成交额为元。 |
+| `cn.stock.corporate_actions` | 按除权日读取每股税前现金分红和送股比例。 |
+| `cn.etf.forward_adjusted_daily` | 沪深 ETF 近五年的前复权日线。 |
+| `cn.etf.nav` | 按净值日取近五年的单位净值和供应商复权净值。 |
+| `cn.etf.dividends` | 按除息日读取披露记录。税前、税后金额从每十份换算为每份，公告、登记与支付日期分列，`div_proc` 保留扶摇原始进度。 |
+
+```console
+doridata read --source fuyao --dataset cn.stock.daily --asset stock --symbol 600519.SH --start 2026-12-03 --end 2026-12-04
+doridata doctor --source fuyao --dataset cn.etf.nav --asset etf --symbol 513100.SH --start 2026-12-03 --end 2026-12-04
+```
+
+`include_raw=True` 保留同次响应的原字段。回测现金流时，应按进度和生效日期核对分红。 [基金行情](https://fuyao.aicubes.cn/docs/api-reference/fund-market/) · [基金净值](https://fuyao.aicubes.cn/docs/api-reference/fund-performance/) · [基金分红](https://fuyao.aicubes.cn/docs/api-reference/fund-corporate-actions/)
+
 ## 查询来源与月度变更
 
-0.5.0 收录的十个来源共用一份 [DoriData 上游清单](../src/doridata/data/upstream.json)。按下面的命令可单独查看一个来源，`upstream.entries` 列出该来源的条目，`installed` 列出当前版本提供的适配器。每次月度核对的原始清单和差异在运行页的 **Artifacts → provider-catalog-review** 中。[月度核对记录](https://github.com/DorisLab/DoriData/actions/workflows/catalog.yml)
+内置来源共用一份 [DoriData 上游清单](../src/doridata/data/upstream.json)。按下面的命令可单独查看一个来源，`upstream.entries` 列出该来源的条目，`installed` 列出当前版本提供的适配器。每次月度核对的原始清单和差异在运行页的 **Artifacts → provider-catalog-review** 中。[月度核对记录](https://github.com/DorisLab/DoriData/actions/workflows/catalog.yml)
 
 | 来源 | 核对范围和官方入口 | 查看已安装版本的清单 |
 | --- | --- | --- |
@@ -29,6 +48,7 @@
 | 腾讯自选股 | 按月人工核对官网公开的市场范围和已适配的日线产品。[产品说明](https://www.fitgroup.com/business?module=invest-finance&title=securitiesInvest&type=inPage) | `doridata catalog --source tencent` |
 | Yahoo Finance | 按月人工核对历史价格、分红、拆分和标的研究等官网产品。[历史行情帮助](https://help.yahoo.com/kb/SLN2311.html) | `doridata catalog --source yahoo` |
 | Nasdaq | 按月人工核对美国市场产品导航、ETF 和指数报价历史及 GIW 指数历史。[Market Activity](https://www.nasdaq.com/market-activity) · [Global Index Watch](https://indexes.nasdaqomx.com/Index/History/NDX) | `doridata catalog --source nasdaq` |
+| 同花顺扶摇 | 自动读取 REST API 文档目录，并列出本版接入的五种产品和本地账号实测。[官方目录](https://fuyao.aicubes.cn/llms.txt) | `doridata catalog --source fuyao` |
 
 2026-12-04 核对的 Tushare 总目录有 15 个一级分类，共 316 个导航节点，其中 38 个带子项，278 个为末级文档。记录按 `doc:` 编号，用 `parents` 保留所属分类。12 个重点文档另有字段明细，覆盖现有适配器使用的 9 个接口。权限表的 28 条记录以 `access:` 开头。已发布的 0.4.0 保存的是上一份快照，其中 313 条为文档链接，29 条来自权限表，含一行误收的表头。[0.4.0 随包清单](https://github.com/DorisLab/DoriData/blob/v0.4.0/src/doridata/data/upstream.json)
 
@@ -45,7 +65,7 @@ doridata catalog --dataset cn.stock.minute --observations access.sqlite --enviro
 
 Tushare 对 A 股历史分钟单列授权，当前一分钟适配来自 QMT。成功样本只证明所列证券、日期及返回时段。缺凭据或本地已声明权限不足属于预检，供应商拒绝、限流、空表和传输故障分别记录。未测试的环境显示 `untested`。调用方可以通过 `ConfiguredClient(profile, observations=store)` 记录正常采集，也可以对已有的 `DataResult` 调用 `store.remember_result(result)`。存储按“环境＋来源＋数据集＋接口”只保留最近一次尝试和最近一次成功，账号凭据、报价正文及请求明细均由调用方另行管理。[历史分钟授权](https://tushare.pro/document/1?doc_id=290)
 
-每月 GitHub Actions 从最近随包基线生成 `upstream.json` 和 `changes.json`。本地运行 `python -m doridata.discovery --output upstream.json --diff changes.json`，可用 `--previous` 指定已复核快照。七个来源自动核对，三个人工来源及自动来源中的手工补充条目由维护者依据各来源的 `upstream.toml` 复核、更新日期。抓取失败列入 `unverified` 并保留上次成功内容。跨月到期的手工部分列入 `manual_review_due`。差异区分新增、撤下和内容变更，单纯复核日期更新不计作接口变化。[月度核对及下载](https://github.com/DorisLab/DoriData/actions/workflows/catalog.yml)
+每月 GitHub Actions 从最近随包基线生成 `upstream.json` 和 `changes.json`。本地运行 `python -m doridata.discovery --output upstream.json --diff changes.json`，可用 `--previous` 指定已复核快照。八个来源自动核对，三个人工来源及自动来源中的手工补充条目由维护者依据各来源的 `upstream.toml` 复核、更新日期。抓取失败列入 `unverified` 并保留上次成功内容。跨月到期的手工部分列入 `manual_review_due`。差异区分新增、撤下和内容变更，单纯复核日期更新不计作接口变化。[月度核对及下载](https://github.com/DorisLab/DoriData/actions/workflows/catalog.yml)
 
 精确证券日补采可用 `doridata.providers.tushare.exact.collect_daily_keys`。传入证券日集合及 `DailyFeed(Tushare(account))`，通过 `on_page` 保存原始页回执，按每个证券日的状态检查缺报、额度等待、重复和解析失败。调用方可独立核价并决定入库。
 

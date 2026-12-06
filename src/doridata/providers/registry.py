@@ -9,6 +9,7 @@ from ..contracts.provider import ProviderDefinition
 from .akshare.definition import DEFINITION as AKSHARE_DEFINITION
 from .baostock.definition import DEFINITION as BAOSTOCK_DEFINITION
 from .eastmoney.definition import DEFINITION as EASTMONEY_DEFINITION
+from .fuyao.definition import DEFINITION as FUYAO_DEFINITION
 from .nasdaq.definition import DEFINITION as NASDAQ_DEFINITION
 from .qmt.definition import DEFINITION as QMT_DEFINITION
 from .sina.definition import DEFINITION as SINA_DEFINITION
@@ -45,6 +46,7 @@ class ProviderRegistry:
                 TUSHARE_DEFINITION,
                 TDX_DEFINITION,
                 NASDAQ_DEFINITION,
+                FUYAO_DEFINITION,
             )
         )
 

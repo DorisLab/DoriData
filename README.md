@@ -6,7 +6,7 @@ DoriData 是 Python 多源金融数据连接器，覆盖境内股票和场内 ET
 
 ## 数据源与覆盖范围
 
-DoriData 内置 10 个来源，可直接读取 16 个标准数据集。下表列出各来源能获取的数据和取数条件。
+DoriData 内置 11 个来源。用能力目录查询所装版本支持的数据集和取数条件。
 
 | 数据源（`source`） | 可读取的数据 | 使用条件与覆盖 |
 | --- | --- | --- |
@@ -15,6 +15,7 @@ DoriData 内置 10 个来源，可直接读取 16 个标准数据集。下表列
 | AKShare `akshare` | 沪深股票、ETF 的新浪日线。 | 安装 `doridata[akshare]`。这两个日线接口与新浪直连共用上游，跨源核价时算作同一来源。 |
 | 迅投 QMT `qmt` | 股票、ETF 的未复权日线与 1 分钟行情。股票覆盖沪深及北交所，ETF 覆盖沪深。 | 需要可连接的本机 XtData 终端，历史区间取决于终端已有数据及下载权限。 |
 | Tushare Pro `tushare` | 股票和 ETF 的日线、分红、日复权因子。股票另有每日估值、涨跌停价，以及 EPS、ROE 等财报指标。 | 自备 Token，各接口按账号积分或单独授权开放。 |
+| 同花顺扶摇 `fuyao` | A 股未复权日线和分红送转事件，ETF 前复权日线、净值和分红披露。 | 用户自备 `HITHINK_FINANCE_API_KEY`，显式选用。ETF 历史日线和净值提供近五年的数据。 |
 | 通达信 `tdx` | 从本机日线文件读取沪深北股票、沪深 ETF 的开高低收、成交量和成交额。 | 提供 `vipdoc` 目录。ETF 需确认文件的价格倍率和成交量单位。 |
 | Yahoo Finance `yahoo` | 沪深股票、ETF 的 Yahoo 原生口径日线，历史价格包含拆股调整。 | 使用公开 Chart 接口，显式选择 `basis="yahoo_native"`。 |
 | Nasdaq `nasdaq` | 美国 ETF 和指数的历史报价，以及 Global Index Watch 的指数历史。 | 按标的和日期查询。报价历史含四价及可用成交量，GIW 指数历史提供最高、最低和收盘点位。 |
@@ -41,7 +42,22 @@ factors = read("cn.stock.adjustment", source="tushare", symbol="600519.SH",
 
 `rows` 含标准字段和来源，`attempts` 说明空表、权限、限额或解析问题。默认交付实际返回的交易日，传入 `expected_sessions` 可检查完整窗口。`include_raw=True` 保留同次响应的原始记录和分页正文。分钟例子按上海时间筛选标准行，原始页保留终端返回的整页。用 `doridata describe --source tushare` 查本版实现的字段和单位，用 `doridata catalog --source tushare` 查随包发布的上游目录、权限依据和核对日期。[上游清单](https://github.com/DorisLab/DoriData/blob/main/src/doridata/data/upstream.json) · [分来源入口与月度记录](https://github.com/DorisLab/DoriData/blob/main/docs/sources.md#查询来源与月度变更)
 
-想查某个数据品类，可以用 `doridata catalog --dataset cn.stock.minute` 同时看到各来源的公开条目和本版适配。用 `doridata doctor` 在自己的账号或终端试取样本后，还可以查看同一产品的实际返回范围。Python 入口为 `provider_catalog(dataset="cn.stock.minute", observations=ObservationStore("access.sqlite", "terminal-a"))`。[十个来源的范围与实测示例](https://github.com/DorisLab/DoriData/blob/main/docs/sources.md#查询来源与月度变更)
+想查某个数据品类，可以用 `doridata catalog --dataset cn.stock.minute` 同时看到各来源的公开条目和本版适配。用 `doridata doctor` 在自己的账号或终端试取样本后，还可以查看同一产品的实际返回范围。Python 入口为 `provider_catalog(dataset="cn.stock.minute", observations=ObservationStore("access.sqlite", "terminal-a"))`。[来源范围与实测示例](https://github.com/DorisLab/DoriData/blob/main/docs/sources.md#查询来源与月度变更)
+
+### 使用自己的扶摇 Key
+
+在扶摇管理页申请 Key，设置环境变量 `HITHINK_FINANCE_API_KEY`。安装基础包后，通过 `read(..., source="fuyao")` 直接访问。 [扶摇 Key 快速开始](https://fuyao.aicubes.cn/docs/quickstart/)
+
+```python
+from doridata import read
+
+days = {"start": "2026-12-03", "end": "2026-12-04"}
+stock = read("cn.stock.daily", source="fuyao", symbol="600519.SH", **days)
+etf = read("cn.etf.forward_adjusted_daily", source="fuyao", symbol="510300.SH", **days)
+nav = read("cn.etf.nav", source="fuyao", symbol="513100.SH", include_raw=True, **days)
+```
+
+公司行动用 `cn.stock.corporate_actions`，ETF 分红用 `cn.etf.dividends`。`doridata describe --source fuyao` 显示字段和单位，`doridata catalog --source fuyao` 同时显示上游文档目录。 [扶摇产品与配置](docs/sources.md#同花顺扶摇)
 
 ## 美国指数与 ETF 历史
 
