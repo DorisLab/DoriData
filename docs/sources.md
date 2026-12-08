@@ -152,3 +152,21 @@ policy = Policy(sources=("tushare",))
 2021-05-14 的 000001 超出本次新浪接口能返回的最近 1023 根日线。指定通达信为仅在主源不可用时启用的备用，并指定 BaoStock 为对照，连接器从原文件选回该日，经离线重放得到相同决定。对停牌样本，来源给出状态而成交量留空时，要求成交量的策略会报告缺字段。退市后和上市前请求的空表保留为缺口；掌握证券存续期的调用方可以显式传入空的预期日历。
 
 在贵州茅台的一个历史交易日，通达信与 BaoStock 的原始收盘相差 0.08 元，成交量相差 400 股。逐源保留原件和双方数值后，在线选择与断网重放都返回 `conflict`，所选行情为空。实测的账号额度场景中，新浪窗口未覆盖目标日，Tushare 达到调用方配置的每分钟一次预算，第三个候选通达信返回当日行情。HTTP 429 和供应商事后改值另有离线回归用例。
+
+
+## 北交所跨换码日的回测行情
+
+2025 年 10 月 9 日存量股票切换代码。包内保存交易所公布的 248 组新旧代码。
+`canonical_bj_symbol("837023.BJ")` 返回芭薇股份的稳定标识 `920123.BJ`；
+`bj_trading_symbol(symbol, session)` 返回当时用于交易的代码。新上市公司可能原本就使用 920 号段。
+[交易所通知](https://www.bse.cn/important_news/200026735.html) · [新旧代码对照表](https://www.bse.cn/service/code_mapping.html)
+
+对独立日历构造 `Query.daily(..., expected_sessions=days)`，然后调用
+`rows, source = load_daily_window(client, query, facts, policy)`。跨换码分段按当时代码请求，
+返回行统一使用请求的证券标识。选择支持历史代码的同一行情源。用
+`client.capabilities(query)` 查看已接入来源；QMT、通达信、Tushare 和扶摇的可读取区间取决于本地文件、账号权限与供应商留存。
+若来源仅接受追溯改码的历史查询，先核对其历史标识口径。
+
+每个交易日提交一条 SessionFacts。上市前、退市后使用 unlisted、delisted 并写入 source；
+已确认停牌且有独立估值时可给出 suspended、valuation 与 source，这些日期采用该估值和零成交量。
+其他日期向供应商取价，缺失会保留来源、日期和冲突字段。停牌估值由调用方确认。

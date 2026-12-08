@@ -18,8 +18,23 @@ class SessionFacts:
     session: date
     upper_limit: Decimal | None
     lower_limit: Decimal | None
-    status: Literal["trading", "suspended"] | None = None
+    status: Literal["trading", "suspended", "unlisted", "delisted"] | None = None
     unrestricted: bool = False
+    valuation: Decimal | None = None
+    source: str = ""
+
+    def check_limits(self, low=None, high=None) -> None:
+        if self.upper_limit is None or self.lower_limit is None:
+            if not (self.unrestricted and self.upper_limit is None and self.lower_limit is None):
+                raise ValueError("Supply both price limits, or explicitly confirm an unrestricted session")
+        elif self.unrestricted or not 0 < number(self.lower_limit) <= number(self.upper_limit):
+            raise ValueError("Invalid price limits")
+        if (
+            low is not None
+            and self.upper_limit is not None
+            and not (number(self.lower_limit) <= low <= high <= number(self.upper_limit))
+        ):
+            raise ValueError(f"{self.session}: prices exceed the supplied historical limits")
 
 
 def doribt_records(result: Result, facts: Iterable[SessionFacts]) -> list[dict[str, object]]:
@@ -32,11 +47,7 @@ def doribt_records(result: Result, facts: Iterable[SessionFacts]) -> list[dict[s
             raise ValueError("Mismatched symbol or duplicate trading facts")
         if fact.status not in (None, "trading", "suspended"):
             raise ValueError("Unknown trading state")
-        if fact.upper_limit is None or fact.lower_limit is None:
-            if not (fact.unrestricted and fact.upper_limit is None and fact.lower_limit is None):
-                raise ValueError("Supply both price limits, or explicitly confirm an unrestricted session")
-        elif fact.unrestricted or not 0 < number(fact.lower_limit) <= number(fact.upper_limit):
-            raise ValueError("Invalid price limits")
+        fact.check_limits()
         rules[fact.session] = fact
     if set(rules) != {b.session for b in result.bars}:
         raise ValueError("Historical trading facts must cover the same sessions as the selected prices")
