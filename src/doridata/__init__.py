@@ -3,6 +3,8 @@
 from .access_observations import ObservationStore
 from .archive import RunArchive
 from .backtest import SessionFacts, doribt_records
+from .backtest_window import load_daily_window
+from .bse import bj_trading_symbol, canonical_bj_symbol
 from .catalog import Capability, capabilities
 from .client import Attempt, Client, Difference, Observation, Policy, Result
 from .config.control import ConfigStore, RevisionConflict
@@ -76,8 +78,11 @@ __all__ = [
     "TushareAccount",
     "Yahoo",
     "__version__",
+    "bj_trading_symbol",
+    "canonical_bj_symbol",
     "capabilities",
     "doribt_records",
+    "load_daily_window",
     "parse_tushare_daily",
     "provider_catalog",
     "read",
