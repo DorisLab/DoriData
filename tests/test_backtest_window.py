@@ -46,3 +46,17 @@ def test_unknown_calendar_or_unsourced_valuation_cannot_fill_holes():
     facts[0] = replace(facts[0], source="")
     with pytest.raises(ValueError, match="source"):
         load_daily_window(client, Q, facts)
+
+
+def test_canonical_archive_reads_one_verified_window_with_original_output_identity():
+    provider = Sample()
+    old = "837023.BJ"
+    facts = [SessionFacts(SYMBOL, d, Decimal(13), Decimal(7), "trading") for d in DAYS]
+    rows, trace = load_daily_window(
+        Client([provider]), replace(Q, symbol=old), facts, Policy(sources=("sample",)), bj_code_mode="canonical"
+    )
+    assert provider.requests == [SYMBOL]
+    assert [row["symbol"] for row in rows] == [old] * len(DAYS)
+    assert "bj_code_mode=canonical" in trace and SYMBOL in trace
+    with pytest.raises(ValueError, match="bj_code_mode"):
+        load_daily_window(Client([provider]), Q, facts, bj_code_mode="unknown")
