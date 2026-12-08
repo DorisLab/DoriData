@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Iterable
 from dataclasses import replace
 from itertools import groupby
+from typing import Literal
 
 from .backtest import SessionFacts, doribt_records
 from .bse import bj_trading_symbol, canonical_bj_symbol
@@ -42,20 +43,29 @@ def _external_row(fact, symbol):
     )
 
 
-def _quote_symbol(fact):
+def _quote_symbol(fact, code_mode):
     if fact.status in ("unlisted", "delisted") or (
         fact.status == "suspended" and fact.valuation is not None
     ):
         return None
     if fact.valuation is not None:
         raise ValueError(f"{fact.symbol} {fact.session}: explicit valuation requires suspended status")
+    if code_mode == "canonical":
+        return canonical_bj_symbol(fact.symbol)
     return bj_trading_symbol(fact.symbol, fact.session)
 
 
 def load_daily_window(
-    client: Client, query: Query, facts: Iterable[SessionFacts], policy: Policy | None = None
+    client: Client,
+    query: Query,
+    facts: Iterable[SessionFacts],
+    policy: Policy | None = None,
+    *,
+    bj_code_mode: Literal["trading", "canonical"] = "trading",
 ) -> tuple[list[dict[str, object]], str]:
     """按交易时使用的代码取未复权行情。输出沿用请求标识；独立事实行保留来源。"""
+    if bj_code_mode not in ("trading", "canonical"):
+        raise ValueError("bj_code_mode must be trading or canonical")
     days = query.expected_sessions
     if not days or query.basis != "unadjusted":
         raise ValueError("An independent non-empty calendar and unadjusted prices are required")
@@ -65,7 +75,7 @@ def load_daily_window(
     ):
         raise ValueError(f"{query.symbol}: trading facts must match the requested security and calendar")
     rows, trace, sources = [], [], set()
-    for code, group in groupby(items, key=_quote_symbol):
+    for code, group in groupby(items, key=lambda f: _quote_symbol(f, bj_code_mode)):
         segment = list(group)
         if code is None:
             rows.extend(_external_row(f, query.symbol) for f in segment)
@@ -88,4 +98,6 @@ def load_daily_window(
         verified = doribt_records(result, (replace(f, symbol=code) for f in segment))
         rows.extend(row | {"symbol": query.symbol} for row in verified)
         trace.append(f"{code}={result.selected} ({part.start}..{part.end})")
+    if query.symbol.endswith(".BJ"):
+        trace.append(f"bj_code_mode={bj_code_mode}")
     return rows, ", ".join(dict.fromkeys(trace))

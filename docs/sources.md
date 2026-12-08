@@ -165,7 +165,7 @@ policy = Policy(sources=("tushare",))
 `rows, source = load_daily_window(client, query, facts, policy)`。跨换码分段按当时代码请求，
 返回行统一使用请求的证券标识。选择支持历史代码的同一行情源。用
 `client.capabilities(query)` 查看已接入来源；QMT、通达信、Tushare 和扶摇的可读取区间取决于本地文件、账号权限与供应商留存。
-若来源仅接受追溯改码的历史查询，先核对其历史标识口径。
+当来源使用新代码保存换码前的历史行情时，传入 `bj_code_mode="canonical"` 以新代码查询整个窗口。默认 `"trading"` 使用当时的代码。返回的来源记录写明查询口径。
 
 每个交易日提交一条 SessionFacts。上市前、退市后使用 unlisted、delisted 并写入 source；
 已确认停牌且有独立估值时可给出 suspended、valuation 与 source，这些日期采用该估值和零成交量。
