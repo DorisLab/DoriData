@@ -1,4 +1,4 @@
-"""北交所 2025-10-09 存量股票换码。映射只在请求北交所证券时载入。"""
+"""北交所存量股票分批换码。映射只在请求北交所证券时载入。"""
 
 import csv
 from datetime import date
@@ -7,6 +7,12 @@ from importlib.resources import files
 
 CODE_SWITCH = date(2025, 10, 9)
 MAPPING_SOURCE = "https://www.bse.cn/service/code_mapping.html"
+
+# 北交所试点名单及启用日期见 docs/sources.md。统一按新代码识别试点，兼容两种输入。
+_PILOT_SWITCH = date(2025, 5, 6)
+_PILOT_SYMBOLS = frozenset(
+    ("920819.BJ", "920799.BJ", "920445.BJ", "920489.BJ", "920167.BJ", "920682.BJ")
+)
 
 
 @cache
@@ -22,7 +28,11 @@ def canonical_bj_symbol(symbol: str) -> str:
 
 
 def bj_trading_symbol(symbol: str, session: date) -> str:
+    """按该证券实际启用新代码的日期返回交易代码。"""
+    if not symbol.endswith(".BJ"):
+        return symbol
     canonical = canonical_bj_symbol(symbol)
-    if canonical.endswith(".BJ") and session < CODE_SWITCH:
+    switch = _PILOT_SWITCH if canonical in _PILOT_SYMBOLS else CODE_SWITCH
+    if session < switch:
         return _maps()[1].get(canonical, canonical)
     return canonical

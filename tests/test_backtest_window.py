@@ -4,7 +4,16 @@ from decimal import Decimal
 
 import pytest
 
-from doridata import Bar, Client, Policy, Query, SessionFacts, canonical_bj_symbol, load_daily_window
+from doridata import (
+    Bar,
+    Client,
+    Policy,
+    Query,
+    SessionFacts,
+    bj_trading_symbol,
+    canonical_bj_symbol,
+    load_daily_window,
+)
 
 DAYS = tuple(date(2025, 9, d) for d in (29, 30)) + tuple(date(2025, 10, d) for d in (9, 10, 13))
 SYMBOL = "920123.BJ"
@@ -17,10 +26,57 @@ class Sample:
 
     def __init__(self):
         self.requests = []
+        self.sessions = []
 
     def read(self, query, capture):
         self.requests.append(query.symbol)
+        self.sessions.append(query.expected_sessions)
         return [Bar.parse(d, 10, 10, 10, 10, 1201) for d in query.expected_sessions]
+
+
+@pytest.mark.parametrize(
+    "old,new",
+    [
+        ("833819.BJ", "920819.BJ"),
+        ("830799.BJ", "920799.BJ"),
+        ("831445.BJ", "920445.BJ"),
+        ("430489.BJ", "920489.BJ"),
+        ("839167.BJ", "920167.BJ"),
+        ("834682.BJ", "920682.BJ"),
+    ],
+)
+def test_pilot_switch_uses_may_for_both_input_codes(old, new):
+    for symbol in (old, new):
+        assert canonical_bj_symbol(symbol) == new
+        assert bj_trading_symbol(symbol, date(2025, 4, 30)) == old
+        assert bj_trading_symbol(symbol, date(2025, 5, 5)) == old
+        assert bj_trading_symbol(symbol, date(2025, 5, 6)) == new
+        assert bj_trading_symbol(symbol, date(2025, 9, 30)) == new
+        assert bj_trading_symbol(symbol, date(2025, 10, 9)) == new
+
+
+@pytest.mark.parametrize(
+    "old,new,split",
+    [("830799.BJ", "920799.BJ", 1), ("837023.BJ", "920123.BJ", 3)],
+)
+def test_daily_window_splits_once_on_the_security_switch_date(old, new, split):
+    days = (date(2025, 4, 30), date(2025, 5, 6), date(2025, 9, 30), date(2025, 10, 9))
+    query = Query.daily(new, days[0], days[-1], asset="stock", expected_sessions=days)
+    facts = [SessionFacts(old, d, Decimal(13), Decimal(7), "trading") for d in days]
+    provider = Sample()
+    client = Client([provider])
+    policy = Policy(sources=("sample",))
+    rows, trace = load_daily_window(client, query, facts, policy)
+    assert provider.requests == [old, new]
+    assert provider.sessions == [days[:split], days[split:]]
+    assert [row["symbol"] for row in rows] == [new] * len(days)
+    assert f"{new}=sample ({days[split]}..{days[-1]})" in trace
+
+    provider = Sample()
+    rows, _ = load_daily_window(Client([provider]), query, facts, policy, bj_code_mode="canonical")
+    assert provider.requests == [new]
+    assert provider.sessions == [days]
+    assert [row["symbol"] for row in rows] == [new] * len(days)
 
 
 def test_official_mapping_and_offline_suspension():
