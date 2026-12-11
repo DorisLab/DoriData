@@ -156,10 +156,14 @@ policy = Policy(sources=("tushare",))
 
 ## 北交所跨换码日的回测行情
 
-2025 年 10 月 9 日存量股票切换代码。包内保存交易所公布的 248 组新旧代码。
+包内保存北交所公布的 248 组新旧代码。颖泰生物、艾融软件、龙竹科技、佳先股份、同享科技和球冠电缆
+自 2025 年 5 月 6 日起使用新代码，其他 242 只存量股自 2025 年 10 月 9 日起切换。
+例如，默认的 `trading` 模式在 4 月 30 日查询 `830799.BJ`，5 月 6 日起查询 `920799.BJ`。
+使用 DoriBT 0.8.0 回测这 6 只股票时，请将 DoriData 升级至 0.5.13 或更高的兼容版本。
+
 `canonical_bj_symbol("837023.BJ")` 返回芭薇股份的稳定标识 `920123.BJ`；
 `bj_trading_symbol(symbol, session)` 返回当时用于交易的代码。新上市公司可能原本就使用 920 号段。
-[交易所通知](https://www.bse.cn/important_news/200026735.html) · [新旧代码对照表](https://www.bse.cn/service/code_mapping.html)
+[试点名单](https://www.bse.cn/important_news/200025487.html) · [试点上线通知](https://www.bse.cn/important_news/200025603.html) · [批量切换通知](https://www.bse.cn/important_news/200026735.html) · [新旧代码对照表](https://www.bse.cn/service/code_mapping.html)
 
 对独立日历构造 `Query.daily(..., expected_sessions=days)`，然后调用
 `rows, source = load_daily_window(client, query, facts, policy)`。跨换码分段按当时代码请求，

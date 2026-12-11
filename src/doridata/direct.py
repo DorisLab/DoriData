@@ -64,9 +64,9 @@ class NativePage:
             rows = []
             for series in data["chart"].get("result") or ():
                 quotes = series["indicators"]["quote"][0]
-                for idx, timestamp in enumerate(series.get("timestamp") or ()):
+                for idx, quote_time in enumerate(series.get("timestamp") or ()):
                     rows.append(
-                        {"timestamp": timestamp, **{key: values[idx] for key, values in quotes.items()}}
+                        {"timestamp": quote_time, **{key: values[idx] for key, values in quotes.items()}}
                     )
             return tuple(rows)
         raise ValueError(f"No record decoder for {source}/{kind}; original bytes are available in body")
