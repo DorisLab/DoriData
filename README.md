@@ -98,6 +98,22 @@ else:
 
 默认依次尝试 BaoStock、新浪、腾讯、东方财富。第一个符合要求的来源提供整个窗口。价格为未复权人民币元，股票成交量为股，ETF 成交量为份。成交额以人民币元计，源端缺少时返回 `None`。未提供应有交易日时，`calendar_verified` 为 `False`。
 
+## 资讯与公告
+
+单源 RSS 可以直接读取。传入自己信任的 HTTPS 订阅地址，或离线解析已保存的 UTF-8 RSS 2.0。不会自动访问条目里的外链。调用者自行确认来源使用范围。
+
+```python
+from doridata.information import read_rss
+
+articles = read_rss("https://www.stats.gov.cn/sj/zxfb/rss.xml")
+for item in articles[:3]:
+    print(item.title, item.url, item.published_at, item.publication_hint)
+```
+
+`parse_rss(data)` 保留原始时间提示，时间缺失或无时区时 `published_at` 为空。可传 `query=NewsQuery(start, end)` 按带时区的发布时间过滤，两端包含，未知时间不参加过滤结果。读取时刻由调用方记录。输入给网页展示前按纯文本处理。
+
+`AnnouncementQuery(start, end, symbols)` 表示公告日期范围与证券集合。公告提供方返回 `Announcement`，保留发布方 ID、发行人、证券、目录日期和原件链接。这个模块提供通用类型，不附带受限网站、供应商权限和 PDF 下载服务。
+
 ## 给日线加一道核验
 
 同一个例子跨过 510300 的除息日。这里要求四天齐全，并用腾讯逐日核验候选的开、高、低、收。日历由调用方提供，可以包含停牌、上市或退市安排所要求的证券级日期。
